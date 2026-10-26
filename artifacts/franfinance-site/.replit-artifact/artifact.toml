@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Franfinance — vos projets"
+description = "Une page d’accueil responsive en français inspirée du contenu HTML fourni : présentation des solutions de crédit, parcours de souscription et liens vers les services Franfinance."
+version = "1.0.0"
+id = "artifacts/franfinance-site"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21764
+
+[services.development]
+run = "pnpm --filter @workspace/franfinance-site run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/franfinance-site", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/franfinance-site/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21764"
+BASE_PATH = "/"
