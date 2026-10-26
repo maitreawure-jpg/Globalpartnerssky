@@ -1,23 +1,17 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { AlertCircle } from 'lucide-react';
+import { Link } from 'wouter';
+import { ArrowLeft } from 'lucide-react';
+import { useMeta } from '@/lib/meta';
 
 export default function NotFound() {
+  useMeta('Page introuvable — Globalpartnersky');
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">
-              404 Page Not Found
-            </h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <section className="section notfound" data-testid="page-not-found">
+      <div className="container narrow">
+        <span className="big404">404</span>
+        <h1>Cette page n’existe pas.</h1>
+        <p>Le lien est peut-être incomplet. Retrouvez nos guides depuis l’accueil.</p>
+        <Link href="/" className="button button-red"><ArrowLeft size={16} aria-hidden="true" /> Retour à l’accueil</Link>
+      </div>
+    </section>
   );
 }

@@ -1,0 +1,1 @@
+- [Identité du site](product-identity.md) — site public sous la marque Globalpartnersky ; Franfinance reste une référence de présentation, pas l’identité du produit.
