@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, Info } from 'lucide-react';
+import { Link } from 'wouter';
+import { AlertTriangle, Info, ArrowRight } from 'lucide-react';
 import { useMeta } from '@/lib/meta';
 
 const eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
@@ -65,8 +66,9 @@ export default function Simulation() {
           ) : <p className="res-empty"><Info size={20} aria-hidden="true" /> Corrigez les champs pour afficher l’estimation.</p>}
           <div className="sim-note">
             <AlertTriangle size={18} aria-hidden="true" />
-            <p>Estimation pédagogique non contractuelle, hors frais de dossier et assurance. Ce n’est pas une offre de crédit ; aucune demande n’est transmise. <b>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</b></p>
+            <p>Estimation pédagogique non contractuelle, hors frais de dossier et assurance. Ce n’est pas une offre de crédit ; ce calcul n’est ni transmis ni conservé. <b>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</b></p>
           </div>
+          <Link href="/demande-credit" className="button button-red sim-cta" data-testid="link-apply-sim">Préparer ma demande <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>

@@ -1,1 +1,2 @@
-- [Identité du site](product-identity.md) — site public sous la marque Globalpartnersky ; Franfinance reste une référence de présentation, pas l’identité du produit.
+- [Identité et traitement des dossiers](product-identity.md) — marque Globalpartnersky ; demandes traitées en interne par l’équipe ; Franfinance reste une référence.
+- [Fiabilité des envois](request-reliability.md) — une réponse réseau perdue ne prouve pas l’échec ; reprises sans doublons et confirmation d’enregistrement.

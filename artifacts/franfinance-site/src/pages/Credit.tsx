@@ -1,14 +1,14 @@
 import { Link, useParams } from 'wouter';
 import { ArrowRight, CheckCircle2, Lightbulb, ChevronRight } from 'lucide-react';
 import { credits, creditHref, getCredit, img } from '@/data';
-import NotFound from '@/pages/not-found';
+import ContentRoute from '@/pages/ContentRoute';
 import { useMeta } from '@/lib/meta';
 
 export default function CreditPage() {
   const { slug = '' } = useParams<{ slug: string }>();
   const c = getCredit(slug);
   useMeta(c ? `${c.label} — Guide Globalpartnersky` : 'Page introuvable — Globalpartnersky', c?.intro);
-  if (!c) return <NotFound />;
+  if (!c) return <ContentRoute />;
   const { Icon } = c;
   const related = credits.filter((x) => x.group === c.group && x.slug !== c.slug).slice(0, 3);
   return (
@@ -20,7 +20,10 @@ export default function CreditPage() {
             <span className="eyebrow"><Icon size={15} aria-hidden="true" /> {c.kicker}</span>
             <h1>{c.title}</h1>
             <p>{c.intro}</p>
-            <Link href="/simulation" className="button button-red">Estimer une mensualité <ArrowRight size={16} aria-hidden="true" /></Link>
+            <div className="hero-actions">
+              <Link href={`/demande-credit?produit=${c.slug}`} className="button button-red" data-testid="link-apply-credit">Préparer ma demande <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link href="/simulation" className="button button-ghost">Estimer une mensualité</Link>
+            </div>
           </div>
           <img className="credit-img reveal d2" src={img(c.image)} alt={c.imageAlt} />
         </div>
@@ -37,7 +40,8 @@ export default function CreditPage() {
             <Lightbulb size={26} aria-hidden="true" />
             <h3>Le conseil</h3>
             <p>{c.tip}</p>
-            <small>Contenu d’information générale, non contractuel. Globalpartnersky ne propose aucun crédit.</small>
+            <small>Contenu d’information générale, non contractuel. Une demande déposée est étudiée par l’équipe Globalpartnersky ; ni son envoi ni un avis favorable ne valent offre de crédit.</small>
+            <Link href={`/demande-credit?produit=${c.slug}`} className="side-link dark">Préparer ma demande <ArrowRight size={14} aria-hidden="true" /></Link>
           </aside>
         </div>
       </section>

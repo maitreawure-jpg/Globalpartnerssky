@@ -1,36 +1,465 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
-  version: 0.1.0
-  description: API specification
+  version: 1.0.0
+  description: Globalpartnersky public content and authenticated case management
 servers:
   - url: /api
-    description: Base API path
-tags:
-  - name: health
-    description: Health operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
-      tags: [health]
-      summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
           content:
             application/json:
-              schema:
-                $ref: "#/components/schemas/HealthStatus"
+              schema: { $ref: "#/components/schemas/HealthStatus" }
+  /me:
+    get:
+      operationId: getMe
+      responses:
+        "200":
+          description: Authenticated profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+  /content:
+    get:
+      operationId: listContent
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: kind, in: query, schema: { type: string } }
+        - { name: prefix, in: query, schema: { type: string } }
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 500 } }
+      responses:
+        "200":
+          description: Public page index
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ContentList" }
+  /content/page:
+    get:
+      operationId: getContentPage
+      parameters:
+        - { name: path, in: query, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Public content
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ContentPage" }
+  /applications:
+    get:
+      operationId: listApplications
+      parameters:
+        - { name: status, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Own applications, or all for authorized staff
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Application" } }
+    post:
+      operationId: createApplication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ApplicationInput" }
+      responses:
+        "201":
+          description: Saved draft
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Application" }
+  /applications/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getApplication
+      responses:
+        "200":
+          description: Authorized dossier and its history
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApplicationDetail" }
+    patch:
+      operationId: updateApplication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ApplicationInput" }
+      responses:
+        "200":
+          description: Updated draft
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Application" }
+    delete:
+      operationId: deleteApplication
+      responses:
+        "200":
+          description: Draft deleted
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Success" }
+  /applications/{id}/submit:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: submitApplication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ConsentInput" }
+      responses:
+        "200":
+          description: Submitted for manual review, not a loan agreement
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Application" }
+  /applications/{id}/status:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    patch:
+      operationId: updateApplicationStatus
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/StatusInput" }
+      responses:
+        "200":
+          description: Updated status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Application" }
+  /applications/{id}/messages:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: addApplicationMessage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MessageInput" }
+      responses:
+        "201":
+          description: Persisted message or staff-only note
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CaseMessage" }
+  /applications/{id}/documents:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: requestDocumentUpload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DocumentInput" }
+      responses:
+        "201":
+          description: Private signed upload, complete after PUT
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DocumentUpload" }
+  /documents/{id}/complete:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: completeDocumentUpload
+      responses:
+        "200":
+          description: Verified uploaded document
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CaseDocument" }
+  /documents/{id}/download:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: downloadDocument
+      responses:
+        "200":
+          description: Private document, authenticated download
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+    delete:
+      operationId: deleteDocument
+      responses:
+        "200":
+          description: Removed private document
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Success" }
+  /inquiries:
+    post:
+      operationId: createInquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InquiryInput" }
+      responses:
+        "201":
+          description: Recorded in team queue, no email delivery claimed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InquiryReceipt" }
+  /team/inquiries:
+    get:
+      operationId: listInquiries
+      responses:
+        "200":
+          description: Staff inquiry queue
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Inquiry" } }
+  /team/inquiries/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    patch:
+      operationId: updateInquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InquiryUpdate" }
+      responses:
+        "200":
+          description: Queue item updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Inquiry" }
+  /team/summary:
+    get:
+      operationId: getTeamSummary
+      responses:
+        "200":
+          description: Real database totals
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TeamSummary" }
+  /team/members:
+    get:
+      operationId: listTeamMembers
+      responses:
+        "200":
+          description: Administrator user directory
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Profile" } }
+    patch:
+      operationId: updateTeamMember
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MemberInput" }
+      responses:
+        "200":
+          description: Role changed by administrator
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
+      properties: { status: { type: string } }
+    Success:
+      type: object
+      required: [success]
+      properties: { success: { type: boolean } }
+    Profile:
+      type: object
+      required: [id, email, name, role]
       properties:
-        status:
-          type: string
-      required:
-        - status
-
+        id: { type: string }
+        email: { type: string }
+        name: { type: string }
+        role: { type: string, enum: [client, staff, admin] }
+    ContentSummary:
+      type: object
+      required: [path, title, kind, summary]
+      properties:
+        path: { type: string }
+        title: { type: string }
+        kind: { type: string }
+        summary: { type: string }
+    ContentPage:
+      allOf:
+        - { $ref: "#/components/schemas/ContentSummary" }
+        - type: object
+          required: [sections]
+          properties:
+            sections:
+              type: array
+              items: { $ref: "#/components/schemas/ContentSection" }
+    ContentSection:
+      type: object
+      required: [heading, text]
+      properties:
+        heading: { type: string }
+        text: { type: string }
+    ContentList:
+      type: object
+      required: [items, total, page, pages]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/ContentSummary" } }
+        total: { type: integer }
+        page: { type: integer }
+        pages: { type: integer }
+    ApplicationInput:
+      type: object
+      required: [product, amount, months, firstName, lastName, phone, income, charges, employment, housing]
+      properties:
+        product: { type: string, minLength: 2, maxLength: 100 }
+        amount: { type: integer, minimum: 100, maximum: 200000 }
+        months: { type: integer, minimum: 3, maximum: 120 }
+        firstName: { type: string, minLength: 1, maxLength: 80 }
+        lastName: { type: string, minLength: 1, maxLength: 80 }
+        phone: { type: string, minLength: 8, maxLength: 25 }
+        income: { type: number, minimum: 0, maximum: 1000000 }
+        charges: { type: number, minimum: 0, maximum: 1000000 }
+        employment: { type: string, minLength: 2, maxLength: 100 }
+        housing: { type: string, minLength: 2, maxLength: 100 }
+    Application:
+      allOf:
+        - { $ref: "#/components/schemas/ApplicationInput" }
+        - type: object
+          required: [id, reference, ownerId, email, status, createdAt, updatedAt]
+          properties:
+            id: { type: string }
+            reference: { type: string }
+            ownerId: { type: string }
+            email: { type: string }
+            status: { $ref: "#/components/schemas/ApplicationStatus" }
+            createdAt: { type: string }
+            updatedAt: { type: string }
+    ApplicationStatus:
+      type: string
+      enum: [draft, submitted, review, documents_requested, approved, rejected, cancelled]
+    ApplicationDetail:
+      type: object
+      required: [application, messages, documents, events]
+      properties:
+        application: { $ref: "#/components/schemas/Application" }
+        messages: { type: array, items: { $ref: "#/components/schemas/CaseMessage" } }
+        documents: { type: array, items: { $ref: "#/components/schemas/CaseDocument" } }
+        events: { type: array, items: { $ref: "#/components/schemas/CaseEvent" } }
+    ConsentInput:
+      type: object
+      required: [consent]
+      properties: { consent: { type: boolean } }
+    StatusInput:
+      type: object
+      required: [status]
+      properties:
+        status: { $ref: "#/components/schemas/ApplicationStatus" }
+        reason: { type: string, maxLength: 1000 }
+    MessageInput:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string, minLength: 1, maxLength: 4000 }
+        internal: { type: boolean, default: false }
+        clientMessageId: { type: string, format: uuid, description: Stable idempotency key for safe message retries }
+    CaseMessage:
+      type: object
+      required: [id, text, senderName, internal, createdAt, clientMessageId]
+      properties:
+        id: { type: string }
+        text: { type: string }
+        senderName: { type: string }
+        internal: { type: boolean }
+        createdAt: { type: string }
+        clientMessageId: { type: string, format: uuid }
+    CaseEvent:
+      type: object
+      required: [id, label, createdAt]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        createdAt: { type: string }
+    DocumentInput:
+      type: object
+      required: [name, contentType, size]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 150 }
+        contentType: { type: string, enum: [application/pdf, image/jpeg, image/png] }
+        size: { type: integer, minimum: 1, maximum: 10485760 }
+    CaseDocument:
+      type: object
+      required: [id, name, contentType, size, status, createdAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        contentType: { type: string }
+        size: { type: integer }
+        status: { type: string, enum: [pending, uploaded] }
+        createdAt: { type: string }
+    DocumentUpload:
+      type: object
+      required: [document, uploadUrl]
+      properties:
+        document: { $ref: "#/components/schemas/CaseDocument" }
+        uploadUrl: { type: string }
+    InquiryInput:
+      type: object
+      required: [kind, name, email, message, consent]
+      properties:
+        kind: { type: string, enum: [contact, callback, complaint, unsubscribe, insurance, cashback] }
+        name: { type: string, minLength: 2, maxLength: 100 }
+        email: { type: string, format: email, maxLength: 200 }
+        phone: { type: string, maxLength: 25 }
+        message: { type: string, minLength: 5, maxLength: 4000 }
+        consent: { type: boolean }
+        website: { type: string, maxLength: 0, description: Honeypot must remain empty }
+    InquiryReceipt:
+      type: object
+      required: [reference, message]
+      properties:
+        reference: { type: string }
+        message: { type: string }
+    Inquiry:
+      allOf:
+        - { $ref: "#/components/schemas/InquiryInput" }
+        - type: object
+          required: [id, reference, status, createdAt]
+          properties:
+            id: { type: string }
+            reference: { type: string }
+            status: { type: string, enum: [new, processing, done] }
+            createdAt: { type: string }
+    InquiryUpdate:
+      type: object
+      required: [status]
+      properties: { status: { type: string, enum: [new, processing, done] } }
+    MemberInput:
+      type: object
+      required: [id, role]
+      properties:
+        id: { type: string }
+        role: { type: string, enum: [client, staff, admin] }
+    TeamSummary:
+      type: object
+      required: [total, submitted, review, documentsRequested, approved, inquiries, amount]
+      properties:
+        total: { type: integer }
+        submitted: { type: integer }
+        review: { type: integer }
+        documentsRequested: { type: integer }
+        approved: { type: integer }
+        inquiries: { type: integer }
+        amount: { type: number }
