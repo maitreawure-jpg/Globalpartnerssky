@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+.current-nav-preview {
+  min-height: 100vh;
+  padding-top: 90px;
+  color: #17243a;
+  background: #f3f3f0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.current-nav-preview .container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.current-nav-preview .utility-bar {
+  background: #17243a;
+  color: #fff;
+  font-size: 12px;
+}
+
+.current-nav-preview .utility-inner {
+  min-height: 38px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 27px;
+}
+
+.current-nav-preview .utility-inner a {
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  opacity: .92;
+}
+
+.current-nav-preview .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 249, 246, .96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e8e7e2;
+}
+
+.current-nav-preview .header-main {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.current-nav-preview .brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  min-width: 194px;
+}
+
+.current-nav-preview .brand-mark {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  color: #17243a;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.current-nav-preview .brand-mark i {
+  color: #d91e32;
+  font-style: normal;
+}
+
+.current-nav-preview .brand-caption {
+  font-size: 9px;
+  color: #657083;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin: 5px 0 0 2px;
+}
+
+.current-nav-preview .brand-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.current-nav-preview .desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 2.4vw, 34px);
+}
+
+.current-nav-preview .desktop-nav a {
+  font-size: 14px;
+  font-weight: 650;
+  color: #28364b;
+  text-decoration: none;
+  padding-block: 11px;
+}
+
+.current-nav-preview .header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 13px 19px;
+  color: #fff;
+  background: #d91e32;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.current-nav-preview .menu-toggle,
+.current-nav-preview .mobile-menu {
+  display: none;
+}
+
+.current-nav-preview .preview-content {
+  width: min(1180px, calc(100% - 48px));
+  min-height: 440px;
+  margin: 24px auto;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #e7edf0, #fff 65%);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: 0 20px 50px #17243a0e;
+}
+
+.current-nav-preview .preview-content span {
+  color: #d91e32;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.current-nav-preview .preview-content h1 {
+  max-width: 600px;
+  margin: 14px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -2px;
+}
+
+.current-nav-preview .preview-content p {
+  max-width: 440px;
+  color: #657083;
+  line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+  .current-nav-preview { padding-top: 0; }
+  .current-nav-preview .container,
+  .current-nav-preview .preview-content { width: calc(100% - 32px); }
+  .current-nav-preview .utility-bar,
+  .current-nav-preview .desktop-nav,
+  .current-nav-preview .header-main > .header-cta { display: none; }
+  .current-nav-preview .header-main { min-height: 70px; }
+  .current-nav-preview .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #d5d9df;
+    border-radius: 50%;
+    color: #17243a;
+    background: transparent;
+  }
+  .current-nav-preview .mobile-menu {
+    display: grid;
+    background: #fff;
+    border-top: 1px solid #e8e7e2;
+    padding: 8px 18px 18px;
+    gap: 0;
+    box-shadow: 0 16px 24px #17243a12;
+  }
+  .current-nav-preview .mobile-menu a {
+    text-decoration: none;
+    color: #253249;
+    padding: 14px 6px;
+    font-weight: 650;
+    font-size: 14px;
+    border-bottom: 1px solid #eef0f2;
+  }
+  .current-nav-preview .preview-content {
+    min-height: 400px;
+    padding: 28px;
+  }
+}
