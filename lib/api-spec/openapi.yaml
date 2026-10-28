@@ -54,14 +54,21 @@ paths:
           application/json:
             schema: { $ref: "#/components/schemas/PasswordInput" }
       responses:
+        "200":
+          description: Already migrated account; a KL-FINANCE session is renewed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
         "201":
           description: Legacy account linked to KL-FINANCE credentials
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Profile" }
         "400": { description: Invalid password }
-        "401": { description: Legacy account session required }
-        "409": { description: Account already migrated }
+        "401": { description: Legacy Clerk identity required }
+        "404": { description: No profile linked to the legacy identity }
+        "409": { description: Email belongs to another profile }
+        "429": { description: Too many attempts }
   /auth/change-password:
     post:
       operationId: changePassword
@@ -339,6 +346,15 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Profile" }
+  /team/migration-status:
+    get:
+      operationId: getLegacyMigrationStatus
+      responses:
+        "200":
+          description: Account migration totals for administrators
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LegacyMigrationStatus" }
 components:
   schemas:
     HealthStatus:
@@ -357,6 +373,14 @@ components:
         email: { type: string }
         name: { type: string }
         role: { type: string, enum: [client, staff, admin] }
+    LegacyMigrationStatus:
+      type: object
+      required: [totalProfiles, migratedProfiles, remainingProfiles, clerkRetirementReady]
+      properties:
+        totalProfiles: { type: integer, minimum: 0 }
+        migratedProfiles: { type: integer, minimum: 0 }
+        remainingProfiles: { type: integer, minimum: 0 }
+        clerkRetirementReady: { type: boolean }
     SignUpInput:
       type: object
       required: [name, email, password]

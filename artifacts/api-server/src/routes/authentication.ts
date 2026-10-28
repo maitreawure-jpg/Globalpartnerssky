@@ -1,4 +1,4 @@
-import { Router, type Request, type Response } from "express";
+import { Router, type Request, type Response, type RequestHandler } from "express";
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod/v4";
@@ -59,6 +59,24 @@ async function issueSession(req: Request, res: Response, userId: string): Promis
 function profileResponse(profile: { id: string; name: string; email: string; role: string }) {
   return { id: profile.id, name: profile.name, email: profile.email, role: profile.role };
 }
+
+const legacyClerkAccountOnly: RequestHandler = async (req, res, next) => {
+  const userId = getAuth(req).userId;
+  if (!userId) {
+    res.status(401).json({ error: "Connectez-vous à votre ancien compte pour effectuer la migration." });
+    return;
+  }
+
+  const [profile] = await db.select().from(profiles).where(eq(profiles.id, userId)).limit(1);
+  if (!profile) {
+    res.status(404).json({ error: "Aucun ancien profil n’est associé à ce compte. Contactez l’équipe KL-FINANCE." });
+    return;
+  }
+
+  // Keep the original profile ID and role. Dossiers remain attached to this profile.
+  req.profile = profile;
+  next();
+};
 
 authenticationRouter.post("/auth/signup", async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "private, no-store");
@@ -140,10 +158,10 @@ authenticationRouter.post("/auth/logout", async (req, res): Promise<void> => {
   res.status(204).end();
 });
 
-authenticationRouter.post("/auth/upgrade", authenticated, async (req, res): Promise<void> => {
+authenticationRouter.post("/auth/upgrade", legacyClerkAccountOnly, async (req, res): Promise<void> => {
   res.setHeader("Cache-Control", "private, no-store");
-  if (!getAuth(req).userId) {
-    res.status(401).json({ error: "Connectez-vous à votre ancien compte pour effectuer la migration." });
+  if (rateLimited(req, "upgrade", 10, 15 * 60_000)) {
+    res.status(429).json({ error: "Trop de tentatives. Réessayez dans quelques minutes." });
     return;
   }
   const body = z.object({ password: passwordSchema }).safeParse(req.body);
@@ -155,7 +173,8 @@ authenticationRouter.post("/auth/upgrade", authenticated, async (req, res): Prom
   const [existing] = await db.select({ userId: authCredentials.userId }).from(authCredentials)
     .where(eq(authCredentials.userId, req.profile!.id)).limit(1);
   if (existing) {
-    res.status(409).json({ error: "Ce compte utilise déjà un mot de passe KL-FINANCE. Connectez-vous normalement." });
+    await issueSession(req, res, req.profile!.id);
+    res.json(profileResponse(req.profile!));
     return;
   }
   const [emailOwner] = await db.select({ userId: authCredentials.userId }).from(authCredentials)
@@ -164,9 +183,20 @@ authenticationRouter.post("/auth/upgrade", authenticated, async (req, res): Prom
     res.status(409).json({ error: "Cette adresse est déjà utilisée par un autre compte. Contactez l’équipe." });
     return;
   }
-  await db.insert(authCredentials).values({
+  const [credential] = await db.insert(authCredentials).values({
     userId: req.profile!.id, email, passwordHash: await hashPassword(body.data.password),
-  });
+  }).onConflictDoNothing().returning({ userId: authCredentials.userId });
+  if (!credential) {
+    const [sameAccount] = await db.select({ userId: authCredentials.userId }).from(authCredentials)
+      .where(eq(authCredentials.userId, req.profile!.id)).limit(1);
+    if (sameAccount) {
+      await issueSession(req, res, req.profile!.id);
+      res.json(profileResponse(req.profile!));
+      return;
+    }
+    res.status(409).json({ error: "Cette adresse est déjà utilisée par un autre compte. Contactez l’équipe." });
+    return;
+  }
   await issueSession(req, res, req.profile!.id);
   res.status(201).json(profileResponse(req.profile!));
 });

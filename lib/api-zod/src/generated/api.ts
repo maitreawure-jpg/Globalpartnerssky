@@ -822,3 +822,19 @@ export const UpdateTeamMemberResponse = zod.object({
 })
 
 
+export const getLegacyMigrationStatusResponseTotalProfilesMin = 0;
+
+export const getLegacyMigrationStatusResponseMigratedProfilesMin = 0;
+
+export const getLegacyMigrationStatusResponseRemainingProfilesMin = 0;
+
+
+
+export const GetLegacyMigrationStatusResponse = zod.object({
+  "totalProfiles": zod.number().int().min(getLegacyMigrationStatusResponseTotalProfilesMin),
+  "migratedProfiles": zod.number().int().min(getLegacyMigrationStatusResponseMigratedProfilesMin),
+  "remainingProfiles": zod.number().int().min(getLegacyMigrationStatusResponseRemainingProfilesMin),
+  "clerkRetirementReady": zod.boolean()
+})
+
+

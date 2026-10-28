@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Users, Search } from 'lucide-react';
-import { useListTeamMembers, useUpdateTeamMember, getListTeamMembersQueryKey, type MemberInputRole, type Profile } from '@workspace/api-client-react';
+import { useGetLegacyMigrationStatus, useListTeamMembers, useUpdateTeamMember, getListTeamMembersQueryKey, type MemberInputRole, type Profile } from '@workspace/api-client-react';
 import { Protected } from '@/components/Guards';
 import { Skel, ErrorState, Empty } from '@/components/States';
 import { TeamShell } from '@/pages/team/TeamShell';
@@ -17,6 +17,7 @@ export default function TeamMembers() {
 
 function Members({ me }: { me: Profile }) {
   const list = useListTeamMembers({ query: { queryKey: getListTeamMembersQueryKey() } });
+  const migration = useGetLegacyMigrationStatus({ query: { refetchInterval: 30_000, refetchOnWindowFocus: true } });
   const upd = useUpdateTeamMember();
   const qc = useQueryClient();
   const [q, setQ] = useState('');
@@ -34,6 +35,12 @@ function Members({ me }: { me: Profile }) {
 
   return (
     <TeamShell me={me} title="Membres" sub="Comptes inscrits sur le site. Attribuez le rôle Conseiller ou Administrateur aux membres de l’équipe ; tout nouveau compte est client par défaut.">
+      {migration.isLoading ? <p className="auth-fine" aria-live="polite">Vérification des anciens comptes…</p>
+        : migration.isError ? <p className="form-error" role="alert">Impossible de vérifier l’avancement de la migration des comptes. Gardez Clerk actif et réessayez.</p>
+        : !migration.data ? <p className="auth-fine" aria-live="polite">Vérification des anciens comptes…</p>
+        : migration.data.clerkRetirementReady
+          ? <p className="auth-fine" role="status">Tous les profils ont un mot de passe KL-FINANCE. La suppression du pont Clerk peut être évaluée après vérification finale.</p>
+          : <p className="auth-fine" role="status">{migration.data.remainingProfiles} {migration.data.remainingProfiles > 1 ? 'anciens comptes' : 'ancien compte'} à migrer sur {migration.data.totalProfiles}. Gardez Clerk actif jusqu’à la migration de tous les clients et membres de l’équipe.</p>}
       <div className="toolbar"><label className="inline-search grow"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nom ou e-mail" aria-label="Rechercher un membre" data-testid="input-member-search" /></label></div>
       {upd.isError && <p className="form-error" role="alert">{errMsg(upd.error, 'Changement de rôle refusé.')}</p>}
       {list.isLoading ? <Skel lines={6} tall /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />

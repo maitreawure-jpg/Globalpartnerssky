@@ -29,6 +29,16 @@ export interface Profile {
   role: ProfileRole;
 }
 
+export interface LegacyMigrationStatus {
+  /** @minimum 0 */
+  totalProfiles: number;
+  /** @minimum 0 */
+  migratedProfiles: number;
+  /** @minimum 0 */
+  remainingProfiles: number;
+  clerkRetirementReady: boolean;
+}
+
 export interface SignUpInput {
   /**
      * @minLength 2

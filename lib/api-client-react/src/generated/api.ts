@@ -42,6 +42,7 @@ import type {
   InquiryInput,
   InquiryReceipt,
   InquiryUpdate,
+  LegacyMigrationStatus,
   ListApplicationsParams,
   ListContentParams,
   MemberInput,
@@ -566,13 +567,6 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
 
   return withQueryKey(query, queryOptions.queryKey);
 }
-
-
-
-
-
-
-
 export const getGetMeUrl = () => {
 
 
@@ -661,8 +655,6 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
 
   return withQueryKey(query, queryOptions.queryKey);
 }
-
-
 
 
 
@@ -763,13 +755,6 @@ export function useListContent<TData = Awaited<ReturnType<typeof listContent>>, 
 
   return withQueryKey(query, queryOptions.queryKey);
 }
-
-
-
-
-
-
-
 export const getGetContentPageUrl = (params: GetContentPageParams,) => {
   const normalizedParams = new URLSearchParams();
 
@@ -2397,3 +2382,91 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getUpdateTeamMemberMutationOptions(options), queryClient);
     }
 
+export const getGetLegacyMigrationStatusUrl = () => {
+
+
+
+
+  return `/api/team/migration-status`
+}
+
+export const getLegacyMigrationStatus = async ( options?: Parameters<typeof customFetch>[1]): Promise<LegacyMigrationStatus> => {
+
+  return customFetch<LegacyMigrationStatus>(getGetLegacyMigrationStatusUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetLegacyMigrationStatusQueryKey = () => {
+    return [
+    `/api/team/migration-status`
+    ] as const;
+    }
+
+
+export const getGetLegacyMigrationStatusQueryOptions = <TData = Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetLegacyMigrationStatusQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getLegacyMigrationStatus>>> = ({ signal }) => getLegacyMigrationStatus({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetLegacyMigrationStatusQueryResult = NonNullable<Awaited<ReturnType<typeof getLegacyMigrationStatus>>>
+export type GetLegacyMigrationStatusQueryError = ErrorType<unknown>
+
+
+export function useGetLegacyMigrationStatus<TData = Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLegacyMigrationStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getLegacyMigrationStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetLegacyMigrationStatus<TData = Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getLegacyMigrationStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getLegacyMigrationStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetLegacyMigrationStatus<TData = Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useGetLegacyMigrationStatus<TData = Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getLegacyMigrationStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetLegacyMigrationStatusQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}

@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { and, count, desc, eq, ne, sql } from "drizzle-orm";
-import { db, applications, inquiries, profiles } from "@workspace/db";
-import { ListInquiriesResponse, UpdateInquiryBody, UpdateInquiryResponse, GetTeamSummaryResponse, ListTeamMembersResponse, UpdateTeamMemberBody, UpdateTeamMemberResponse } from "@workspace/api-zod";
+import { db, applications, inquiries, profiles, authCredentials } from "@workspace/db";
+import { ListInquiriesResponse, UpdateInquiryBody, UpdateInquiryResponse, GetTeamSummaryResponse, GetLegacyMigrationStatusResponse, ListTeamMembersResponse, UpdateTeamMemberBody, UpdateTeamMemberResponse } from "@workspace/api-zod";
 import { authenticated, staffOnly, adminOnly } from "../middlewares/auth";
 
 export const teamRouter = Router();
@@ -36,6 +36,22 @@ teamRouter.patch("/team/inquiries/:id", async (req, res) => {
 teamRouter.get("/team/members", adminOnly, async (_req, res) => {
   const rows = await db.select().from(profiles).orderBy(desc(profiles.createdAt));
   res.json(ListTeamMembersResponse.parse(rows));
+});
+
+teamRouter.get("/team/migration-status", adminOnly, async (_req, res) => {
+  const [counts] = await db.select({
+    totalProfiles: count(profiles.id),
+    migratedProfiles: count(authCredentials.userId),
+  }).from(profiles).leftJoin(authCredentials, eq(authCredentials.userId, profiles.id));
+  const totalProfiles = counts.totalProfiles;
+  const migratedProfiles = counts.migratedProfiles;
+  const remainingProfiles = totalProfiles - migratedProfiles;
+  res.json(GetLegacyMigrationStatusResponse.parse({
+    totalProfiles,
+    migratedProfiles,
+    remainingProfiles,
+    clerkRetirementReady: remainingProfiles === 0,
+  }));
 });
 
 teamRouter.patch("/team/members", adminOnly, async (req, res) => {

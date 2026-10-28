@@ -32,6 +32,7 @@ export * from './inquiryReceipt';
 export * from './inquiryStatus';
 export * from './inquiryUpdate';
 export * from './inquiryUpdateStatus';
+export * from './legacyMigrationStatus';
 export * from './listApplicationsParams';
 export * from './listContentParams';
 export * from './memberInput';

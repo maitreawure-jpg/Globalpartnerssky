@@ -134,7 +134,7 @@ export function PasswordUpgradeForm() {
       if (!response.ok) throw new Error(payload.error || 'Migration impossible. Réessayez.');
       queryClient.clear();
       queryClient.setQueryData(getGetMeQueryKey(), payload as Profile);
-      navigate('/espace-client');
+      navigate(payload.role === 'client' ? '/espace-client' : '/equipe');
     } catch (cause) {
       setError(errMsg(cause, 'Migration impossible. Réessayez.'));
     } finally {
@@ -147,7 +147,7 @@ export function PasswordUpgradeForm() {
       <span className="auth-card-icon"><ShieldCheck size={22} aria-hidden="true" /></span>
       <span className="eyebrow red">Migration sécurisée</span>
       <h2>Conservez vos dossiers</h2>
-      <p className="auth-intro">Votre ancien compte est connecté. Choisissez un mot de passe KL-FINANCE pour conserver l’accès à votre espace et à vos dossiers.</p>
+      <p className="auth-intro">Votre ancien compte est connecté. Choisissez un mot de passe KL-FINANCE : votre profil, votre rôle d’équipe et les dossiers associés restent inchangés.</p>
       <label className="auth-field">
         <span>Nouveau mot de passe</span>
         <input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={8} maxLength={128} required />
