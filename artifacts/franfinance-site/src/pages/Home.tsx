@@ -1,7 +1,7 @@
 import { Link } from 'wouter';
-import { ArrowRight, ArrowDownRight, ClipboardList, FolderLock, MessagesSquare, Calculator, ChevronRight, RefreshCcw, Umbrella, BookOpen, Compass } from 'lucide-react';
+import { ArrowRight, ClipboardList, FolderLock, MessagesSquare, ChevronRight, RefreshCcw, Umbrella, BookOpen, Compass } from 'lucide-react';
 import { credits, creditHref, groups, img } from '@/data';
-import { HashLink } from '@/components/HashLink';
+import { HeroSlider } from '@/components/HeroSlider';
 
 const faq = [
   { q: 'Peut-on déposer une demande de crédit sur ce site ?', a: 'Oui. Depuis votre espace client, vous préparez une demande en quatre étapes, déposez vos justificatifs et l’envoyez à l’équipe KL-FINANCE qui l’étudie. L’envoi d’une demande et un éventuel avis favorable ne constituent ni une offre ni un contrat de crédit.' },
@@ -14,25 +14,7 @@ const faq = [
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div className="container hero-wrap">
-          <div className="hero-copy reveal">
-            <span className="eyebrow">Crédit à la consommation, en clair</span>
-            <h1>Comprendre son crédit, puis <em>déposer</em> sa demande.</h1>
-            <p>KL-FINANCE décrypte onze solutions de crédit, puis vous permet de préparer votre demande, de déposer vos justificatifs et de suivre son étude par notre équipe, depuis un espace sécurisé.</p>
-            <div className="hero-actions">
-              <Link href="/demande-credit" className="button button-red" data-testid="link-apply-hero">Préparer ma demande <ArrowRight size={17} aria-hidden="true" /></Link>
-              <Link href="/simulation" className="button button-ghost" data-testid="link-simulation-hero">Estimer une mensualité <Calculator size={17} aria-hidden="true" /></Link>
-              <HashLink id="solutions" className="button button-ghost">Explorer les crédits <ArrowDownRight size={17} aria-hidden="true" /></HashLink>
-            </div>
-            <p className="hero-note">Une demande étudiée n’est ni une offre ni un accord de financement. Aucun identifiant bancaire demandé.</p>
-          </div>
-          <figure className="hero-visual reveal d2">
-            <img src={img('projet-personnel.jpg')} alt="Un couple prépare son projet à la maison" />
-            <figcaption><strong>11 guides</strong><span>une famille de crédit par page</span></figcaption>
-          </figure>
-        </div>
-      </section>
+      <HeroSlider />
 
       <section className="section" id="solutions" aria-labelledby="sol-t">
         <div className="container">

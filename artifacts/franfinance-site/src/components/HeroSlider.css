@@ -1,0 +1,50 @@
+.hs { position: relative; background: var(--navy); color: #fff; overflow: hidden; }
+.hs-stage { position: relative; height: clamp(560px, 78vh, 760px); }
+.hs-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; display: flex; align-items: center; }
+.hs-slide.is-active { opacity: 1; visibility: visible; transition: opacity .9s ease; z-index: 1; }
+.hs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 7.5s ease-out; }
+.hs-slide.is-active .hs-img { transform: scale(1); }
+.hs-shade { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(8,18,44,.94) 0%, rgba(8,18,44,.82) 38%, rgba(12,26,61,.35) 72%, rgba(12,26,61,.15) 100%),
+  linear-gradient(0deg, rgba(8,18,44,.85) 0%, rgba(8,18,44,0) 35%); }
+.hs-copy { position: relative; padding-bottom: 70px; }
+.hs-copy > * { max-width: 640px; }
+.hs-slide.is-active .hs-copy > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.hs-slide.is-active .hs-copy > :nth-child(2) { animation-delay: .1s; }
+.hs-slide.is-active .hs-copy > :nth-child(3) { animation-delay: .2s; }
+.hs-slide.is-active .hs-copy > :nth-child(4) { animation-delay: .3s; }
+.hs-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; color: var(--tone); margin-bottom: 18px; }
+.hs-kicker::before { content: ''; width: 34px; height: 3px; background: var(--tone); border-radius: 2px; }
+.hs-title { font-size: clamp(2.5rem, 6vw, 4.8rem); font-weight: 600; color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.hs-title em { display: block; font-style: italic; font-weight: 500; }
+.hs-text { font-size: 1.14rem; color: #e6eaf6; line-height: 1.6; margin: 0; }
+.hs-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hs-cta { box-shadow: 0 14px 30px -12px rgba(224,30,55,.7); }
+.hs-bar { position: absolute; left: 0; right: 0; bottom: 22px; margin-inline: auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.hs-note { margin: 0; font-size: .8rem; color: #aab4d4; max-width: 420px; }
+.hs-controls { display: flex; align-items: center; gap: 8px; background: rgba(8,18,44,.6); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.14); padding: 6px 12px 6px 6px; border-radius: 999px; }
+.hs-btn { width: 40px; height: 40px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .15s, border-color .15s; }
+.hs-btn:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+.hs-dots { display: flex; gap: 4px; }
+.hs-dot { width: 30px; height: 28px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; align-items: center; }
+.hs-dot span { display: block; height: 4px; border-radius: 4px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
+.hs-dot span::after { content: ''; position: absolute; inset: 0; background: var(--tone); transform: scaleX(0); transform-origin: left; }
+.hs-dot.is-active span::after { transform: scaleX(1); }
+.hs-dot span.run::after { animation: hs-fill linear both; animation-duration: inherit; }
+.hs-count { font: 700 .8rem var(--body); color: #c9d0e6; letter-spacing: .08em; margin-left: 6px; font-variant-numeric: tabular-nums; }
+@keyframes hs-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 760px) {
+  .hs-stage { height: clamp(600px, 88svh, 720px); }
+  .hs-slide { align-items: flex-end; }
+  .hs-shade { background: linear-gradient(0deg, rgba(8,18,44,.97) 0%, rgba(8,18,44,.85) 50%, rgba(8,18,44,.3) 100%); }
+  .hs-copy { padding-bottom: 96px; }
+  .hs-text { font-size: 1rem; }
+  .hs-actions .button { flex: 1 1 auto; padding: 13px 18px; }
+  .hs-bar { flex-direction: column-reverse; align-items: stretch; gap: 10px; bottom: 14px; }
+  .hs-note { display: none; }
+  .hs-controls { justify-content: center; }
+  .hs-dot { width: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-img, .hs-slide.is-active .hs-img { transform: none; }
+}
