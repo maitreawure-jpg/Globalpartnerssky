@@ -14,18 +14,6 @@ const passwordSchema = z.string().regex(PASSWORD_RULE, "Le mot de passe doit con
 
 const limits = new Map<string, { count: number; expiresAt: number }>();
 
-function databaseFailureKind(error: unknown): string {
-  const message = error instanceof Error ? error.message.toLowerCase() : "";
-  if (/relation .* does not exist/.test(message)) return "missing-table";
-  if (/permission denied/.test(message)) return "database-permissions";
-  if (/password authentication failed/.test(message)) return "database-authentication";
-  if (/enotfound|eai_again/.test(message)) return "database-dns";
-  if (/econnrefused/.test(message)) return "database-connection-refused";
-  if (/timeout|etimedout/.test(message)) return "database-timeout";
-  if (/ssl|certificate/.test(message)) return "database-tls";
-  return "database-query-failed";
-}
-
 authenticationRouter.use("/auth", async (req, res, next) => {
   try {
     await db.select({ id: authSessions.id }).from(authSessions).limit(0);
