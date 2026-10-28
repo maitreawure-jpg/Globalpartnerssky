@@ -25,7 +25,7 @@ publicRouter.get("/content", (req, res) => {
 
 publicRouter.get("/content/page", (req, res) => {
   const page = byPath.get(canonical(String(req.query.path ?? "")));
-  if (!page) { res.status(404).json({ error: "Page introuvable." }); return; }
+  if (!page) { res.status(404).json({ error: "Sivua ei löytynyt." }); return; }
   res.json(GetContentPageResponse.parse(page));
 });
 
@@ -33,17 +33,17 @@ const submissions = new Map<string, { count: number; expires: number }>();
 publicRouter.post("/inquiries", async (req, res) => {
   const normalized = req.body && typeof req.body === "object" ? Object.fromEntries(Object.entries(req.body).map(([key, value]) => [key, typeof value === "string" ? value.trim() : value])) : req.body;
   const parsed = CreateInquiryBody.safeParse(normalized);
-  if (!parsed.success) { res.status(400).json({ error: "Vérifiez les champs du formulaire." }); return; }
+  if (!parsed.success) { res.status(400).json({ error: "Tarkista lomakkeen kentät." }); return; }
   const body = parsed.data;
-  if (!body.consent) { res.status(400).json({ error: "Votre accord est nécessaire pour traiter cette demande." }); return; }
+  if (!body.consent) { res.status(400).json({ error: "Suostumuksesi vaaditaan hakemuksen käsittelyyn." }); return; }
   if (body.kind === "callback" && (!body.phone || !/^[+\d(). -]{8,25}$/.test(body.phone) || body.phone.replace(/\D/g, "").length < 8)) {
-    res.status(400).json({ error: "Indiquez un numéro de téléphone valide pour le rappel." }); return;
+    res.status(400).json({ error: "Ilmoita kelvollinen puhelinnumero takaisinsoittoa varten." }); return;
   }
   const now = Date.now();
   for (const [key, entry] of submissions) if (entry.expires < now) submissions.delete(key);
   const key = req.ip ?? "unknown";
   const entry = submissions.get(key) ?? { count: 0, expires: now + 3600000 };
-  if (entry.count >= 12) { res.status(429).json({ error: "Trop de demandes. Réessayez plus tard." }); return; }
+  if (entry.count >= 12) { res.status(429).json({ error: "Liikaa pyyntöjä. Yritä myöhemmin uudelleen." }); return; }
   entry.count++; submissions.set(key, entry);
   const reference = `GP-C-${randomUUID().slice(0, 8).toUpperCase()}`;
   await db.insert(inquiries).values({
@@ -51,6 +51,6 @@ publicRouter.post("/inquiries", async (req, res) => {
     phone: body.phone?.trim() || null, message: body.message.trim(), consent: true,
   });
   res.status(201).json(CreateInquiryResponse.parse({
-    reference, message: "Votre demande est enregistrée dans la file de traitement de l’équipe KL-FINANCE. Aucun accord de financement ni délai de rappel n’est garanti.",
+    reference, message: "Hakemuksesi on kirjattu KL-FINANCE-tiimin käsittelyjonoon. Rahoitusta tai tiettyä takaisinsoittoaikaa ei taata.",
   }));
 });

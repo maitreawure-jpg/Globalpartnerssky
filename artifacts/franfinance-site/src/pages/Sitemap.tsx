@@ -9,12 +9,12 @@ import { useMeta } from '@/lib/meta';
 const params = { limit: 500 };
 
 export default function Sitemap() {
-  useMeta('Plan du site — KL-FINANCE');
+  useMeta("Sivustokartta — KL-FINANCE");
   const list = useListContent(params, { query: { queryKey: getListContentQueryKey(params) } });
   const groups = useMemo(() => {
     const m = new Map<string, ContentSummary[]>();
     (list.data?.items ?? []).forEach((i) => {
-      const seg = i.path.split('/').filter(Boolean)[0] ?? 'accueil';
+      const seg = i.path.split('/').filter(Boolean)[0] ?? 'Etusivu';
       m.set(seg, [...(m.get(seg) ?? []), i]);
     });
     return [...m.entries()].sort((a, b) => b[1].length - a[1].length);
@@ -24,28 +24,28 @@ export default function Sitemap() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow"><MapIcon size={15} aria-hidden="true" /> Plan du site</span>
-          <h1>Toutes les pages, en un coup d’œil.</h1>
-          {list.data && <p data-testid="text-sitemap-total">{list.data.total} contenus publiés, plus les services et espaces sécurisés.</p>}
+          <span className="eyebrow"><MapIcon size={15} aria-hidden="true" /> Sivustokartta</span>
+          <h1>Kaikki sivut yhdellä silmäyksellä.</h1>
+          {list.data && <p data-testid="text-sitemap-total">{list.data.total} julkaistut sisällöt sekä palvelut ja suojatut tilat.</p>}
         </div>
       </section>
       <section className="section">
         <div className="container map-grid">
           <div className="map-col">
-            <h2>Services</h2>
+            <h2>Palvelut</h2>
             <ul>
-              <li><Link href="/">Accueil</Link></li>
-              <li><Link href="/simulation">Calculateur de mensualité</Link></li>
-              <li><Link href="/demande-credit">Préparer une demande</Link></li>
-              <li><Link href="/espace-client">Espace client</Link></li>
-              <li><Link href="/contactez-nous/">Contact</Link></li>
-              <li><Link href="/etre-rappele-conseiller-franfinance/">Être rappelé</Link></li>
-              <li><Link href="/reclamations/">Réclamations</Link></li>
-              <li><Link href="/desinscription/">Désinscription</Link></li>
-              <li><Link href="/gestion-des-cookies/">Gestion des cookies</Link></li>
-              <li><Link href="/recherche">Recherche</Link></li>
+              <li><Link href="/">Etusivu</Link></li>
+              <li><Link href="/simulation">Kuukausierälaskuri</Link></li>
+              <li><Link href="/demande-credit">Valmistele hakemus</Link></li>
+              <li><Link href="/espace-client">Asiakaspalvelu</Link></li>
+              <li><Link href="/contactez-nous/">Yhteystiedot</Link></li>
+              <li><Link href="/etre-rappele-conseiller-franfinance/">Pyydä takaisinsoittoa</Link></li>
+              <li><Link href="/reclamations/">Reklamaatiot</Link></li>
+              <li><Link href="/desinscription/">Peruuta tilaus</Link></li>
+              <li><Link href="/gestion-des-cookies/">Evästeiden hallinta</Link></li>
+              <li><Link href="/recherche">Haku</Link></li>
             </ul>
-            <h2>Solutions de crédit</h2>
+            <h2>Luottoratkaisut</h2>
             <ul>{credits.map((c) => <li key={c.slug}><Link href={creditHref(c.slug)}>{c.label}</Link></li>)}</ul>
           </div>
           {list.isLoading ? <Skel lines={10} /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} /> : groups.map(([seg, items]) => (

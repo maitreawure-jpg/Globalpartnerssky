@@ -23,7 +23,7 @@ export function useRefreshCase(id: string) {
 }
 
 export function Timeline({ events }: { events: CaseEvent[] }) {
-  if (!events.length) return <p className="fine">Aucun événement pour le moment.</p>;
+  if (!events.length) return <p className="fine">Ei tapahtumia tällä hetkellä.</p>;
   const sorted = events.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   return (
     <ol className="timeline" data-testid="list-timeline">
@@ -76,14 +76,14 @@ export function Messages({ appId, messages, staff, canWrite }: { appId: string; 
   return (
     <div className="msgs">
       {sorted.length === 0 ? (
-        <Empty icon={<MessageSquare size={20} />} title="Aucun message">{staff ? 'Écrivez au client ou laissez une note interne.' : 'Posez votre question à l’équipe ici : la réponse apparaîtra dans ce fil.'}</Empty>
+        <Empty icon={<MessageSquare size={20} />} title="Ei viestejä">{staff ? "Kirjoita asiakkaalle tai jätä sisäinen muistiinpano." : "Esitä kysymyksesi tiimille tässä: vastaus ilmestyy tähän ketjuun."}</Empty>
       ) : (
         <ul className="msg-list" data-testid="list-messages">
           {sorted.map((m) => (
             <li key={m.id} className={`msg${m.internal ? ' is-internal' : ''}`} data-testid={`message-${m.id}`}>
               <div className="msg-head">
                 <strong>{m.senderName}</strong>
-                {m.internal && <span className="badge tone-internal"><Lock size={11} /> Note interne</span>}
+                {m.internal && <span className="badge tone-internal"><Lock size={11} /> Sisäinen muistiinpano</span>}
                 <time dateTime={m.createdAt}>{fmtDateTime(m.createdAt)}</time>
               </div>
               <p>{m.text}</p>
@@ -93,19 +93,19 @@ export function Messages({ appId, messages, staff, canWrite }: { appId: string; 
       )}
       {canWrite && (
         <form className={`msg-form${internal ? ' is-internal' : ''}`} onSubmit={send}>
-          <label className="sr" htmlFor={`msg-${appId}`}>Votre message</label>
+          <label className="sr" htmlFor={`msg-${appId}`}>Viestisi</label>
           <textarea id={`msg-${appId}`} rows={3} maxLength={4000} value={text} disabled={add.isPending || checking} onChange={(e) => { setText(e.target.value); setSent(false); }}
-            placeholder={staff ? (internal ? 'Note visible uniquement par l’équipe…' : 'Message visible par le client…') : 'Votre message à l’équipe…'} data-testid="input-case-message" />
+            placeholder={staff ? (internal ? "Muistiinpano näkyy vain tiimille…" : "Viesti näkyy asiakkaalle…") : "Viestisi tiimille…"} data-testid="input-case-message" />
           <div className="msg-actions">
             {staff && (
-              <label className="check sm"><input type="checkbox" checked={internal} disabled={add.isPending || checking} onChange={(e) => { setInternal(e.target.checked); setSent(false); }} data-testid="checkbox-internal" /><span><Lock size={13} /> Note interne (jamais visible par le client)</span></label>
+              <label className="check sm"><input type="checkbox" checked={internal} disabled={add.isPending || checking} onChange={(e) => { setInternal(e.target.checked); setSent(false); }} data-testid="checkbox-internal" /><span><Lock size={13} /> Sisäinen muistiinpano (ei koskaan näy asiakkaalle)</span></label>
             )}
             <button type="submit" className="btn-solid" disabled={add.isPending || checking || !text.trim()} data-testid="button-send-message">
-              {add.isPending || checking ? <Loader2 size={15} className="spin" /> : <Send size={15} />} {checking ? 'Vérification…' : 'Envoyer'}
+              {add.isPending || checking ? <Loader2 size={15} className="spin" /> : <Send size={15} />} {checking ? 'Tarkistetaan…' : 'Lähetä'}
             </button>
           </div>
-          {sent && <p role="status" data-testid="text-message-sent">Message enregistré.</p>}
-          {add.isError && !checking && <p className="form-error" role="alert">{errMsg(add.error, 'Impossible de confirmer l’enregistrement. Vous pouvez réessayer sans créer de doublon.')}</p>}
+          {sent && <p role="status" data-testid="text-message-sent">Viesti tallennettu.</p>}
+          {add.isError && !checking && <p className="form-error" role="alert">{errMsg(add.error, "Tallennusta ei voitu vahvistaa. Voit yrittää uudelleen luomatta duplikaattia.")}</p>}
         </form>
       )}
     </div>
@@ -115,7 +115,7 @@ export function Messages({ appId, messages, staff, canWrite }: { appId: string; 
 const ACCEPT: DocumentInputContentType[] = ['application/pdf', 'image/jpeg', 'image/png'];
 const MAX = 10 * 1024 * 1024;
 type Stage = 'idle' | 'request' | 'upload' | 'complete';
-const STAGE_LABEL: Record<Stage, string> = { idle: '', request: 'Préparation du dépôt…', upload: 'Envoi du fichier…', complete: 'Finalisation…' };
+const STAGE_LABEL: Record<Stage, string> = { idle: '', request: "Valmistellaan lähetystä…", upload: "Lähetetään tiedostoa…", complete: 'Finalisation…' };
 
 export function Documents({ appId, documents, canUpload, canDelete }: { appId: string; documents: CaseDocument[]; canUpload: boolean; canDelete: boolean }) {
   const input = useRef<HTMLInputElement>(null);
@@ -131,9 +131,9 @@ export function Documents({ appId, documents, canUpload, canDelete }: { appId: s
   const onFile = async (file: File | undefined) => {
     if (!file) return;
     setError('');
-    if (!ACCEPT.includes(file.type as DocumentInputContentType)) { setError('Format non accepté : PDF, JPEG ou PNG uniquement.'); return; }
-    if (file.size > MAX) { setError('Fichier trop volumineux : 10 Mo maximum.'); return; }
-    if (file.size < 1) { setError('Le fichier est vide.'); return; }
+    if (!ACCEPT.includes(file.type as DocumentInputContentType)) { setError("Muotoa ei hyväksytä: vain PDF, JPEG tai PNG."); return; }
+    if (file.size > MAX) { setError("Tiedosto on liian suuri: enintään 10 Mt."); return; }
+    if (file.size < 1) { setError("Tiedosto on tyhjä."); return; }
     try {
       setStage('request');
       const { document, uploadUrl } = await reqUp.mutateAsync({ id: appId, data: { name: file.name.slice(0, 150), contentType: file.type as DocumentInputContentType, size: file.size } });
@@ -144,7 +144,7 @@ export function Documents({ appId, documents, canUpload, canDelete }: { appId: s
       await complete.mutateAsync({ id: document.id });
       refresh();
     } catch (e) {
-      setError((e as Error).message === 'upload' ? 'Le transfert du fichier a échoué. Vérifiez votre connexion et réessayez.' : errMsg(e, 'Le dépôt a échoué. Réessayez.'));
+      setError((e as Error).message === 'upload' ? "Tiedoston siirto epäonnistui. Tarkista yhteytesi ja yritä uudelleen." : errMsg(e, "Lähetys epäonnistui. Yritä uudelleen."));
     } finally {
       setStage('idle');
       if (input.current) input.current.value = '';
@@ -155,21 +155,21 @@ export function Documents({ appId, documents, canUpload, canDelete }: { appId: s
   return (
     <div className="docs">
       {uploaded.length === 0 ? (
-        <Empty icon={<Paperclip size={20} />} title="Aucune pièce déposée">{canUpload ? 'Justificatif d’identité, de domicile, de revenus : déposez-les ici au format PDF, JPEG ou PNG.' : 'Aucune pièce n’a été déposée sur ce dossier.'}</Empty>
+        <Empty icon={<Paperclip size={20} />} title="Ei liitteitä">{canUpload ? "Henkilöllisyystodistus, kotipaikkatodistus, tulotiedot: lataa ne tähän PDF-, JPEG- tai PNG-muodossa." : "Tähän hakemukseen ei ole ladattu liitteitä."}</Empty>
       ) : (
         <ul className="doc-list" data-testid="list-documents">
           {uploaded.map((d) => (
             <li key={d.id} data-testid={`document-${d.id}`}>
               <span className="doc-ico">{d.contentType === 'application/pdf' ? 'PDF' : d.contentType === 'image/png' ? 'PNG' : 'JPG'}</span>
               <div className="doc-meta"><strong>{d.name}</strong><span>{fmtSize(d.size)} · {fmtDateTime(d.createdAt)}</span></div>
-              <a className="icon-btn sm" href={getDownloadDocumentUrl(d.id)} aria-label={`Télécharger ${d.name}`} data-testid={`link-download-${d.id}`}><Download size={16} /></a>
+              <a className="icon-btn sm" href={getDownloadDocumentUrl(d.id)} aria-label={`Lataa ${d.name}`} data-testid={`link-download-${d.id}`}><Download size={16} /></a>
               {canDelete && (confirm === d.id ? (
                 <span className="confirm-inline">
-                  <button type="button" className="btn-danger sm" disabled={del.isPending} onClick={() => del.mutate({ id: d.id }, { onSuccess: () => { setConfirm(null); refresh(); } })} data-testid={`button-confirm-delete-${d.id}`}>Supprimer</button>
-                  <button type="button" className="btn-line sm" onClick={() => setConfirm(null)}>Annuler</button>
+                  <button type="button" className="btn-danger sm" disabled={del.isPending} onClick={() => del.mutate({ id: d.id }, { onSuccess: () => { setConfirm(null); refresh(); } })} data-testid={`button-confirm-delete-${d.id}`}>Poista</button>
+                  <button type="button" className="btn-line sm" onClick={() => setConfirm(null)}>Peruuta</button>
                 </span>
               ) : (
-                <button type="button" className="icon-btn sm" aria-label={`Supprimer ${d.name}`} onClick={() => setConfirm(d.id)} data-testid={`button-delete-${d.id}`}><Trash2 size={16} /></button>
+                <button type="button" className="icon-btn sm" aria-label={`Poista ${d.name}`} onClick={() => setConfirm(d.id)} data-testid={`button-delete-${d.id}`}><Trash2 size={16} /></button>
               ))}
             </li>
           ))}
@@ -182,9 +182,9 @@ export function Documents({ appId, documents, canUpload, canDelete }: { appId: s
             onChange={(e) => onFile(e.target.files?.[0])} disabled={busy} data-testid="input-file" />
           <label htmlFor={`file-${appId}`} className="drop-label">
             {busy ? <Loader2 size={22} className="spin" /> : <FileUp size={22} />}
-            <span>{busy ? STAGE_LABEL[stage] : <>Choisir un fichier <small>PDF, JPEG ou PNG · 10 Mo max.</small></>}</span>
+            <span>{busy ? STAGE_LABEL[stage] : <>Valitse tiedosto<small>PDF, JPEG tai PNG · enintään 10 Mt.</small></>}</span>
           </label>
-          <p className="fine"><Lock size={12} /> Stockage privé : seul le titulaire du dossier et l’équipe autorisée peuvent télécharger ces pièces.</p>
+          <p className="fine"><Lock size={12} /> Yksityinen tallennustila: vain hakemuksen omistaja ja valtuutettu tiimi voivat ladata näitä liitteitä.</p>
         </div>
       )}
       {error && <p className="form-error" role="alert" data-testid="text-upload-error">{error}</p>}

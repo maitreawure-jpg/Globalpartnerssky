@@ -27,9 +27,9 @@ teamRouter.get("/team/inquiries", async (_req, res) => {
 
 teamRouter.patch("/team/inquiries/:id", async (req, res) => {
   const parsed = UpdateInquiryBody.safeParse(req.body);
-  if (!parsed.success || !/^[0-9a-f-]{36}$/i.test(String(req.params.id))) { res.status(400).json({ error: "Demande invalide." }); return; }
+  if (!parsed.success || !/^[0-9a-f-]{36}$/i.test(String(req.params.id))) { res.status(400).json({ error: "Virheellinen hakemus." }); return; }
   const [row] = await db.update(inquiries).set(parsed.data).where(eq(inquiries.id, String(req.params.id))).returning();
-  if (!row) { res.status(404).json({ error: "Demande introuvable." }); return; }
+  if (!row) { res.status(404).json({ error: "Hakemusta ei löytynyt." }); return; }
   res.json(UpdateInquiryResponse.parse(JSON.parse(JSON.stringify({ ...row, phone: row.phone ?? undefined }))));
 });
 
@@ -56,9 +56,9 @@ teamRouter.get("/team/migration-status", adminOnly, async (_req, res) => {
 
 teamRouter.patch("/team/members", adminOnly, async (req, res) => {
   const parsed = UpdateTeamMemberBody.safeParse(req.body);
-  if (!parsed.success) { res.status(400).json({ error: "Rôle invalide." }); return; }
-  if (parsed.data.id === req.profile!.id) { res.status(409).json({ error: "Vous ne pouvez pas modifier votre propre rôle." }); return; }
+  if (!parsed.success) { res.status(400).json({ error: "Virheellinen rooli." }); return; }
+  if (parsed.data.id === req.profile!.id) { res.status(409).json({ error: "Et voi muuttaa omaa rooliasi." }); return; }
   const [row] = await db.update(profiles).set({ role: parsed.data.role }).where(eq(profiles.id, parsed.data.id)).returning();
-  if (!row) { res.status(404).json({ error: "Compte introuvable. Le membre doit d’abord se connecter." }); return; }
+  if (!row) { res.status(404).json({ error: "Tiliä ei löytynyt. Jäsenen on kirjauduttava sisään ensin." }); return; }
   res.json(UpdateTeamMemberResponse.parse(row));
 });

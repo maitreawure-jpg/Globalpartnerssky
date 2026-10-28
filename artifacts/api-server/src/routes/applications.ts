@@ -17,14 +17,14 @@ applicationsRouter.use(["/applications", "/documents"], authenticated);
 const storage = new ObjectStorageService();
 const json = <T>(v: T) => JSON.parse(JSON.stringify(v));
 const validId = z.uuid();
-const statusNames = { draft: "Brouillon", submitted: "Demande transmise", review: "En cours d’étude", documents_requested: "Pièces demandées", approved: "Avis favorable non contractuel", rejected: "Demande non retenue", cancelled: "Demande retirée" };
+const statusNames = { draft: "Luonnos", submitted: "Hakemus lähetetty", review: "Tarkistettavana", documents_requested: "Liitteitä pyydetty", approved: "Ei-sopimuksellinen myönteinen lausunto", rejected: "Hakemusta ei otettu vastaan", cancelled: "Hakemus peruttu" };
 
 async function getAuthorized(req: Request, res: Response, id: string): Promise<ApplicationRecord | undefined> {
-  if (!validId.safeParse(id).success) { res.status(404).json({ error: "Dossier introuvable." }); return; }
+  if (!validId.safeParse(id).success) { res.status(404).json({ error: "Hakemusta ei löytynyt." }); return; }
   const [app] = await db.select().from(applications).where(eq(applications.id, id));
   const owner = app?.ownerId === req.profile!.id;
   if (!app || (!owner && !(isStaff(req) && app.status !== "draft"))) {
-    res.status(404).json({ error: "Dossier introuvable." }); return;
+    res.status(404).json({ error: "Hakemusta ei löytynyt." }); return;
   }
   return app;
 }
@@ -48,7 +48,7 @@ applicationsRouter.get("/applications", async (req, res) => {
   const staff = isStaff(req);
   const base = staff ? or(ne(applications.status, "draft"), eq(applications.ownerId, req.profile!.id)) : eq(applications.ownerId, req.profile!.id);
   const status = String(req.query.status ?? "");
-  if (status && !(status in statusNames)) { res.status(400).json({ error: "Statut invalide." }); return; }
+  if (status && !(status in statusNames)) { res.status(400).json({ error: "Virheellinen tila." }); return; }
   const query = String(req.query.q ?? "").trim().slice(0, 150).replace(/[%_]/g, "\\$&");
   const rows = await db.select().from(applications).where(and(base,
     status ? eq(applications.status, status as ApplicationRecord["status"]) : undefined,
@@ -59,12 +59,12 @@ applicationsRouter.get("/applications", async (req, res) => {
 
 applicationsRouter.post("/applications", async (req, res) => {
   const parsed = input(req.body);
-  if (!parsed.success) { res.status(400).json({ error: "Informations de dossier invalides." }); return; }
+  if (!parsed.success) { res.status(400).json({ error: "Virheelliset hakemustiedot." }); return; }
   const app = await db.transaction(async (tx) => {
     const [row] = await tx.insert(applications).values({
       ...parsed.data, reference: `GP-${randomUUID().slice(0, 8).toUpperCase()}`, ownerId: req.profile!.id, email: req.profile!.email,
     }).returning();
-    await tx.insert(caseEvents).values({ applicationId: row.id, actorId: req.profile!.id, label: "Brouillon enregistré" });
+    await tx.insert(caseEvents).values({ applicationId: row.id, actorId: req.profile!.id, label: "Luonnos tallennettu" });
     return row;
   });
   res.status(201).json(CreateApplicationResponse.parse(json(app)));
@@ -82,12 +82,12 @@ applicationsRouter.get("/applications/:id", async (req, res) => {
 
 applicationsRouter.patch("/applications/:id", async (req, res) => {
   const app = await getAuthorized(req, res, String(req.params.id)); if (!app) return;
-  if (app.ownerId !== req.profile!.id || app.status !== "draft") { res.status(409).json({ error: "Seul votre brouillon peut être modifié." }); return; }
+  if (app.ownerId !== req.profile!.id || app.status !== "draft") { res.status(409).json({ error: "Vain luonnostasi voi muokata." }); return; }
   const parsed = input(req.body, true);
-  if (!parsed.success) { res.status(400).json({ error: "Informations de dossier invalides." }); return; }
+  if (!parsed.success) { res.status(400).json({ error: "Virheelliset hakemustiedot." }); return; }
   const [row] = await db.update(applications).set({ ...parsed.data, updatedAt: new Date() })
     .where(and(eq(applications.id, app.id), eq(applications.status, "draft"))).returning();
-  if (!row) { res.status(409).json({ error: "Le dossier a été modifié. Actualisez la page." }); return; }
+  if (!row) { res.status(409).json({ error: "Hakemusta on muutettu. Päivitä sivu." }); return; }
   res.json(UpdateApplicationResponse.parse(json(row)));
 });
 
@@ -98,38 +98,38 @@ async function removeObject(path: string) {
 
 applicationsRouter.delete("/applications/:id", async (req, res) => {
   const app = await getAuthorized(req, res, String(req.params.id)); if (!app) return;
-  if (app.ownerId !== req.profile!.id || app.status !== "draft") { res.status(409).json({ error: "Seul votre brouillon peut être supprimé ; une demande transmise peut être retirée." }); return; }
+  if (app.ownerId !== req.profile!.id || app.status !== "draft") { res.status(409).json({ error: "Vain luonnoksen voi poistaa; lähetetyn hakemuksen voi peruuttaa." }); return; }
   const docs = await db.select().from(caseDocuments).where(eq(caseDocuments.applicationId, app.id));
   for (const doc of docs) await removeObject(doc.objectPath);
   const removed = await db.delete(applications).where(and(eq(applications.id, app.id), eq(applications.status, "draft"))).returning();
-  if (!removed.length) { res.status(409).json({ error: "Le statut du dossier a changé." }); return; }
+  if (!removed.length) { res.status(409).json({ error: "Hakemuksen tila on muuttunut." }); return; }
   res.json({ success: true });
 });
 
 applicationsRouter.post("/applications/:id/submit", async (req, res) => {
   const app = await getAuthorized(req, res, String(req.params.id)); if (!app) return;
-  if (app.ownerId !== req.profile!.id || app.status !== "draft") { res.status(409).json({ error: "Ce dossier ne peut pas être soumis." }); return; }
+  if (app.ownerId !== req.profile!.id || app.status !== "draft") { res.status(409).json({ error: "Tätä hakemusta ei voi lähettää." }); return; }
   const parsed = SubmitApplicationBody.safeParse(req.body);
-  if (!parsed.success || !parsed.data.consent) { res.status(400).json({ error: "Vous devez accepter la transmission pour étude manuelle." }); return; }
+  if (!parsed.success || !parsed.data.consent) { res.status(400).json({ error: "Sinun on hyväksyttävä lähetys manuaalista tarkistusta varten." }); return; }
   const updated = await db.transaction(async (tx) => {
     const [row] = await tx.update(applications).set({ status: "submitted", consentAt: new Date(), updatedAt: new Date() })
       .where(and(eq(applications.id, app.id), eq(applications.status, "draft"))).returning();
-    if (row) await tx.insert(caseEvents).values({ applicationId: app.id, actorId: req.profile!.id, label: "Demande transmise pour étude manuelle — sans engagement de financement" });
+    if (row) await tx.insert(caseEvents).values({ applicationId: app.id, actorId: req.profile!.id, label: "Hakemus lähetetty manuaaliseen tarkistukseen — ei rahoitussitoumusta" });
     return row;
   });
-  if (!updated) { res.status(409).json({ error: "La demande a déjà été transmise." }); return; }
+  if (!updated) { res.status(409).json({ error: "Hakemus on jo lähetetty." }); return; }
   res.json(SubmitApplicationResponse.parse(json(updated)));
 });
 
 applicationsRouter.patch("/applications/:id/status", async (req, res) => {
   const app = await getAuthorized(req, res, String(req.params.id)); if (!app) return;
   const parsed = UpdateApplicationStatusBody.safeParse(req.body);
-  if (!parsed.success) { res.status(400).json({ error: "Statut invalide." }); return; }
+  if (!parsed.success) { res.status(400).json({ error: "Virheellinen tila." }); return; }
   const { status, reason } = parsed.data;
   const active = ["draft", "submitted", "review", "documents_requested"].includes(app.status);
   if (!active || status === "draft" || status === "submitted" || status === app.status ||
       (!isStaff(req) && status !== "cancelled") || (app.status === "draft" && status !== "cancelled")) {
-    res.status(409).json({ error: "Cette transition n’est pas autorisée." }); return;
+    res.status(409).json({ error: "Tämä toiminto ei ole sallittu." }); return;
   }
   const updated = await db.transaction(async (tx) => {
     const [row] = await tx.update(applications).set({ status, updatedAt: new Date() })
@@ -139,18 +139,18 @@ applicationsRouter.patch("/applications/:id/status", async (req, res) => {
     });
     return row;
   });
-  if (!updated) { res.status(409).json({ error: "Le statut a changé. Actualisez." }); return; }
+  if (!updated) { res.status(409).json({ error: "Tila on muuttunut. Päivitä." }); return; }
   res.json(UpdateApplicationStatusResponse.parse(json(updated)));
 });
 
 applicationsRouter.post("/applications/:id/messages", async (req, res) => {
   const app = await getAuthorized(req, res, String(req.params.id)); if (!app) return;
   if (!isStaff(req) && ["approved", "rejected", "cancelled"].includes(app.status)) {
-    res.status(409).json({ error: "La messagerie de ce dossier est clôturée." }); return;
+    res.status(409).json({ error: "Tämän hakemuksen viestipalvelu on suljettu." }); return;
   }
   const parsed = AddApplicationMessageBody.safeParse(req.body);
-  if (!parsed.success || !parsed.data.text.trim()) { res.status(400).json({ error: "Écrivez un message." }); return; }
-  if (parsed.data.internal && !isStaff(req)) { res.status(403).json({ error: "Notes internes réservées à l’équipe." }); return; }
+  if (!parsed.success || !parsed.data.text.trim()) { res.status(400).json({ error: "Kirjoita viesti." }); return; }
+  if (parsed.data.internal && !isStaff(req)) { res.status(403).json({ error: "Sisäiset muistiinpanot ovat vain tiimille." }); return; }
   const requestedText = parsed.data.text.trim();
   const internal = parsed.data.internal ?? false;
   const clientMessageId = parsed.data.clientMessageId ?? randomUUID();
@@ -158,7 +158,7 @@ applicationsRouter.post("/applications/:id/messages", async (req, res) => {
     const [created] = await tx.insert(caseMessages).values({
       applicationId: app.id, senderId: req.profile!.id,
       clientMessageId,
-      senderName: isStaff(req) ? "Équipe KL-FINANCE" : `${app.firstName} ${app.lastName}`,
+      senderName: isStaff(req) ? "KL-FINANCE-tiimi" : `${app.firstName} ${app.lastName}`,
       text: requestedText, internal,
     }).onConflictDoNothing({ target: [caseMessages.applicationId, caseMessages.senderId, caseMessages.clientMessageId] }).returning();
     if (created) {
@@ -171,16 +171,16 @@ applicationsRouter.post("/applications/:id/messages", async (req, res) => {
     return existing;
   });
   if (!row || row.text !== requestedText || row.internal !== internal) {
-    res.status(409).json({ error: "Cette référence d’envoi a déjà été utilisée pour un autre message." }); return;
+    res.status(409).json({ error: "Tämä lähetysviite on jo käytetty toisessa viestissä." }); return;
   }
   res.status(201).json(AddApplicationMessageResponse.parse(json(row)));
 });
 
 applicationsRouter.post("/applications/:id/documents", async (req, res) => {
   const app = await getAuthorized(req, res, String(req.params.id)); if (!app) return;
-  if (["approved", "rejected", "cancelled"].includes(app.status)) { res.status(409).json({ error: "Le dossier est clôturé." }); return; }
+  if (["approved", "rejected", "cancelled"].includes(app.status)) { res.status(409).json({ error: "Hakemus on suljettu." }); return; }
   const parsed = RequestDocumentUploadBody.safeParse(req.body);
-  if (!parsed.success) { res.status(400).json({ error: "Choisissez un PDF, JPEG ou PNG de 10 Mo maximum." }); return; }
+  if (!parsed.success) { res.status(400).json({ error: "Valitse enintään 10 Mt:n kokoinen PDF, JPEG tai PNG." }); return; }
   const uploadUrl = await storage.getObjectEntityUploadURL();
   const [doc] = await db.insert(caseDocuments).values({
     ...parsed.data, name: parsed.data.name.replace(/[^\p{L}\p{N}._ ()-]/gu, "_"),
@@ -191,27 +191,27 @@ applicationsRouter.post("/applications/:id/documents", async (req, res) => {
 
 async function documentFor(req: Request, res: Response) {
   const id = String(req.params.id);
-  if (!validId.safeParse(id).success) { res.status(404).json({ error: "Document introuvable." }); return; }
+  if (!validId.safeParse(id).success) { res.status(404).json({ error: "Asiakirjaa ei löytynyt." }); return; }
   const [doc] = await db.select().from(caseDocuments).where(eq(caseDocuments.id, id));
-  if (!doc) { res.status(404).json({ error: "Document introuvable." }); return; }
+  if (!doc) { res.status(404).json({ error: "Asiakirjaa ei löytynyt." }); return; }
   if (!await getAuthorized(req, res, doc.applicationId)) return;
   return doc;
 }
 
 applicationsRouter.post("/documents/:id/complete", async (req, res) => {
   const doc = await documentFor(req, res); if (!doc) return;
-  if (doc.ownerId !== req.profile!.id) { res.status(403).json({ error: "Envoi réservé au déposant." }); return; }
+  if (doc.ownerId !== req.profile!.id) { res.status(403).json({ error: "Vain hakija voi lähettää tiedostoja." }); return; }
   if (doc.status === "uploaded") { res.json(CompleteDocumentUploadResponse.parse(json(doc))); return; }
   const [app] = await db.select().from(applications).where(eq(applications.id, doc.applicationId));
   if (["approved", "rejected", "cancelled"].includes(app.status)) {
     await removeObject(doc.objectPath);
     await db.delete(caseDocuments).where(eq(caseDocuments.id, doc.id));
-    res.status(409).json({ error: "Le dossier est clôturé ; cette pièce ne peut plus être ajoutée." }); return;
+    res.status(409).json({ error: "Hakemus on suljettu; tätä liitettä ei voi enää lisätä." }); return;
   }
   let file;
   try { file = await storage.getObjectEntityFile(doc.objectPath); }
   catch (error) {
-    if (error instanceof ObjectNotFoundError) { res.status(409).json({ error: "Le fichier n’a pas encore été envoyé." }); return; }
+    if (error instanceof ObjectNotFoundError) { res.status(409).json({ error: "Tiedostoa ei ole vielä lähetetty." }); return; }
     throw error;
   }
   const [meta] = await file.getMetadata();
@@ -225,7 +225,7 @@ applicationsRouter.post("/documents/:id/complete", async (req, res) => {
   if (!validType || Number(meta.size) !== doc.size || Number(meta.size) > 10485760 || meta.contentType !== doc.contentType) {
     await file.delete({ ignoreNotFound: true });
     await db.delete(caseDocuments).where(eq(caseDocuments.id, doc.id));
-    res.status(400).json({ error: "Le contenu, le format ou la taille du fichier ne correspond pas à un document accepté." }); return;
+    res.status(400).json({ error: "Tiedoston sisältö, muoto tai koko ei vastaa hyväksyttyä asiakirjaa." }); return;
   }
   // Move to an immutable server-only key: the temporary signed PUT must not
   // allow a verified document to be overwritten after validation.
@@ -235,7 +235,7 @@ applicationsRouter.post("/documents/:id/complete", async (req, res) => {
   const immutablePath = storage.normalizeObjectEntityPath(`https://storage.googleapis.com/${file.bucket.name}/${immutableName}`);
   const [row] = await db.transaction(async (tx) => {
     const rows = await tx.update(caseDocuments).set({ status: "uploaded", objectPath: immutablePath }).where(eq(caseDocuments.id, doc.id)).returning();
-    await tx.insert(caseEvents).values({ applicationId: doc.applicationId, actorId: req.profile!.id, label: "Une pièce justificative a été ajoutée" });
+    await tx.insert(caseEvents).values({ applicationId: doc.applicationId, actorId: req.profile!.id, label: "Liite lisätty" });
     return rows;
   });
   await uploadedVersion.delete({ ignoreNotFound: true });
@@ -244,7 +244,7 @@ applicationsRouter.post("/documents/:id/complete", async (req, res) => {
 
 applicationsRouter.get("/documents/:id/download", async (req, res) => {
   const doc = await documentFor(req, res); if (!doc) return;
-  if (doc.status !== "uploaded") { res.status(404).json({ error: "Fichier non disponible." }); return; }
+  if (doc.status !== "uploaded") { res.status(404).json({ error: "Tiedosto ei saatavilla." }); return; }
   const file = await storage.getObjectEntityFile(doc.objectPath);
   res.setHeader("Content-Type", doc.contentType);
   res.setHeader("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(doc.name)}`);
@@ -257,10 +257,10 @@ applicationsRouter.delete("/documents/:id/download", async (req, res) => {
   const doc = await documentFor(req, res); if (!doc) return;
   const [app] = await db.select().from(applications).where(eq(applications.id, doc.applicationId));
   if (!isStaff(req) && ["approved", "rejected", "cancelled"].includes(app.status)) {
-    res.status(409).json({ error: "Les documents d’un dossier clôturé ne peuvent plus être modifiés." }); return;
+    res.status(409).json({ error: "Suljetun hakemuksen asiakirjoja ei voi enää muokata." }); return;
   }
   await removeObject(doc.objectPath);
   await db.delete(caseDocuments).where(eq(caseDocuments.id, doc.id));
-  await db.insert(caseEvents).values({ applicationId: doc.applicationId, actorId: req.profile!.id, label: "Une pièce justificative a été supprimée" });
+  await db.insert(caseEvents).values({ applicationId: doc.applicationId, actorId: req.profile!.id, label: "Liite poistettu" });
   res.json({ success: true });
 });

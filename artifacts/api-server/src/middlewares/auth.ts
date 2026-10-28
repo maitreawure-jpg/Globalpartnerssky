@@ -32,18 +32,18 @@ export async function authenticated(req: Request, res: Response, next: NextFunct
       }
     }
     const userId = getAuth(req).userId;
-    if (!userId) { res.status(401).json({ error: "Connectez-vous pour continuer." }); return; }
+    if (!userId) { res.status(401).json({ error: "Kirjaudu sisään jatkaaksesi." }); return; }
     let [profile] = await db.select().from(profiles).where(eq(profiles.id, userId));
     const allowed = (process.env.GLOBALPARTNERSKY_ADMIN_EMAILS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
     if (!profile || (allowed.includes(profile.email.toLowerCase()) && !profile.adminBootstrapApplied)) {
       const user = await clerkClient.users.getUser(userId);
       const primary = user.emailAddresses.find((e) => e.id === user.primaryEmailAddressId && e.verification?.status === "verified");
-      if (!primary) { res.status(403).json({ error: "Une adresse e-mail vérifiée est nécessaire." }); return; }
+      if (!primary) { res.status(403).json({ error: "Vahvistettu sähköpostiosoite vaaditaan." }); return; }
       const email = primary.emailAddress.toLowerCase();
       const role = allowed.includes(email) ? "admin" : profile?.role ?? "client";
       const adminBootstrapApplied = allowed.includes(email) || profile?.adminBootstrapApplied || false;
       [profile] = await db.insert(profiles).values({
-        id: userId, email, name: [user.firstName, user.lastName].filter(Boolean).join(" ") || "Client KL-FINANCE", role, adminBootstrapApplied,
+        id: userId, email, name: [user.firstName, user.lastName].filter(Boolean).join(" ") || "Asiakas KL-FINANCE", role, adminBootstrapApplied,
       }).onConflictDoUpdate({ target: profiles.id, set: { email, role, adminBootstrapApplied } }).returning();
     }
     req.profile = profile;
@@ -52,11 +52,11 @@ export async function authenticated(req: Request, res: Response, next: NextFunct
 }
 
 export function staffOnly(req: Request, res: Response, next: NextFunction) {
-  if (!isStaff(req)) { res.status(403).json({ error: "Cet espace est réservé à l’équipe autorisée." }); return; }
+  if (!isStaff(req)) { res.status(403).json({ error: "Tämä näkymä on vain valtuutetun tiimin käytössä." }); return; }
   next();
 }
 
 export function adminOnly(req: Request, res: Response, next: NextFunction) {
-  if (req.profile?.role !== "admin") { res.status(403).json({ error: "Accès administrateur requis." }); return; }
+  if (req.profile?.role !== "admin") { res.status(403).json({ error: "Järjestelmänvalvojan oikeudet vaaditaan." }); return; }
   next();
 }

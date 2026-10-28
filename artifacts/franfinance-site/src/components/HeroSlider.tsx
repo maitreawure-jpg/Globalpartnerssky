@@ -10,12 +10,12 @@ type Slide = {
 };
 
 const slides: Slide[] = [
-  { image: 'projet-personnel.jpg', alt: 'Un couple prépare son projet à la maison', kicker: 'Prêt projet', title: 'Votre projet mérite', accent: 'un plan clair.', text: 'Préparez votre demande de crédit à votre rythme, déposez vos justificatifs et suivez son étude par l’équipe KL-FINANCE depuis un espace sécurisé.', cta: { href: '/demande-credit', label: 'Préparer ma demande' }, tone: '#ff5a6e' },
-  { image: 'travaux-interieur.jpg', alt: 'Une pièce lumineuse en cours de rénovation', kicker: 'Prêt travaux', title: 'Rénover chez soi,', accent: 'chantier par chantier.', text: 'Cuisine, salle de bains, extension : dimensionnez le montant à partir de vos devis et comprenez chaque option avant de vous engager.', cta: { href: '/solutions-credits/pret-travaux/', label: 'Lire le guide travaux' }, tone: '#ffb547' },
-  { image: 'transition-energetique.jpg', alt: 'Maison équipée de panneaux solaires sous un ciel clair', kicker: 'Rénovation énergétique', title: 'Consommer moins,', accent: 'financer mieux.', text: 'Isolation, pompe à chaleur, solaire : les bons réflexes pour articuler financement, aides publiques et artisans qualifiés.', cta: { href: '/solutions-credits/pret-eco/', label: 'Découvrir le Prêt Éco' }, tone: '#5ee0a8' },
-  { image: 'credit-auto.jpg', alt: 'Une voiture moderne sur une route de campagne', kicker: 'Crédit auto', title: 'La bonne voiture,', accent: 'le bon financement.', text: 'Crédit affecté, prêt personnel ou location : comparez les formules sur leur coût total, pas seulement sur la mensualité.', cta: { href: '/solutions-credits/credit-auto/', label: 'Comparer les formules' }, tone: '#6ec8ff' },
-  { image: 'credit-moto.jpg', alt: 'Une moto avec un casque sur une route de campagne', kicker: 'Crédit moto', title: 'Deux-roues,', accent: 'budget maîtrisé.', text: 'Moto, scooter, équipement de sécurité : une durée courte et une assurance anticipée gardent votre projet sur la bonne route.', cta: { href: '/solutions-credits/credit-moto/', label: 'Lire le guide moto' }, tone: '#ff8a4c' },
-  { image: 'equipement-tech.jpg', alt: 'Équipements électroniques et électroménagers modernes', kicker: 'Équipement & hi-tech', title: 'Remplacer un appareil', accent: 'sans surpayer.', text: 'Avant de financer un petit montant, estimez le coût total du crédit et comparez-le au prix de l’appareil.', cta: { href: '/simulation', label: 'Estimer une mensualité' }, tone: '#c49bff' },
+  { image: 'projet-personnel.jpg', alt: "Pariskunta valmistelee projektiaan kotona", kicker: "Projektilaina", title: "Projektisi ansaitsee", accent: "selkeän suunnitelman.", text: "Valmistele luottohakemuksesi omaan tahtiisi, lataa liitteet ja seuraa KL-FINANCE-tiimin tekemää arviointia suojatusta tilasta.", cta: { href: '/demande-credit', label: "Valmistele hakemukseni" }, tone: '#ff5a6e' },
+  { image: 'travaux-interieur.jpg', alt: "Valoisa huone remontin aikana", kicker: "Remonttilaina", title: "Remontoi kotona,", accent: "projekti kerrallaan.", text: "Keittiö, kylpyhuone, laajennus: määritä summa tarjousten perusteella ja ymmärrä jokainen vaihtoehto ennen sitoutumista.", cta: { href: '/solutions-credits/pret-travaux/', label: "Lue remonttiopas" }, tone: '#ffb547' },
+  { image: 'transition-energetique.jpg', alt: "Aurinkopaneeleilla varustettu talo kirkkaan taivaan alla", kicker: "Energiatehokas remontti", title: "Kuluta vähemmän,", accent: "rahoita paremmin.", text: "Eristys, lämpöpumppu, aurinkoenergia: oikeat keinot rahoituksen, julkisten tukien ja pätevien ammattilaisten yhteensovittamiseen.", cta: { href: '/solutions-credits/pret-eco/', label: "Tutustu Ekologiseen lainaan" }, tone: '#5ee0a8' },
+  { image: 'credit-auto.jpg', alt: "Nykyaikainen auto maantiellä", kicker: "Autolaina", title: "Oikea auto,", accent: "oikea rahoitus.", text: "Kohdennettu luotto, henkilökohtainen laina tai leasing: vertaile vaihtoehtoja niiden kokonaiskustannusten, ei vain kuukausierän perusteella.", cta: { href: '/solutions-credits/credit-auto/', label: "Vertaile vaihtoehtoja" }, tone: '#6ec8ff' },
+  { image: 'credit-moto.jpg', alt: "Moottoripyörä ja kypärä maantiellä", kicker: "Moottoripyörälaina", title: "Kaksipyöräinen,", accent: "budjetti hallinnassa.", text: "Moottoripyörä, skootteri, turvavarusteet: lyhyt laina-aika ja ennakoiva vakuutus pitävät projektisi oikealla tiellä.", cta: { href: '/solutions-credits/credit-moto/', label: "Lue moottoripyöräopas" }, tone: '#ff8a4c' },
+  { image: 'equipement-tech.jpg', alt: "Nykyaikaiset elektroniikkalaitteet ja kodinkoneet", kicker: "Laitteet ja hi-tech", title: "Vaihda laite", accent: "ylihintaa maksamatta.", text: "Ennen kuin rahoitat pientä summaa, arvioi lainan kokonaiskustannukset ja vertaa niitä laitteen hintaan.", cta: { href: '/simulation', label: "Arvioi kuukausierä" }, tone: '#c49bff' },
 ];
 
 const DELAY = 6500;
@@ -62,7 +62,7 @@ export function HeroSlider() {
       ref={rootRef}
       className="hs"
       aria-roledescription="carrousel"
-      aria-label="Préparer vos projets avec KL-FINANCE"
+      aria-label="Valmistele projektisi KL-FINANCE-palvelulla"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -78,8 +78,8 @@ export function HeroSlider() {
               key={sl.image}
               className={`hs-slide${active ? ' is-active' : ''}`}
               role="group"
-              aria-roledescription="diapositive"
-              aria-label={`${i + 1} sur ${slides.length} : ${sl.kicker}`}
+              aria-roledescription="dia"
+              aria-label={`${i + 1}/${slides.length}: ${sl.kicker}`}
               aria-hidden={!active}
               inert={!active || undefined}
               data-testid={`slide-hero-${i}`}
@@ -106,9 +106,9 @@ export function HeroSlider() {
                 <div className="hs-actions">
                   <Link href={sl.cta.href} className="button button-red hs-cta" data-testid={`link-hero-cta-${i}`}>{sl.cta.label} <ArrowRight size={17} aria-hidden="true" /></Link>
                   {sl.cta.href !== '/simulation' ? (
-                    <Link href="/simulation" className="button button-ghost" data-testid={`link-hero-sim-${i}`}>Simuler <Calculator size={17} aria-hidden="true" /></Link>
+                    <Link href="/simulation" className="button button-ghost" data-testid={`link-hero-sim-${i}`}>Simuloi<Calculator size={17} aria-hidden="true" /></Link>
                   ) : (
-                    <Link href="/demande-credit" className="button button-ghost" data-testid={`link-hero-apply-${i}`}>Préparer ma demande</Link>
+                    <Link href="/demande-credit" className="button button-ghost" data-testid={`link-hero-apply-${i}`}>Valmistele hakemukseni</Link>
                   )}
                 </div>
               </div>
@@ -118,12 +118,12 @@ export function HeroSlider() {
       </div>
 
       <div className="container hs-bar">
-        <p className="hs-note">Une demande étudiée n’est ni une offre ni un accord de financement. Aucun identifiant bancaire demandé.</p>
+        <p className="hs-note">Käsitelty hakemus ei ole rahoitustarjous eikä lainasopimus. Pankkitunnuksia ei kysytä.</p>
         <div className="hs-controls">
-          <button type="button" className="hs-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Mettre le défilement en pause' : 'Lancer le défilement'} data-testid="button-hero-play">
+          <button type="button" className="hs-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Keskeytä selaus" : "Käynnistä selaus"} data-testid="button-hero-play">
             {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
           </button>
-          <button type="button" className="hs-btn" onClick={() => go(index - 1)} aria-label="Diapositive précédente" data-testid="button-hero-prev"><ChevronLeft size={18} aria-hidden="true" /></button>
+          <button type="button" className="hs-btn" onClick={() => go(index - 1)} aria-label="Edellinen dia" data-testid="button-hero-prev"><ChevronLeft size={18} aria-hidden="true" /></button>
           <div className="hs-dots">
             {slides.map((sl, i) => (
               <button
@@ -131,7 +131,7 @@ export function HeroSlider() {
                 type="button"
                 className={`hs-dot${i === index ? ' is-active' : ''}`}
                 onClick={() => go(i)}
-                aria-label={`Afficher la diapositive ${i + 1} : ${sl.kicker}`}
+                aria-label={`Näytä dia ${i + 1}: ${sl.kicker}`}
                 aria-current={i === index ? 'true' : undefined}
                 data-testid={`button-hero-dot-${i}`}
               >
@@ -139,11 +139,11 @@ export function HeroSlider() {
               </button>
             ))}
           </div>
-          <button type="button" className="hs-btn" onClick={() => go(index + 1)} aria-label="Diapositive suivante" data-testid="button-hero-next"><ChevronRight size={18} aria-hidden="true" /></button>
-          <span className="hs-count" aria-hidden="true">{String(index + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}</span>
+          <button type="button" className="hs-btn" onClick={() => go(index + 1)} aria-label="Seuraava dia" data-testid="button-hero-next"><ChevronRight size={18} aria-hidden="true" /></button>
+          <span className="hs-count" aria-hidden="true">{String(index + 1).padStart(2, '0')}  / {String(slides.length).padStart(2, '0')}</span>
         </div>
       </div>
-      <div className="sr" aria-live={live ? 'polite' : 'off'} aria-atomic="true">{live ? `Diapositive ${index + 1} sur ${slides.length} : ${s.title} ${s.accent}` : ''}</div>
+      <div className="sr" aria-live={live ? 'polite' : 'off'} aria-atomic="true">{live ? `Dia ${index + 1}/${slides.length}: ${s.title} ${s.accent}` : ''}</div>
     </section>
   );
 }

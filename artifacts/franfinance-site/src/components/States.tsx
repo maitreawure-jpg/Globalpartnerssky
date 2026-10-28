@@ -5,20 +5,20 @@ import { errMsg } from '@/lib/format';
 
 export function Skel({ lines = 3, tall = false }: { lines?: number; tall?: boolean }) {
   return (
-    <div className="skel-wrap" aria-busy="true" aria-label="Chargement">
+    <div className="skel-wrap" aria-busy="true" aria-label="Ladataan">
       {Array.from({ length: lines }).map((_, i) => <span key={i} className={`skel${tall ? ' tall' : ''}`} style={{ width: `${92 - i * 11}%` }} />)}
     </div>
   );
 }
 
-export function ErrorState({ error, onRetry, title = 'Chargement impossible' }: { error: unknown; onRetry?: () => void; title?: string }) {
+export function ErrorState({ error, onRetry, title = "Lataus epäonnistui" }: { error: unknown; onRetry?: () => void; title?: string }) {
   return (
     <div className="state state-error" role="alert" data-testid="state-error">
       <AlertTriangle size={26} aria-hidden="true" />
       <div>
         <strong>{title}</strong>
         <p>{errMsg(error)}</p>
-        {onRetry && <button type="button" className="btn-line" onClick={onRetry} data-testid="button-retry"><RotateCcw size={15} /> Réessayer</button>}
+        {onRetry && <button type="button" className="btn-line" onClick={onRetry} data-testid="button-retry"><RotateCcw size={15} /> Yritä uudelleen</button>}
       </div>
     </div>
   );
@@ -45,22 +45,22 @@ export function SignInPrompt({ title, text }: { title: string; text: string }) {
         <h1>{title}</h1>
         <p>{text}</p>
         <div className="gate-actions">
-          <a className="button button-red" href={`${base}/sign-in?redirect_url=${encodeURIComponent(dest)}`} data-testid="link-gate-signin">Se connecter</a>
-          <a className="button button-navy-line" href={`${base}/sign-up?redirect_url=${encodeURIComponent(dest)}`} data-testid="link-gate-signup">Créer un compte</a>
+          <a className="button button-red" href={`${base}/sign-in?redirect_url=${encodeURIComponent(dest)}`} data-testid="link-gate-signin">Kirjaudu sisään</a>
+          <a className="button button-navy-line" href={`${base}/sign-up?redirect_url=${encodeURIComponent(dest)}`} data-testid="link-gate-signup">Luo tili</a>
         </div>
       </div>
     </section>
   );
 }
 
-export function Denied({ text = 'Cet espace est réservé à l’équipe KL-FINANCE. Si vous pensez qu’il s’agit d’une erreur, contactez un administrateur.' }: { text?: string }) {
+export function Denied({ text = "Tämä tila on varattu KL-FINANCE-tiimille. Jos uskot tämän olevan virhe, ota yhteyttä ylläpitäjään." }: { text?: string }) {
   return (
     <section className="section gate" data-testid="state-denied">
       <div className="container narrow gate-card">
         <span className="state-icon big red"><ShieldX size={28} /></span>
-        <h1>Accès réservé</h1>
+        <h1>Rajoitettu pääsy</h1>
         <p>{text}</p>
-        <Link href="/espace-client" className="button button-red">Aller à mon espace client</Link>
+        <Link href="/espace-client" className="button button-red">Siirry asiakastilaani</Link>
       </div>
     </section>
   );

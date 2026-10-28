@@ -10,16 +10,16 @@ import { CookieBanner } from '@/components/CookieBanner';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export const mainNav = [
-  { href: '/rachat-credit/', label: 'Rachat de crédit' },
-  { href: '/assurances/', label: 'Assurances' },
-  { href: '/guides/', label: 'Guides' },
-  { href: '/vos-projets/', label: 'Vos projets' },
-  { href: '/contactez-nous/', label: 'Contact' },
+  { href: '/rachat-credit/', label: "Lainojen yhdistäminen" },
+  { href: '/assurances/', label: "Vakuutukset" },
+  { href: '/guides/', label: "Oppaat" },
+  { href: '/vos-projets/', label: "Projektisi" },
+  { href: '/contactez-nous/', label: "Yhteystiedot" },
 ];
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="KL-FINANCE, accueil">
+    <Link href="/" className="brand" aria-label="KL-FINANCE, etusivu">
       <span className="brand-mark" aria-hidden="true"><span /></span>
       <span className="brand-text">KL-<b>FINANCE</b></span>
     </Link>
@@ -47,10 +47,10 @@ function MegaMenu({ onNavigate, onEnter, onLeave }: { onNavigate: () => void; on
         </div>
       ))}
       <div className="mega-foot">
-        <span>Une demande déposée est étudiée par notre équipe : ce n’est ni une offre ni un accord de crédit.</span>
+        <span>Tiimimme käsittelee jätetyn hakemuksen: se ei ole rahoitustarjous eikä lainasopimus.</span>
         <span className="mega-foot-links">
-          <Link href="/simulation" onClick={onNavigate}>Estimer une mensualité</Link>
-          <Link href="/demande-credit" onClick={onNavigate}>Préparer ma demande <ArrowRight size={14} aria-hidden="true" /></Link>
+          <Link href="/simulation" onClick={onNavigate}>Arvioi kuukausierä</Link>
+          <Link href="/demande-credit" onClick={onNavigate}>Valmistele hakemukseni<ArrowRight size={14} aria-hidden="true" /></Link>
         </span>
       </div>
     </div>
@@ -64,16 +64,16 @@ function Account({ onNavigate }: { onNavigate?: () => void }) {
   if (!isSignedIn) {
     return (
       <div className="acct">
-        <Link href="/sign-in" className="acct-link" onClick={onNavigate} data-testid="link-signin"><UserRound size={16} aria-hidden="true" /> <span className="acct-t">Connexion</span></Link>
-        <Link href="/demande-credit" className="header-cta" onClick={onNavigate} data-testid="link-apply-header"><FileText size={16} aria-hidden="true" /> Faire une demande</Link>
+        <Link href="/sign-in" className="acct-link" onClick={onNavigate} data-testid="link-signin"><UserRound size={16} aria-hidden="true" /> <span className="acct-t">Kirjaudu sisään</span></Link>
+        <Link href="/demande-credit" className="header-cta" onClick={onNavigate} data-testid="link-apply-header"><FileText size={16} aria-hidden="true" /> Tee hakemus</Link>
       </div>
     );
   }
   return (
     <div className="acct">
-      {isStaff(me) && <Link href="/equipe" className="acct-link" onClick={onNavigate} data-testid="link-team"><Briefcase size={16} aria-hidden="true" /> <span className="acct-t">Équipe</span></Link>}
-      <Link href="/espace-client" className="header-cta" onClick={onNavigate} data-testid="link-client-space"><UserRound size={16} aria-hidden="true" /> Mon espace</Link>
-      <button type="button" className="acct-out" aria-label="Se déconnecter" title="Se déconnecter" data-testid="button-signout"
+      {isStaff(me) && <Link href="/equipe" className="acct-link" onClick={onNavigate} data-testid="link-team"><Briefcase size={16} aria-hidden="true" /> <span className="acct-t">Tiimi</span></Link>}
+      <Link href="/espace-client" className="header-cta" onClick={onNavigate} data-testid="link-client-space"><UserRound size={16} aria-hidden="true" /> Oma tila</Link>
+      <button type="button" className="acct-out" aria-label="Kirjaudu ulos" title="Kirjaudu ulos" data-testid="button-signout"
         onClick={async () => {
           const response = await fetch(`${base}/api/auth/logout`, { method: 'POST', credentials: 'same-origin' });
           if (!response.ok) return;
@@ -106,24 +106,24 @@ export function Header() {
 
   return (
     <>
-      <div className="warning-bar">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</div>
+      <div className="warning-bar">Luotto sitouttaa sinut ja se on maksettava takaisin. Tarkista takaisinmaksukykysi ennen sitoutumista.</div>
       <header className="site-header">
         <div className="container header-main">
           <Brand />
-          <nav className="desktop-nav" aria-label="Navigation principale">
+          <nav className="desktop-nav" aria-label="Päävalikko">
             <div className="nav-solutions" onMouseEnter={enter} onMouseLeave={leave}>
               <button ref={btn} type="button" className={`nav-link${open ? ' is-open' : ''}`} aria-expanded={open}
                 aria-controls="mega-solutions" data-testid="button-solutions" onClick={enter}>
-                Crédits <ChevronDown size={15} aria-hidden="true" />
+                Luotot<ChevronDown size={15} aria-hidden="true" />
               </button>
             </div>
             {mainNav.map((n) => (
               <Link key={n.href} href={n.href} className={`nav-link${loc.startsWith(n.href.replace(/\/$/, '')) ? ' is-current' : ''}`} data-testid={`nav-${n.href.replace(/\//g, '')}`}>{n.label}</Link>
             ))}
           </nav>
-          <Link href="/recherche" className="icon-btn" aria-label="Rechercher sur le site" data-testid="link-search"><Search size={18} /></Link>
+          <Link href="/recherche" className="icon-btn" aria-label="Etsi sivustolta" data-testid="link-search"><Search size={18} /></Link>
           <div className="header-acct"><Account /></div>
-          <button type="button" className="menu-toggle" aria-label={mobile ? 'Fermer le menu' : 'Ouvrir le menu'}
+          <button type="button" className="menu-toggle" aria-label={mobile ? "Sulje valikko" : "Avaa valikko"}
             aria-expanded={mobile} aria-controls="nav-mobile" data-testid="button-mobile-menu" onClick={() => setMobile((m) => !m)}>
             {mobile ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -135,7 +135,7 @@ export function Header() {
           </>
         )}
         {mobile && (
-          <nav className="mobile-menu" id="nav-mobile" aria-label="Navigation mobile" data-testid="mobile-menu">
+          <nav className="mobile-menu" id="nav-mobile" aria-label="Mobiilivalikko" data-testid="mobile-menu">
             {groups.map((g) => (
               <div className="acc" key={g.id}>
                 <button type="button" className="acc-btn" aria-expanded={acc === g.id} aria-controls={`acc-${g.id}`}
@@ -152,8 +152,8 @@ export function Header() {
               </div>
             ))}
             {mainNav.map((n) => <Link key={n.href} href={n.href} onClick={close} className="mobile-plain">{n.label}</Link>)}
-            <Link href="/simulation" onClick={close} className="mobile-plain">Calculateur de mensualité</Link>
-            <Link href="/recherche" onClick={close} className="mobile-plain">Rechercher</Link>
+            <Link href="/simulation" onClick={close} className="mobile-plain">Kuukausierälaskuri</Link>
+            <Link href="/recherche" onClick={close} className="mobile-plain">Etsi</Link>
             <div className="mobile-acct"><Account onNavigate={close} /></div>
           </nav>
         )}
@@ -162,19 +162,19 @@ export function Header() {
   );
 }
 
-const LEGAL_RX = /mentions|confidentialit|donn[ée]es personnelles|cookies?|s[ée]curit|accessibilit|conditions|cgu|l[ée]gal/i;
+const LEGAL_RX = /tietosuoja|henkilötiet|eväste|saavutettavu|oikeudell|käyttöehdot|mentions|confidentialit|cookies?|accessibilit|conditions|cgu|l[ée]gal/i;
 
 export function Footer() {
   const { data } = useListContent({ limit: 500 }, { query: { staleTime: 5 * 60_000, queryKey: ['/api/content', { limit: 500 }] } });
-  const legal = useMemo(() => (data?.items ?? []).filter((i) => i.kind === 'page' && LEGAL_RX.test(i.title)).slice(0, 7), [data]);
+  const legal = useMemo(() => (data?.items ?? []).filter((i) => i.kind === 'page' && LEGAL_RX.test(`${i.title} ${i.path}`)).slice(0, 7), [data]);
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
             <Brand />
-            <p>Guides du crédit à la consommation, calculateur pédagogique et demandes de crédit étudiées par l’équipe KL-FINANCE.</p>
-            <Link href="/demande-credit" className="footer-cta">Préparer ma demande <ArrowRight size={14} aria-hidden="true" /></Link>
+            <p>Oppaita kulutusluottoihin, opettavainen laskuri ja KL-FINANCE-tiimin käsittelemät luottohakemukset.</p>
+            <Link href="/demande-credit" className="footer-cta">Valmistele hakemukseni<ArrowRight size={14} aria-hidden="true" /></Link>
           </div>
           {groups.map((g) => (
             <div className="footer-col" key={g.id}>
@@ -183,23 +183,23 @@ export function Footer() {
             </div>
           ))}
           <div className="footer-col">
-            <h3>Services</h3>
+            <h3>Palvelut</h3>
             {mainNav.slice(0, 4).map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
-            <Link href="/simulation">Calculateur pédagogique</Link>
-            <Link href="/espace-client">Espace client</Link>
+            <Link href="/simulation">Opettavainen laskuri</Link>
+            <Link href="/espace-client">Asiakastila</Link>
           </div>
           <div className="footer-col">
-            <h3>Aide et informations</h3>
-            <Link href="/contactez-nous/">Nous contacter</Link>
-            <Link href="/etre-rappele-conseiller-franfinance/">Être rappelé</Link>
-            <Link href="/reclamations/">Réclamations</Link>
+            <h3>Ohje ja tiedot</h3>
+            <Link href="/contactez-nous/">Ota yhteyttä</Link>
+            <Link href="/etre-rappele-conseiller-franfinance/">Pyydä takaisinsoittoa</Link>
+            <Link href="/reclamations/">Reklamaatiot</Link>
             {legal.map((l) => <Link key={l.path} href={l.path}>{l.title}</Link>)}
-            <Link href="/gestion-des-cookies/">Gestion des cookies</Link>
-            <Link href="/plan-du-site/">Plan du site</Link>
+            <Link href="/gestion-des-cookies/">Evästeiden hallinta</Link>
+            <Link href="/plan-du-site/">Sivukartta</Link>
           </div>
         </div>
         <div className="footer-bottom">
-          <p><strong>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</strong> Les informations d’un dossier (identité, budget, pièces justificatives, messages) ne sont accessibles qu’à son titulaire connecté et aux membres autorisés de l’équipe chargée de l’étudier. Les pièces sont conservées dans un espace privé, sans lien public. KL-FINANCE ne demande jamais vos identifiants bancaires. Une demande étudiée ou un avis favorable ne constituent pas une offre ni un contrat de crédit. KL-FINANCE n’est affilié à aucun établissement de crédit cité sur d’anciennes adresses du site.</p>
+          <p><strong>Luotto sitouttaa sinut ja se on maksettava takaisin. Tarkista takaisinmaksukykysi ennen sitoutumista.</strong> Hakemuksen tiedot (identiteetti, budjetti, liitteet, viestit) ovat vain hakemuksen omistajan ja tiimin jäsenten käytettävissä. Liitteet säilytetään yksityisessä tilassa ilman julkisia linkkejä. KL-FINANCE ei koskaan kysy pankkitunnuksiasi. Käsitelty hakemus tai myönteinen lausunto eivät muodosta lainatarjousta tai -sopimusta. KL-FINANCE ei ole sidoksissa mihinkään sivuston vanhoissa osoitteissa mainittuihin luottolaitoksiin.</p>
           <span>© {new Date().getFullYear()} KL-FINANCE</span>
         </div>
       </div>
@@ -220,7 +220,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [loc]);
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#contenu">Aller au contenu</a>
+      <a className="skip-link" href="#contenu">Siirry sisältöön</a>
       <Header />
       <main id="contenu">{children}</main>
       <Footer />

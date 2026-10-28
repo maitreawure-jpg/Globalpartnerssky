@@ -56,8 +56,8 @@ function Hero({ page, icon, children }: { page: ContentPage; icon?: ReactNode; c
   return (
     <section className="page-hero">
       <div className="container">
-        <nav className="crumbs" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link>
+        <nav className="crumbs" aria-label="Murupolku">
+          <Link href="/">Etusivu</Link>
           {crumbs.map((c) => <span key={c.href} className="crumb"><ChevronRight size={13} aria-hidden="true" /><Link href={c.href}>{c.label}</Link></span>)}
         </nav>
         <span className="eyebrow">{icon}{KIND_LABEL[page.kind] ?? 'Information'}</span>
@@ -91,10 +91,10 @@ function ApplyBand({ product }: { product?: string }) {
     <section className="apply-band">
       <div className="container apply-inner">
         <div>
-          <h2>Un projet concret ? Préparez votre demande.</h2>
-          <p>Brouillon enregistré, pièces déposées dans un espace privé, suivi écrit avec l’équipe. L’envoi d’une demande n’est pas une offre de crédit.</p>
+          <h2>Konkreettinen projekti? Valmistele hakemuksesi.</h2>
+          <p>Tallennettu luonnos, yksityiselle alueelle ladatut liitteet, kirjallinen seuranta tiimin kanssa. Hakemuksen lähettäminen ei ole luottotarjous.</p>
         </div>
-        <Link href={product ? `/demande-credit?produit=${encodeURIComponent(product)}` : '/demande-credit'} className="button button-red" data-testid="link-apply-band">Préparer ma demande <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link href={product ? `/demande-credit?produit=${encodeURIComponent(product)}` : '/demande-credit'} className="button button-red" data-testid="link-apply-band">Valmistele hakemukseni<ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>
   );
@@ -114,8 +114,8 @@ function PartnerNotice() {
     <div className="notice" role="note" data-testid="notice-partner">
       <ShieldAlert size={22} aria-hidden="true" />
       <div>
-        <strong>Aucun programme partenaire n’est disponible.</strong>
-        <p>Cette ancienne adresse décrivait un programme de partenariat ou d’avantages. KL-FINANCE ne propose actuellement ni carte, ni remboursement, ni prime, ni versement d’aucune sorte. Les informations ci-dessous sont conservées à titre de référence uniquement.</p>
+        <strong>Kumppaniohjelmia ei ole saatavilla.</strong>
+        <p>Tämä vanha osoite kuvasi kumppanuus- tai etuohjelmaa. KL-FINANCE ei tällä hetkellä tarjoa kortteja, hyvityksiä, bonuksia tai maksuja. Alla olevat tiedot on säilytetty vain viitteeksi.</p>
       </div>
     </div>
   );
@@ -134,14 +134,14 @@ function PageView({ page }: { page: ContentPage }) {
           <div>
             {partner && <PartnerNotice />}
             <Sections page={page} />
-            {unsub && (<><h2 className="block-title">Confirmer votre désinscription</h2><InquiryForm kind="unsubscribe" /></>)}
-            {insurance && (<div id="question-assurance"><h2 className="block-title">Poser une question sur une assurance</h2><p className="lead">L’équipe vous répond par écrit. Aucune souscription n’est réalisée en ligne.</p><InquiryForm kind="insurance" /></div>)}
+            {unsub && (<><h2 className="block-title">Vahvista tilauksesi peruutus</h2><InquiryForm kind="unsubscribe" /></>)}
+            {insurance && (<div id="question-assurance"><h2 className="block-title">Kysy vakuutuksesta</h2><p className="lead">Tiimi vastaa sinulle kirjallisesti. Emme tee sopimuksia verkossa.</p><InquiryForm kind="insurance" /></div>)}
           </div>
           <Toc page={page} />
         </div>
       </section>
       <ChildList path={page.path} />
-      {!partner && !unsub && <ApplyBand product={rachat ? 'Rachat de crédits' : undefined} />}
+      {!partner && !unsub && <ApplyBand product={rachat ? "Luottojen yhdistäminen" : undefined} />}
     </>
   );
 }
@@ -152,7 +152,7 @@ function Toc({ page }: { page: ContentPage }) {
   return (
     <aside className="toc">
       <div className="side-card">
-        <h3><ListTree size={16} aria-hidden="true" /> Sommaire</h3>
+        <h3><ListTree size={16} aria-hidden="true" /> Sisällysluettelo</h3>
         <ol>{heads.map((s) => <li key={s.i}><a href={`#s-${s.i}`} onClick={(e) => { e.preventDefault(); document.getElementById(`s-${s.i}`)?.scrollIntoView({ behavior: 'smooth' }); }}>{s.h}</a></li>)}</ol>
       </div>
       <AsideHelp />
@@ -163,10 +163,10 @@ function Toc({ page }: { page: ContentPage }) {
 function AsideHelp() {
   return (
     <div className="side-card navy-card">
-      <h3>Besoin d’un avis sur votre situation ?</h3>
-      <p>Écrivez à l’équipe ou demandez à être rappelé.</p>
-      <Link href="/contactez-nous/" className="side-link">Nous contacter <ArrowRight size={14} /></Link>
-      <Link href="/etre-rappele-conseiller-franfinance/" className="side-link">Être rappelé <ArrowRight size={14} /></Link>
+      <h3>Tarvitsetko näkemystä tilanteestasi?</h3>
+      <p>Kirjoita tiimille tai pyydä takaisinsoittoa.</p>
+      <Link href="/contactez-nous/" className="side-link">Ota yhteyttä<ArrowRight size={14} /></Link>
+      <Link href="/etre-rappele-conseiller-franfinance/" className="side-link">Pyydä takaisinsoitto<ArrowRight size={14} /></Link>
     </div>
   );
 }
@@ -179,9 +179,9 @@ function ChildList({ path }: { path: string }) {
   return (
     <section className="section tint">
       <div className="container">
-        <h2 className="group-title">Dans cette rubrique</h2>
+        <h2 className="group-title">Tässä osiossa</h2>
         <CardGrid items={items} />
-        {(q.data?.total ?? 0) > 10 && <p className="more-link"><Link href={`/recherche?prefix=${encodeURIComponent(path)}`}>Voir les {q.data?.total} contenus <ArrowRight size={14} /></Link></p>}
+        {(q.data?.total ?? 0) > 10 && <p className="more-link"><Link href={`/recherche?prefix=${encodeURIComponent(path)}`}>Näytä {q.data?.total} muuta sisältöä<ArrowRight size={14} /></Link></p>}
       </div>
     </section>
   );
@@ -195,7 +195,7 @@ export function CardGrid({ items }: { items: ContentSummary[] }) {
           <span className="c-kind">{KIND_LABEL[it.kind] ?? it.kind}</span>
           <strong>{it.title}</strong>
           {it.summary && <span className="c-sum">{it.summary}</span>}
-          <span className="sol-more">Lire <ChevronRight size={15} aria-hidden="true" /></span>
+          <span className="sol-more">Lue<ChevronRight size={15} aria-hidden="true" /></span>
         </Link>
       ))}
     </div>
@@ -206,15 +206,15 @@ export function Pager({ page, pages, onPage }: { page: number; pages: number; on
   if (pages <= 1) return null;
   const nums = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 1);
   return (
-    <nav className="pager" aria-label="Pagination">
-      <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Page précédente" data-testid="button-prev-page"><ChevronLeft size={16} /></button>
+    <nav className="pager" aria-label="Sivutus">
+      <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} aria-label="Edellinen sivu" data-testid="button-prev-page"><ChevronLeft size={16} /></button>
       {nums.map((n, i) => (
         <span key={n} className="pager-n">
           {i > 0 && n - nums[i - 1] > 1 && <span className="pager-gap">…</span>}
           <button type="button" aria-current={n === page ? 'page' : undefined} className={n === page ? 'is-on' : ''} onClick={() => onPage(n)} data-testid={`button-page-${n}`}>{n}</button>
         </span>
       ))}
-      <button type="button" disabled={page >= pages} onClick={() => onPage(page + 1)} aria-label="Page suivante" data-testid="button-next-page"><ChevronRight size={16} /></button>
+      <button type="button" disabled={page >= pages} onClick={() => onPage(page + 1)} aria-label="Seuraava sivu" data-testid="button-next-page"><ChevronRight size={16} /></button>
     </nav>
   );
 }
@@ -233,20 +233,20 @@ function CategoryView({ page }: { page: ContentPage }) {
       <Hero page={page} icon={<BookOpen size={15} aria-hidden="true" />}>
         <form className="hero-search" role="search" onSubmit={(e) => { e.preventDefault(); setTerm(q.trim()); setP(1); }}>
           <Search size={18} aria-hidden="true" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher dans cette rubrique" aria-label="Rechercher dans cette rubrique" data-testid="input-category-search" />
-          <button type="submit" data-testid="button-category-search">Rechercher</button>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Etsi tästä osiosta" aria-label="Etsi tästä osiosta" data-testid="input-category-search" />
+          <button type="submit" data-testid="button-category-search">Etsi</button>
         </form>
       </Hero>
       {page.sections.length > 0 && <section className="section slim"><div className="container narrow"><Sections page={page} /></div></section>}
       <section className="section">
         <div className="container">
           <div className="list-head">
-            <h2 className="group-title">{term ? `Résultats pour « ${term} »` : isGuides ? 'Tous les articles' : 'Contenus de la rubrique'}</h2>
-            {list.data && <span className="count" data-testid="text-result-count">{list.data.total} contenu{list.data.total > 1 ? 's' : ''}</span>}
+            <h2 className="group-title">{term ? `Tulokset haulle ”${term}”` : isGuides ? "Kaikki artikkelit" : "Osion sisältö"}</h2>
+            {list.data && <span className="count" data-testid="text-result-count">{list.data.total} sisältö{list.data.total > 1 ? 's' : ''}</span>}
           </div>
           {list.isLoading ? <div className="c-grid">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="c-card"><Skel lines={3} /></div>)}</div>
             : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
-            : items.length === 0 ? <Empty icon={<Search size={22} />} title="Aucun contenu trouvé" action={term ? <button type="button" className="btn-line" onClick={() => { setQ(''); setTerm(''); }}>Effacer la recherche</button> : undefined}>Essayez un autre mot-clé ou parcourez le plan du site.</Empty>
+            : items.length === 0 ? <Empty icon={<Search size={22} />} title="Sisältöä ei löytynyt" action={term ? <button type="button" className="btn-line" onClick={() => { setQ(''); setTerm(''); }}>Tyhjennä haku</button> : undefined}>Kokeile toista hakusanaa tai selaa sivustokarttaa.</Empty>
             : <CardGrid items={items} />}
           <Pager page={p} pages={list.data?.pages ?? 1} onPage={(n) => { setP(n); window.scrollTo({ top: 300, behavior: 'smooth' }); }} />
         </div>
@@ -265,7 +265,7 @@ function FaqView({ page }: { page: ContentPage }) {
       <section className="section">
         <div className="container narrow">
           {page.sections.length > 4 && (
-            <label className="inline-search"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filtrer les questions" aria-label="Filtrer les questions" data-testid="input-faq-filter" /></label>
+            <label className="inline-search"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Suodata kysymyksiä" aria-label="Suodata kysymyksiä" data-testid="input-faq-filter" /></label>
           )}
           <div className="faq">
             {shown.map((s, i) => (
@@ -275,7 +275,7 @@ function FaqView({ page }: { page: ContentPage }) {
               </details>
             ))}
           </div>
-          {shown.length === 0 && <Empty icon={<HelpCircle size={22} />} title="Aucune question ne correspond">Reformulez ou contactez l’équipe.</Empty>}
+          {shown.length === 0 && <Empty icon={<HelpCircle size={22} />} title="Yhtään kysymystä ei löytynyt">Muotoile uudelleen tai ota yhteyttä tiimiin.</Empty>}
         </div>
       </section>
       <ChildList path={page.path} />
@@ -305,7 +305,7 @@ function GlossaryLinks() {
   const params = { kind: 'category', limit: 500 };
   const q = useListContent(params, { query: { queryKey: getListContentQueryKey(params) } });
   const idx = (q.data?.items ?? []).find((i) => GLOSS_RX.test(i.path) && i.kind === 'category');
-  return <p className="more-link"><Link href={idx?.path ?? '/recherche?kind=glossary'}>Voir tout le lexique <ArrowRight size={14} /></Link></p>;
+  return <p className="more-link"><Link href={idx?.path ?? '/recherche?kind=glossary'}>Katso koko sanasto<ArrowRight size={14} /></Link></p>;
 }
 
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
@@ -323,15 +323,15 @@ function GlossaryIndex({ page }: { page: ContentPage }) {
       <Hero page={page} icon={<BookOpen size={15} aria-hidden="true" />} />
       <section className="section">
         <div className="container">
-          <div className="alpha" role="toolbar" aria-label="Filtrer par lettre">
-            <button type="button" className={!letter ? 'is-on' : ''} onClick={() => setLetter(null)} data-testid="button-letter-all">Tout</button>
+          <div className="alpha" role="toolbar" aria-label="Suodata kirjaimen mukaan">
+            <button type="button" className={!letter ? 'is-on' : ''} onClick={() => setLetter(null)} data-testid="button-letter-all">Kaikki</button>
             {'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((L) => (
               <button key={L} type="button" disabled={!letters.has(L)} className={letter === L ? 'is-on' : ''} onClick={() => setLetter(L)} aria-pressed={letter === L} data-testid={`button-letter-${L}`}>{L}</button>
             ))}
           </div>
-          <label className="inline-search"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Chercher un terme (TAEG, usure, rétractation…)" aria-label="Chercher un terme" data-testid="input-glossary-search" /></label>
+          <label className="inline-search"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Etsi termiä (TAEG, usura, peruutusoikeus...)" aria-label="Etsi termiä" data-testid="input-glossary-search" /></label>
           {list.isLoading ? <Skel lines={6} /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
-            : shown.length === 0 ? <Empty icon={<BookOpen size={22} />} title="Aucun terme trouvé">Essayez une autre lettre ou un autre mot.</Empty>
+            : shown.length === 0 ? <Empty icon={<BookOpen size={22} />} title="Termiä ei löytynyt">Kokeile toista kirjainta tai sanaa.</Empty>
             : <dl className="gloss">{shown.map((t) => (
               <div key={t.path}><dt><Link href={t.path} data-testid={`link-term-${t.path}`}>{t.title}</Link></dt><dd>{t.summary}</dd></div>
             ))}</dl>}
@@ -349,20 +349,20 @@ function ArticleView({ page }: { page: ContentPage }) {
   return (
     <>
       <Hero page={page} icon={<BookOpen size={15} aria-hidden="true" />}>
-        <p className="meta-line"><Clock3 size={14} aria-hidden="true" /> {Math.max(1, Math.round(words / 220))} min de lecture</p>
+        <p className="meta-line"><Clock3 size={14} aria-hidden="true" /> {Math.max(1, Math.round(words / 220))} min lukuaika</p>
       </Hero>
       <section className="section">
         <div className="container article-grid">
           <div>
             {PARTNER_RX.test(page.path) && <PartnerNotice />}
             <Sections page={page} />
-            <div className="notice soft"><Info size={20} aria-hidden="true" /><p>Contenu d’information générale. Il ne constitue ni un conseil personnalisé ni une offre de crédit.</p></div>
+            <div className="notice soft"><Info size={20} aria-hidden="true" /><p>Yleistä tietoa. Tämä ei ole henkilökohtainen neuvo eikä luottotarjous.</p></div>
           </div>
           <Toc page={page} />
         </div>
       </section>
       {related.length > 0 && (
-        <section className="section tint"><div className="container"><h2 className="group-title">À lire aussi</h2><CardGrid items={related} /><p className="more-link"><Link href="/guides/">Tous les guides <ArrowRight size={14} /></Link></p></div></section>
+        <section className="section tint"><div className="container"><h2 className="group-title">Lue myös</h2><CardGrid items={related} /><p className="more-link"><Link href="/guides/">Kaikki oppaat<ArrowRight size={14} /></Link></p></div></section>
       )}
       <ApplyBand />
     </>

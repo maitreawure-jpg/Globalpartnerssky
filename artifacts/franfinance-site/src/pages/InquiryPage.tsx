@@ -8,24 +8,24 @@ import { useMeta } from '@/lib/meta';
 
 const CONF: Record<'contact' | 'callback' | 'complaint' | 'unsubscribe', { eyebrow: string; title: string; intro: string; Icon: typeof PhoneCall; points: string[] }> = {
   contact: {
-    eyebrow: 'Nous écrire', title: 'Une question ? Écrivez à l’équipe.', Icon: MessageSquareText,
-    intro: 'Pour une question générale sur nos guides ou sur une demande à préparer. Si vous avez déjà un dossier, utilisez plutôt la messagerie de votre espace client : votre échange y reste rattaché.',
-    points: ['Message enregistré avec une référence', 'Traité par ordre d’arrivée par l’équipe', 'Ne transmettez ni identifiants ni coordonnées bancaires'],
+    eyebrow: "Ota yhteyttä", title: "Kysyttävää? Kirjoita tiimille.", Icon: MessageSquareText,
+    intro: "Yleisissä oppaita tai hakemuksen valmistelua koskevissa kysymyksissä. Jos sinulla on jo hakemus, käytä mieluummin asiakaspalvelusi viestipalvelua: keskustelusi pysyy liitettynä hakemukseen.",
+    points: ["Viesti tallennettu viitenumerolla", "Tiimi käsittelee saapumisjärjestyksessä", "Älä lähetä tunnuksia tai pankkiyhteystietoja"],
   },
   callback: {
-    eyebrow: 'Être rappelé', title: 'Demander à être rappelé par un conseiller KL-FINANCE.', Icon: PhoneCall,
-    intro: 'Cette ancienne adresse est désormais gérée par KL-FINANCE, sans lien avec un autre établissement. Laissez votre numéro et vos disponibilités : un membre de l’équipe vous rappellera dès qu’il prendra en charge votre demande.',
-    points: ['Le rappel n’est pas immédiat ni automatique', 'Indiquez vos créneaux de disponibilité', 'Un appel ne vaut jamais accord de crédit'],
+    eyebrow: "Pyydä takaisinsoittoa", title: "Pyydä KL-FINANCE-neuvonantajan takaisinsoittoa.", Icon: PhoneCall,
+    intro: "Tätä vanhaa osoitetta hallinnoi nyt KL-FINANCE, eikä se liity muihin rahoituslaitoksiin. Jätä numerosi ja ajat, jolloin olet tavoitettavissa: tiimin jäsen soittaa sinulle, kun he ottavat hakemuksesi käsiteltäväksi.",
+    points: ["Takaisinsoitto ei ole välitön eikä automaattinen", "Ilmoita ajat, jolloin olet tavoitettavissa", "Puhelu ei ole luottopäätös"],
   },
   complaint: {
-    eyebrow: 'Réclamations', title: 'Signaler un désaccord ou un problème.', Icon: Scale,
-    intro: 'Décrivez la situation de façon factuelle, avec la référence de votre dossier si vous en avez une. Votre réclamation est enregistrée et suivie dans une file dédiée par l’équipe.',
-    points: ['Référence remise dès l’enregistrement', 'Mentionnez dates et référence de dossier', 'Suivi interne jusqu’à clôture'],
+    eyebrow: "Reklamaatiot", title: "Ilmoita erimielisyydestä tai ongelmasta.", Icon: Scale,
+    intro: "Kuvaile tilanne asiallisesti ja liitä mukaan hakemuksesi viitenumero, jos sinulla on sellainen. Tiimi rekisteröi ja seuraa reklamaatiotasi erillisessä jonossa.",
+    points: ["Viitenumero annetaan heti rekisteröinnin yhteydessä", "Mainitse päivämäärät ja hakemuksen viitenumero", "Sisäinen seuranta käsittelyn päättymiseen asti"],
   },
   unsubscribe: {
-    eyebrow: 'Désinscription', title: 'Ne plus recevoir nos communications.', Icon: MailX,
-    intro: 'Indiquez l’adresse concernée. Votre demande de désinscription est enregistrée et traitée par l’équipe ; elle ne supprime pas un dossier de crédit en cours, que vous pouvez gérer depuis votre espace client.',
-    points: ['Demande enregistrée avec une référence', 'Traitement manuel par l’équipe', 'Vos dossiers restent consultables'],
+    eyebrow: "Peruuta tilaus", title: "Lopeta viestien vastaanottaminen.", Icon: MailX,
+    intro: "Ilmoita kyseinen sähköpostiosoite. Peruutuspyyntösi kirjataan ja käsitellään tiimin toimesta; tämä ei poista vireillä olevaa luottohakemusta, jota voit hallinnoida asiakaspalvelusi kautta.",
+    points: ["Pyyntö rekisteröity viitenumerolla", "Tiimin manuaalinen käsittely", "Hakemuksesi pysyvät nähtävissä"],
   },
 };
 
@@ -52,13 +52,13 @@ export default function InquiryPage({ kind }: { kind: keyof typeof CONF }) {
           </div>
           <aside className="side-stack">
             <div className="side-card">
-              <h3>Ce qui se passe ensuite</h3>
+              <h3>Mitä seuraavaksi tapahtuu</h3>
               <ul className="ticks">{c.points.map((p, i) => <li key={p}>{[<ShieldCheck key="a" size={17} />, <Clock3 key="b" size={17} />, <FileText key="c" size={17} />][i]}{p}</li>)}</ul>
             </div>
             <div className="side-card navy-card">
-              <h3>Vous avez un projet de financement ?</h3>
-              <p>Préparez votre demande dans votre espace : brouillon enregistré, pièces privées, suivi en ligne.</p>
-              <Link href="/demande-credit" className="button button-red sm">Préparer ma demande</Link>
+              <h3>Onko sinulla rahoitustarpeita?</h3>
+              <p>Valmistele hakemuksesi palvelussa: tallennettu luonnos, yksityiset liitteet ja online-seuranta.</p>
+              <Link href="/demande-credit" className="button button-red sm">Valmistele hakemukseni</Link>
             </div>
             {page.data && page.data.sections.length > 0 && (
               <div className="side-card">

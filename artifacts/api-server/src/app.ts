@@ -44,9 +44,9 @@ app.use((req, res, next) => {
     const host = getClerkProxyHost(req) ?? req.get("host") ?? "";
     try {
       if (new URL(req.headers.origin).host !== host) {
-        res.status(403).json({ error: "Origine de requête non autorisée." }); return;
+        res.status(403).json({ error: "Pyyntö on lähetetty kielletyltä alkuperältä." }); return;
       }
-    } catch { res.status(403).json({ error: "Origine invalide." }); return; }
+    } catch { res.status(403).json({ error: "Virheellinen alkuperä." }); return; }
   }
   next();
 });
@@ -54,7 +54,7 @@ app.use((req, res, next) => {
 app.use("/api", router);
 app.use(((error, req, res, _next) => {
   req.log.error({ errorType: error instanceof Error ? error.name : "UnknownError" }, "API request failed");
-  if (!res.headersSent) res.status(500).json({ error: "Une erreur est survenue. Veuillez réessayer." });
+  if (!res.headersSent) res.status(500).json({ error: "Tapahtui virhe. Yritä uudelleen." });
 }) as express.ErrorRequestHandler);
 
 export default app;

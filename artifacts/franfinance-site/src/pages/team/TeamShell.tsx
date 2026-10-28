@@ -6,16 +6,16 @@ import type { Profile } from '@workspace/api-client-react';
 export function TeamShell({ me, title, sub, children, actions }: { me: Profile; title: string; sub?: string; children: ReactNode; actions?: ReactNode }) {
   const [loc] = useLocation();
   const tabs = [
-    { href: '/equipe', label: 'Dossiers', Icon: FolderKanban, on: loc === '/equipe' || loc.startsWith('/equipe/dossiers') },
-    { href: '/equipe/messages', label: 'Demandes entrantes', Icon: Inbox, on: loc.startsWith('/equipe/messages') },
-    ...(me.role === 'admin' ? [{ href: '/equipe/membres', label: 'Membres', Icon: Users, on: loc.startsWith('/equipe/membres') }] : []),
+    { href: '/equipe', label: "Hakemukset", Icon: FolderKanban, on: loc === '/equipe' || loc.startsWith('/equipe/dossiers') },
+    { href: '/equipe/messages', label: "Saapuvat hakemukset", Icon: Inbox, on: loc.startsWith('/equipe/messages') },
+    ...(me.role === 'admin' ? [{ href: '/equipe/membres', label: "Jäsenet", Icon: Users, on: loc.startsWith('/equipe/membres') }] : []),
   ];
   return (
     <div className="team">
       <div className="team-bar">
         <div className="container team-bar-in">
-          <span className="team-tag">Espace équipe · {me.role === 'admin' ? 'Administrateur' : 'Conseiller'}</span>
-          <nav className="team-tabs" aria-label="Navigation équipe">
+          <span className="team-tag">Tiimin tila · {me.role === 'admin' ? 'Ylläpitäjä' : 'Neuvonantaja'}</span>
+          <nav className="team-tabs" aria-label="Tiimin navigointi">
             {tabs.map(({ href, label, Icon, on }) => (
               <Link key={href} href={href} className={on ? 'is-on' : ''} aria-current={on ? 'page' : undefined} data-testid={`tab-${href.split('/').pop()}`}><Icon size={16} /> {label}</Link>
             ))}

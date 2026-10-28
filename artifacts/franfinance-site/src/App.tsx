@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ClerkProvider, SignIn, useAuth, useClerk } from '@clerk/react';
+import { fiFI } from '@clerk/localizations';
 import { publishableKeyFromHost } from '@clerk/react/internal';
 import { Switch, Route, Redirect, useLocation, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
@@ -52,7 +53,7 @@ function stripBase(path: string): string {
 }
 
 if (!clerkPubKey) {
-  throw new Error('Missing VITE_CLERK_PUBLISHABLE_KEY in .env file');
+  throw new Error("VITE_CLERK_PUBLISHABLE_KEY puuttuu .env-tiedostosta");
 }
 
 function ClerkQueryClientCacheInvalidator() {
@@ -73,7 +74,7 @@ function ClerkQueryClientCacheInvalidator() {
 }
 
 function HomeRoute() {
-  useMeta('KL-FINANCE — Préparer et suivre sa demande de crédit', 'Guides sur le crédit à la consommation, calculateur pédagogique et espace sécurisé pour préparer et suivre votre demande auprès de l’équipe KL-FINANCE.');
+  useMeta("KL-FINANCE — Valmistele ja seuraa luottohakemustasi", "Oppaita kulutusluottoihin, opettavainen laskuri ja suojattu tila luottohakemuksen valmisteluun ja seurantaan KL-FINANCE-tiimin kanssa.");
   const { authLoaded, isSignedIn } = useMe();
   if (!authLoaded) return <section className="section"><div className="container"><div className="skel-wrap" aria-busy="true"><span className="skel" /></div></div></section>;
   return (
@@ -84,30 +85,30 @@ function HomeRoute() {
 }
 
 function AuthRoute({ mode }: { mode: 'in' | 'up' }) {
-  useMeta(mode === 'in' ? 'Connexion — KL-FINANCE' : 'Créer un compte — KL-FINANCE');
+  useMeta(mode === 'in' ? "Kirjaudu sisään — KL-FINANCE" : "Luo tili — KL-FINANCE");
   return <AuthForm mode={mode} />;
 }
 
 function LegacyMigrationRoute() {
-  useMeta('Migrer mon compte — KL-FINANCE');
+  useMeta("Siirrä tilini — KL-FINANCE");
   const { isLoaded, isSignedIn } = useAuth();
   return (
     <div className="auth-page">
       <aside className="auth-side">
         <div />
         <div>
-          <span className="eyebrow">Migration de compte</span>
-          <h1>Gardez l’accès à vos <em>dossiers</em>.</h1>
-          <p className="auth-fine">Connectez-vous avec votre ancien compte pour relier votre identité existante à votre nouveau mot de passe KL-FINANCE.</p>
+          <span className="eyebrow">Tilin siirto</span>
+          <h1>Säilytä pääsy<em>hakemuksiisi</em>.</h1>
+          <p className="auth-fine">Kirjaudu sisään vanhalla tililläsi yhdistääksesi olemassa olevan identiteettisi uuteen KL-FINANCE-salasanaasi.</p>
         </div>
-        <p className="auth-fine">Cette étape conserve l’identifiant du compte et l’accès aux demandes déjà enregistrées.</p>
+        <p className="auth-fine">Tämä vaihe säilyttää käyttäjätunnuksesi ja pääsyn jo tallennettuihin hakemuksiin.</p>
       </aside>
       <div className="auth-main">
-        {!isLoaded ? <div className="auth-card">Chargement…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
+        {!isLoaded ? <div className="auth-card">Ladataan…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
           <div className="legacy-signin">
-            <p className="eyebrow red">Ancien compte</p>
-            <h2>Connexion à votre ancien espace</h2>
-            <p>Utilisez ici votre compte existant. Une fois connecté, vous pourrez choisir un mot de passe KL-FINANCE.</p>
+            <p className="eyebrow red">Vanha tili</p>
+            <h2>Kirjaudu vanhaan tilaasi</h2>
+            <p>Käytä tässä aiempaa tiliäsi. Kun olet kirjautunut sisään, voit valita uuden KL-FINANCE-salasanan.</p>
             <SignIn
               routing="path"
               path={`${basePath}/migration-compte`}
@@ -167,6 +168,7 @@ function ClerkProviderWithRoutes() {
     <ClerkProvider
       publishableKey={clerkPubKey}
       proxyUrl={clerkProxyUrl}
+      localization={fiFI}
       signInUrl={`${basePath}/migration-compte`}
       signUpUrl={`${basePath}/sign-up`}
       routerPush={(to) => setLocation(stripBase(to))}
