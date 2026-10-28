@@ -1,16 +1,25 @@
-# [Project name]
+# KL-FINANCE
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Site de financement en finnois, avec comptes clients, demandes de crédit et espace équipe.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- Install dependencies with `pnpm install --frozen-lockfile` (Node.js 24, pnpm 10).
+- Start the managed workflow `artifacts/franfinance-site: web` for the site at `/`.
+- Start `artifacts/api-server: API Server` for the API at `/api`.
+- Optional: `artifacts/mockup-sandbox: Component Preview Server` serves the design canvas at `/__mockup`.
+- Managed workflows supply `PORT` and `BASE_PATH`; do not run the frontend from the workspace root.
+- `GET /api/healthz` checks server availability.
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Database env: development uses `DATABASE_URL`; production uses the Neon secret `NEON_PRODUCTION_DATABASE_URL`.
 - `pnpm --filter @workspace/db run push` is for development only; do not point it at production.
+- The imported database schema has been initialized in the development database. The ZIP does not restore previous accounts or dossiers.
+- Local email/password accounts use PostgreSQL. Clerk remains available for the legacy-account bridge; the new development Clerk instance does not restore the old instance's users.
+- Clerk keys are provisioned through Replit Auth configuration; never commit their values.
+- App Storage has been provisioned for new attachments (`PRIVATE_OBJECT_DIR` and `PUBLIC_OBJECT_SEARCH_PATHS` are managed by Replit); importing the code does not restore previously stored files.
 
 ## Stack
 
