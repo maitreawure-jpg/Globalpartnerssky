@@ -11,7 +11,7 @@ import { useMeta } from '@/lib/meta';
 const ROLE: Record<MemberInputRole, string> = { client: 'Client', staff: 'Conseiller', admin: 'Administrateur' };
 
 export default function TeamMembers() {
-  useMeta('Équipe · Membres — Globalpartnersky');
+  useMeta('Équipe · Membres — KL-FINANCE');
   return <Protected level="admin">{(me) => <Members me={me} />}</Protected>;
 }
 

@@ -51,6 +51,6 @@ publicRouter.post("/inquiries", async (req, res) => {
     phone: body.phone?.trim() || null, message: body.message.trim(), consent: true,
   });
   res.status(201).json(CreateInquiryResponse.parse({
-    reference, message: "Votre demande est enregistrée dans la file de traitement de l’équipe Globalpartnersky. Aucun accord de financement ni délai de rappel n’est garanti.",
+    reference, message: "Votre demande est enregistrée dans la file de traitement de l’équipe KL-FINANCE. Aucun accord de financement ni délai de rappel n’est garanti.",
   }));
 });

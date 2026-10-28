@@ -13,8 +13,8 @@ const CONF: Record<'contact' | 'callback' | 'complaint' | 'unsubscribe', { eyebr
     points: ['Message enregistré avec une référence', 'Traité par ordre d’arrivée par l’équipe', 'Ne transmettez ni identifiants ni coordonnées bancaires'],
   },
   callback: {
-    eyebrow: 'Être rappelé', title: 'Demander à être rappelé par un conseiller Globalpartnersky.', Icon: PhoneCall,
-    intro: 'Cette ancienne adresse est désormais gérée par Globalpartnersky, sans lien avec un autre établissement. Laissez votre numéro et vos disponibilités : un membre de l’équipe vous rappellera dès qu’il prendra en charge votre demande.',
+    eyebrow: 'Être rappelé', title: 'Demander à être rappelé par un conseiller KL-FINANCE.', Icon: PhoneCall,
+    intro: 'Cette ancienne adresse est désormais gérée par KL-FINANCE, sans lien avec un autre établissement. Laissez votre numéro et vos disponibilités : un membre de l’équipe vous rappellera dès qu’il prendra en charge votre demande.',
     points: ['Le rappel n’est pas immédiat ni automatique', 'Indiquez vos créneaux de disponibilité', 'Un appel ne vaut jamais accord de crédit'],
   },
   complaint: {
@@ -32,7 +32,7 @@ const CONF: Record<'contact' | 'callback' | 'complaint' | 'unsubscribe', { eyebr
 export default function InquiryPage({ kind }: { kind: keyof typeof CONF }) {
   const [loc] = useLocation();
   const c = CONF[kind];
-  useMeta(`${c.eyebrow} — Globalpartnersky`, c.intro);
+  useMeta(`${c.eyebrow} — KL-FINANCE`, c.intro);
   const path = loc.endsWith('/') ? loc : `${loc}/`;
   const page = useGetContentPage({ path }, { query: { retry: false, queryKey: ['/api/content/page', { path }] } });
   const { Icon } = c;

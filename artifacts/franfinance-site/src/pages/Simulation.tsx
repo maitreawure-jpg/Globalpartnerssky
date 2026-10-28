@@ -13,7 +13,7 @@ export function computeLoan(amount: number, months: number, annualRate: number) 
 }
 
 export default function Simulation() {
-  useMeta('Calculateur pédagogique de mensualité — Globalpartnersky', 'Estimez une mensualité, un coût total et des intérêts à titre purement pédagogique.');
+  useMeta('Calculateur pédagogique de mensualité — KL-FINANCE', 'Estimez une mensualité, un coût total et des intérêts à titre purement pédagogique.');
   const [amount, setAmount] = useState('8000');
   const [months, setMonths] = useState('48');
   const [rate, setRate] = useState('5.9');

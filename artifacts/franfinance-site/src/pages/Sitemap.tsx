@@ -9,7 +9,7 @@ import { useMeta } from '@/lib/meta';
 const params = { limit: 500 };
 
 export default function Sitemap() {
-  useMeta('Plan du site — Globalpartnersky');
+  useMeta('Plan du site — KL-FINANCE');
   const list = useListContent(params, { query: { queryKey: getListContentQueryKey(params) } });
   const groups = useMemo(() => {
     const m = new Map<string, ContentSummary[]>();

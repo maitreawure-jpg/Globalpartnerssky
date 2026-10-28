@@ -8,7 +8,7 @@ import { CLOSED, eur, fmtDate, STATUS } from '@/lib/format';
 import { useMeta } from '@/lib/meta';
 
 export default function ClientSpace() {
-  useMeta('Mon espace client — Globalpartnersky');
+  useMeta('Mon espace client — KL-FINANCE');
   return <Protected gateTitle="Votre espace client" gateText="Connectez-vous pour retrouver vos demandes, vos pièces et vos échanges avec l’équipe.">{(me) => <Space me={me} />}</Protected>;
 }
 

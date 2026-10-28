@@ -53,7 +53,7 @@ export function SignInPrompt({ title, text }: { title: string; text: string }) {
   );
 }
 
-export function Denied({ text = 'Cet espace est réservé à l’équipe Globalpartnersky. Si vous pensez qu’il s’agit d’une erreur, contactez un administrateur.' }: { text?: string }) {
+export function Denied({ text = 'Cet espace est réservé à l’équipe KL-FINANCE. Si vous pensez qu’il s’agit d’une erreur, contactez un administrateur.' }: { text?: string }) {
   return (
     <section className="section gate" data-testid="state-denied">
       <div className="container narrow gate-card">

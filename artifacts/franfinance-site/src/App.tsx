@@ -104,7 +104,7 @@ const clerkAppearance = {
 };
 
 function AuthShell({ mode }: { mode: 'in' | 'up' }) {
-  useMeta(mode === 'in' ? 'Connexion — Globalpartnersky' : 'Créer un compte — Globalpartnersky');
+  useMeta(mode === 'in' ? 'Connexion — KL-FINANCE' : 'Créer un compte — KL-FINANCE');
   return (
     <div className="auth-page">
       <aside className="auth-side">
@@ -149,7 +149,7 @@ function ClerkQueryClientCacheInvalidator() {
 }
 
 function HomeRoute() {
-  useMeta('Globalpartnersky — Préparer et suivre sa demande de crédit', 'Guides sur le crédit à la consommation, calculateur pédagogique et espace sécurisé pour préparer et suivre votre demande auprès de l’équipe Globalpartnersky.');
+  useMeta('KL-FINANCE — Préparer et suivre sa demande de crédit', 'Guides sur le crédit à la consommation, calculateur pédagogique et espace sécurisé pour préparer et suivre votre demande auprès de l’équipe KL-FINANCE.');
   return (
     <>
       <Show when="signed-in"><Redirect to="/espace-client" /></Show>

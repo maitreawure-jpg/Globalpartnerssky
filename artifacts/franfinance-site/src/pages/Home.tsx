@@ -4,7 +4,7 @@ import { credits, creditHref, groups, img } from '@/data';
 import { HashLink } from '@/components/HashLink';
 
 const faq = [
-  { q: 'Peut-on déposer une demande de crédit sur ce site ?', a: 'Oui. Depuis votre espace client, vous préparez une demande en quatre étapes, déposez vos justificatifs et l’envoyez à l’équipe Globalpartnersky qui l’étudie. L’envoi d’une demande et un éventuel avis favorable ne constituent ni une offre ni un contrat de crédit.' },
+  { q: 'Peut-on déposer une demande de crédit sur ce site ?', a: 'Oui. Depuis votre espace client, vous préparez une demande en quatre étapes, déposez vos justificatifs et l’envoyez à l’équipe KL-FINANCE qui l’étudie. L’envoi d’une demande et un éventuel avis favorable ne constituent ni une offre ni un contrat de crédit.' },
   { q: 'Qui peut voir mes informations ?', a: 'Vous seul, une fois connecté, et les membres autorisés de l’équipe chargée d’étudier votre dossier. Vos pièces sont stockées dans un espace privé et ne sont jamais accessibles par un lien public. Aucun identifiant bancaire n’est demandé.' },
   { q: 'Qu’est-ce que le TAEG ?', a: 'Le taux annuel effectif global regroupe intérêts et frais obligatoires. C’est l’indicateur légal pour comparer des offres de crédit à la consommation.' },
   { q: 'De combien de temps dispose-t-on pour se rétracter ?', a: 'Pour un crédit à la consommation, 14 jours calendaires à compter de la signature du contrat.' },
@@ -19,7 +19,7 @@ export default function Home() {
           <div className="hero-copy reveal">
             <span className="eyebrow">Crédit à la consommation, en clair</span>
             <h1>Comprendre son crédit, puis <em>déposer</em> sa demande.</h1>
-            <p>Globalpartnersky décrypte onze solutions de crédit, puis vous permet de préparer votre demande, de déposer vos justificatifs et de suivre son étude par notre équipe, depuis un espace sécurisé.</p>
+            <p>KL-FINANCE décrypte onze solutions de crédit, puis vous permet de préparer votre demande, de déposer vos justificatifs et de suivre son étude par notre équipe, depuis un espace sécurisé.</p>
             <div className="hero-actions">
               <Link href="/demande-credit" className="button button-red" data-testid="link-apply-hero">Préparer ma demande <ArrowRight size={17} aria-hidden="true" /></Link>
               <Link href="/simulation" className="button button-ghost" data-testid="link-simulation-hero">Estimer une mensualité <Calculator size={17} aria-hidden="true" /></Link>
@@ -63,7 +63,7 @@ export default function Home() {
           <div>
             <span className="eyebrow">Comment se passe une demande</span>
             <h2 id="m-t">Un dossier clair, suivi par des personnes.</h2>
-            <p>Vous préparez votre demande à votre rythme, l’équipe Globalpartnersky l’étudie et vous répond par écrit dans votre espace. Chaque étape est visible dans l’historique du dossier.</p>
+            <p>Vous préparez votre demande à votre rythme, l’équipe KL-FINANCE l’étudie et vous répond par écrit dans votre espace. Chaque étape est visible dans l’historique du dossier.</p>
             <Link href="/demande-credit" className="button button-red">Commencer ma demande <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
           <ol className="method-list">

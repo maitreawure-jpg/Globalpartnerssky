@@ -7,7 +7,7 @@ import { useMeta } from '@/lib/meta';
 export default function CreditPage() {
   const { slug = '' } = useParams<{ slug: string }>();
   const c = getCredit(slug);
-  useMeta(c ? `${c.label} — Guide Globalpartnersky` : 'Page introuvable — Globalpartnersky', c?.intro);
+  useMeta(c ? `${c.label} — Guide KL-FINANCE` : 'Page introuvable — KL-FINANCE', c?.intro);
   if (!c) return <ContentRoute />;
   const { Icon } = c;
   const related = credits.filter((x) => x.group === c.group && x.slug !== c.slug).slice(0, 3);
@@ -40,7 +40,7 @@ export default function CreditPage() {
             <Lightbulb size={26} aria-hidden="true" />
             <h3>Le conseil</h3>
             <p>{c.tip}</p>
-            <small>Contenu d’information générale, non contractuel. Une demande déposée est étudiée par l’équipe Globalpartnersky ; ni son envoi ni un avis favorable ne valent offre de crédit.</small>
+            <small>Contenu d’information générale, non contractuel. Une demande déposée est étudiée par l’équipe KL-FINANCE ; ni son envoi ni un avis favorable ne valent offre de crédit.</small>
             <Link href={`/demande-credit?produit=${c.slug}`} className="side-link dark">Préparer ma demande <ArrowRight size={14} aria-hidden="true" /></Link>
           </aside>
         </div>

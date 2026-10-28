@@ -10,7 +10,7 @@ import { useMeta } from '@/lib/meta';
 const KINDS = ['', 'page', 'post', 'faq', 'questions', 'glossary', 'category'];
 
 export default function SearchPage() {
-  useMeta('Rechercher — Globalpartnersky');
+  useMeta('Rechercher — KL-FINANCE');
   const search = useSearch();
   const [, nav] = useLocation();
   const sp = new URLSearchParams(search);

@@ -1,2 +1,2 @@
-- [Identité et traitement des dossiers](product-identity.md) — marque Globalpartnersky ; demandes traitées en interne par l’équipe ; Franfinance reste une référence.
+- [Identité et traitement des dossiers](product-identity.md) — marque KL-FINANCE ; demandes traitées en interne par l’équipe ; Franfinance reste une référence.
 - [Fiabilité des envois](request-reliability.md) — une réponse réseau perdue ne prouve pas l’échec ; reprises sans doublons et confirmation d’enregistrement.

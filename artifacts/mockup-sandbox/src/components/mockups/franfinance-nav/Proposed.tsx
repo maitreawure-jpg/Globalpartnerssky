@@ -34,9 +34,9 @@ export function Proposed() {
       <div className="warning-bar">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</div>
       <header className="site-header">
         <div className="container header-main">
-          <a className="brand" href="#" aria-label="Globalpartnersky, accueil">
+          <a className="brand" href="#" aria-label="KL-FINANCE, accueil">
             <span className="brand-mark" aria-hidden="true"><span /></span>
-            <span className="brand-text">Globalpartner<b>sky</b></span>
+            <span className="brand-text">KL-<b>FINANCE</b></span>
           </a>
           <nav className="desktop-nav" aria-label="Navigation principale">
             <div onMouseEnter={enter} onMouseLeave={leave}>

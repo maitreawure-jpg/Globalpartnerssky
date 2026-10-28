@@ -25,7 +25,7 @@ export async function authenticated(req: Request, res: Response, next: NextFunct
       const role = allowed.includes(email) ? "admin" : profile?.role ?? "client";
       const adminBootstrapApplied = allowed.includes(email) || profile?.adminBootstrapApplied || false;
       [profile] = await db.insert(profiles).values({
-        id: userId, email, name: [user.firstName, user.lastName].filter(Boolean).join(" ") || "Client Globalpartnersky", role, adminBootstrapApplied,
+        id: userId, email, name: [user.firstName, user.lastName].filter(Boolean).join(" ") || "Client KL-FINANCE", role, adminBootstrapApplied,
       }).onConflictDoUpdate({ target: profiles.id, set: { email, role, adminBootstrapApplied } }).returning();
     }
     req.profile = profile;

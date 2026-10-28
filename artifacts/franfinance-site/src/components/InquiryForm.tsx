@@ -10,7 +10,7 @@ export const INQUIRY_COPY: Record<InquiryInputKind, { button: string; messageLab
   contact: { button: 'Envoyer mon message', messageLabel: 'Votre message', placeholder: 'Décrivez votre question ou votre projet.' },
   callback: { button: 'Demander un rappel', messageLabel: 'Motif et créneaux souhaités', placeholder: 'Ex. : question sur un regroupement de crédits, disponible en semaine après 17 h.', phoneRequired: true },
   complaint: { button: 'Déposer ma réclamation', messageLabel: 'Objet de la réclamation', placeholder: 'Précisez les faits, les dates et, le cas échéant, la référence de votre dossier.' },
-  unsubscribe: { button: 'Confirmer ma désinscription', messageLabel: 'Précisions', placeholder: 'Ex. : je ne souhaite plus recevoir de communications de Globalpartnersky.' },
+  unsubscribe: { button: 'Confirmer ma désinscription', messageLabel: 'Précisions', placeholder: 'Ex. : je ne souhaite plus recevoir de communications de KL-FINANCE.' },
   insurance: { button: 'Envoyer ma question', messageLabel: 'Votre besoin en assurance', placeholder: 'Ex. : assurance emprunteur pour un prêt travaux, questions sur les garanties.' },
   cashback: { button: 'Envoyer', messageLabel: 'Votre message', placeholder: '' },
 };
@@ -82,7 +82,7 @@ export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputK
       </div>
       <label className="check">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} data-testid="checkbox-consent" />
-        <span>J’accepte que Globalpartnersky utilise ces informations uniquement pour traiter cette demande. Elles sont consultées par l’équipe autorisée et ne sont pas cédées.</span>
+        <span>J’accepte que KL-FINANCE utilise ces informations uniquement pour traiter cette demande. Elles sont consultées par l’équipe autorisée et ne sont pas cédées.</span>
       </label>
       {errors.consent && <small className="err">{errors.consent}</small>}
       {create.isError && <p className="form-error" role="alert">{errMsg(create.error, 'L’envoi a échoué. Vos saisies sont conservées : réessayez.')}</p>}

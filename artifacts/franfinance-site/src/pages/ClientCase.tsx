@@ -14,7 +14,7 @@ import { useMeta } from '@/lib/meta';
 import NotFound from '@/pages/not-found';
 
 export default function ClientCase() {
-  useMeta('Mon dossier — Globalpartnersky');
+  useMeta('Mon dossier — KL-FINANCE');
   return <Protected gateTitle="Connectez-vous pour voir ce dossier">{(me) => <CaseView me={me} />}</Protected>;
 }
 

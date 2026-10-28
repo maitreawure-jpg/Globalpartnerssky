@@ -158,7 +158,7 @@ applicationsRouter.post("/applications/:id/messages", async (req, res) => {
     const [created] = await tx.insert(caseMessages).values({
       applicationId: app.id, senderId: req.profile!.id,
       clientMessageId,
-      senderName: isStaff(req) ? "Équipe Globalpartnersky" : `${app.firstName} ${app.lastName}`,
+      senderName: isStaff(req) ? "Équipe KL-FINANCE" : `${app.firstName} ${app.lastName}`,
       text: requestedText, internal,
     }).onConflictDoNothing({ target: [caseMessages.applicationId, caseMessages.senderId, caseMessages.clientMessageId] }).returning();
     if (created) {

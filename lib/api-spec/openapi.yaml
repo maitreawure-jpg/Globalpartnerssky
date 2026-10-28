@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Api
   version: 1.0.0
-  description: Globalpartnersky public content and authenticated case management
+  description: KL-FINANCE public content and authenticated case management
 servers:
   - url: /api
 paths:

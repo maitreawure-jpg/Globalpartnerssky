@@ -101,7 +101,7 @@ function ApplyBand({ product }: { product?: string }) {
 }
 
 function ContentView({ page }: { page: ContentPage }) {
-  useMeta(`${page.title} — Globalpartnersky`, page.summary);
+  useMeta(`${page.title} — KL-FINANCE`, page.summary);
   if (page.kind === 'category') return GLOSS_RX.test(page.path) ? <GlossaryIndex page={page} /> : <CategoryView page={page} />;
   if (page.kind === 'faq' || page.kind === 'questions') return <FaqView page={page} />;
   if (page.kind === 'glossary') return <GlossaryTerm page={page} />;
@@ -115,7 +115,7 @@ function PartnerNotice() {
       <ShieldAlert size={22} aria-hidden="true" />
       <div>
         <strong>Aucun programme partenaire n’est disponible.</strong>
-        <p>Cette ancienne adresse décrivait un programme de partenariat ou d’avantages. Globalpartnersky ne propose actuellement ni carte, ni remboursement, ni prime, ni versement d’aucune sorte. Les informations ci-dessous sont conservées à titre de référence uniquement.</p>
+        <p>Cette ancienne adresse décrivait un programme de partenariat ou d’avantages. KL-FINANCE ne propose actuellement ni carte, ni remboursement, ni prime, ni versement d’aucune sorte. Les informations ci-dessous sont conservées à titre de référence uniquement.</p>
       </div>
     </div>
   );

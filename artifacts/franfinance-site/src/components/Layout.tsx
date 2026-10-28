@@ -19,9 +19,9 @@ export const mainNav = [
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Globalpartnersky, accueil">
+    <Link href="/" className="brand" aria-label="KL-FINANCE, accueil">
       <span className="brand-mark" aria-hidden="true"><span /></span>
-      <span className="brand-text">Globalpartner<b>sky</b></span>
+      <span className="brand-text">KL-<b>FINANCE</b></span>
     </Link>
   );
 }
@@ -169,7 +169,7 @@ export function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <Brand />
-            <p>Guides du crédit à la consommation, calculateur pédagogique et demandes de crédit étudiées par l’équipe Globalpartnersky.</p>
+            <p>Guides du crédit à la consommation, calculateur pédagogique et demandes de crédit étudiées par l’équipe KL-FINANCE.</p>
             <Link href="/demande-credit" className="footer-cta">Préparer ma demande <ArrowRight size={14} aria-hidden="true" /></Link>
           </div>
           {groups.map((g) => (
@@ -195,8 +195,8 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p><strong>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</strong> Les informations d’un dossier (identité, budget, pièces justificatives, messages) ne sont accessibles qu’à son titulaire connecté et aux membres autorisés de l’équipe chargée de l’étudier. Les pièces sont conservées dans un espace privé, sans lien public. Globalpartnersky ne demande jamais vos identifiants bancaires. Une demande étudiée ou un avis favorable ne constituent pas une offre ni un contrat de crédit. Globalpartnersky n’est affilié à aucun établissement de crédit cité sur d’anciennes adresses du site.</p>
-          <span>© {new Date().getFullYear()} Globalpartnersky</span>
+          <p><strong>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</strong> Les informations d’un dossier (identité, budget, pièces justificatives, messages) ne sont accessibles qu’à son titulaire connecté et aux membres autorisés de l’équipe chargée de l’étudier. Les pièces sont conservées dans un espace privé, sans lien public. KL-FINANCE ne demande jamais vos identifiants bancaires. Une demande étudiée ou un avis favorable ne constituent pas une offre ni un contrat de crédit. KL-FINANCE n’est affilié à aucun établissement de crédit cité sur d’anciennes adresses du site.</p>
+          <span>© {new Date().getFullYear()} KL-FINANCE</span>
         </div>
       </div>
     </footer>

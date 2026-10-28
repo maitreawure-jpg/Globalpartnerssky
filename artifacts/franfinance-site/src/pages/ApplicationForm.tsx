@@ -59,7 +59,7 @@ function validate(f: Form, step: number): Errs {
 const allValid = (f: Form) => [0, 1, 2].every((s) => Object.keys(validate(f, s)).length === 0);
 
 export default function ApplicationForm() {
-  useMeta('Préparer ma demande de crédit — Globalpartnersky');
+  useMeta('Préparer ma demande de crédit — KL-FINANCE');
   return (
     <Protected gateTitle="Connectez-vous pour préparer votre demande" gateText="Votre demande est enregistrée dans votre espace client sécurisé : vous pouvez l’interrompre, la reprendre et la suivre. Après connexion, vous reviendrez directement ici.">
       {() => <Wizard />}
@@ -274,11 +274,11 @@ function Wizard() {
                 </dl>
                 <div className="notice warn">
                   <AlertTriangle size={20} aria-hidden="true" />
-                  <p>L’envoi transmet votre demande à l’équipe Globalpartnersky pour étude. <b>Ce n’est ni une offre de crédit, ni un engagement de financement de notre part ou de la vôtre.</b> Aucune somme ne sera versée à l’issue de cette étude sans contrat de crédit distinct, signé avec un établissement habilité.</p>
+                  <p>L’envoi transmet votre demande à l’équipe KL-FINANCE pour étude. <b>Ce n’est ni une offre de crédit, ni un engagement de financement de notre part ou de la vôtre.</b> Aucune somme ne sera versée à l’issue de cette étude sans contrat de crédit distinct, signé avec un établissement habilité.</p>
                 </div>
                 <label className="check">
                   <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setConsentErr(''); }} data-testid="checkbox-submit-consent" />
-                  <span>Je certifie l’exactitude de ces informations et j’accepte qu’elles soient étudiées par l’équipe Globalpartnersky. Je comprends que cet envoi n’est pas une offre de crédit.</span>
+                  <span>Je certifie l’exactitude de ces informations et j’accepte qu’elles soient étudiées par l’équipe KL-FINANCE. Je comprends que cet envoi n’est pas une offre de crédit.</span>
                 </label>
                 {consentErr && <small className="err" role="alert">{consentErr}</small>}
                 {submit.isError && <p className="form-error" role="alert">{errMsg(submit.error, 'L’envoi a échoué. Votre brouillon est conservé.')}</p>}
