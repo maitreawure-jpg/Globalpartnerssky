@@ -6,6 +6,74 @@ info:
 servers:
   - url: /api
 paths:
+  /auth/signup:
+    post:
+      operationId: signUp
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SignUpInput" }
+      responses:
+        "201":
+          description: Account created and signed in
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        "400": { description: Invalid signup information }
+        "409": { description: Email already registered or reserved for migration }
+        "429": { description: Too many requests }
+  /auth/login:
+    post:
+      operationId: signIn
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SignInInput" }
+      responses:
+        "200":
+          description: Signed in profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        "400": { description: Invalid credentials }
+        "401": { description: Invalid credentials }
+        "429": { description: Too many requests }
+  /auth/logout:
+    post:
+      operationId: signOut
+      responses:
+        "204": { description: Session ended }
+  /auth/upgrade:
+    post:
+      operationId: upgradeLegacyAccount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PasswordInput" }
+      responses:
+        "201":
+          description: Legacy account linked to KL-FINANCE credentials
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        "400": { description: Invalid password }
+        "401": { description: Legacy account session required }
+        "409": { description: Account already migrated }
+  /auth/change-password:
+    post:
+      operationId: changePassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ChangePasswordInput" }
+      responses:
+        "204": { description: Password changed }
+        "400": { description: Invalid password }
+        "401": { description: Current password is incorrect }
   /healthz:
     get:
       operationId: healthCheck
@@ -289,6 +357,30 @@ components:
         email: { type: string }
         name: { type: string }
         role: { type: string, enum: [client, staff, admin] }
+    SignUpInput:
+      type: object
+      required: [name, email, password]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 120 }
+        email: { type: string, format: email, maxLength: 254 }
+        password: { type: string, minLength: 8, maxLength: 128, description: Must contain at least one letter and one digit }
+    SignInInput:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        password: { type: string, minLength: 1, maxLength: 128 }
+    PasswordInput:
+      type: object
+      required: [password]
+      properties:
+        password: { type: string, minLength: 8, maxLength: 128, description: Must contain at least one letter and one digit }
+    ChangePasswordInput:
+      type: object
+      required: [currentPassword, newPassword]
+      properties:
+        currentPassword: { type: string, minLength: 1, maxLength: 128 }
+        newPassword: { type: string, minLength: 8, maxLength: 128, description: Must contain at least one letter and one digit }
     ContentSummary:
       type: object
       required: [path, title, kind, summary]

@@ -74,7 +74,11 @@ function Account({ onNavigate }: { onNavigate?: () => void }) {
       {isStaff(me) && <Link href="/equipe" className="acct-link" onClick={onNavigate} data-testid="link-team"><Briefcase size={16} aria-hidden="true" /> <span className="acct-t">Équipe</span></Link>}
       <Link href="/espace-client" className="header-cta" onClick={onNavigate} data-testid="link-client-space"><UserRound size={16} aria-hidden="true" /> Mon espace</Link>
       <button type="button" className="acct-out" aria-label="Se déconnecter" title="Se déconnecter" data-testid="button-signout"
-        onClick={() => signOut({ redirectUrl: base || '/' })}><LogOut size={17} /></button>
+        onClick={async () => {
+          const response = await fetch(`${base}/api/auth/logout`, { method: 'POST', credentials: 'same-origin' });
+          if (!response.ok) return;
+          await signOut({ redirectUrl: base || '/' });
+        }}><LogOut size={17} /></button>
     </div>
   );
 }

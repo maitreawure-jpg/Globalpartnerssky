@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { ClerkProvider, SignIn, SignUp, Show, useClerk } from '@clerk/react';
+import { ClerkProvider, SignIn, useAuth, useClerk } from '@clerk/react';
 import { publishableKeyFromHost } from '@clerk/react/internal';
-import { frFR } from '@clerk/localizations';
 import { Switch, Route, Redirect, useLocation, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { Layout, Brand } from '@/components/Layout';
@@ -21,6 +20,8 @@ import TeamCase from '@/pages/team/TeamCase';
 import TeamInquiries from '@/pages/team/TeamInquiries';
 import TeamMembers from '@/pages/team/TeamMembers';
 import { useMeta } from '@/lib/meta';
+import { AuthForm, PasswordUpgradeForm } from '@/components/AuthForms';
+import { useMe } from '@/components/Guards';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -54,83 +55,6 @@ if (!clerkPubKey) {
   throw new Error('Missing VITE_CLERK_PUBLISHABLE_KEY in .env file');
 }
 
-const NAVY = '#0c1a3d';
-const RED = '#e01e37';
-const clerkAppearance = {
-  options: {
-    logoPlacement: 'inside' as const,
-    logoLinkUrl: basePath || '/',
-    logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
-  },
-  variables: {
-    colorPrimary: RED,
-    colorForeground: '#121a30',
-    colorMutedForeground: '#4a5270',
-    colorDanger: '#b8142a',
-    colorBackground: '#fffdf9',
-    colorInput: '#ffffff',
-    colorInputForeground: '#121a30',
-    colorNeutral: NAVY,
-    fontFamily: "'Manrope', system-ui, sans-serif",
-    borderRadius: '12px',
-  },
-  elements: {
-    rootBox: { width: '100%', display: 'flex', justifyContent: 'center' },
-    cardBox: { background: '#fffdf9', borderRadius: '22px', width: '440px', maxWidth: '100%', overflow: 'hidden', boxShadow: '0 30px 60px -30px rgba(12,26,61,.55)', border: '1px solid #e4e0d6' },
-    card: { boxShadow: 'none', border: 0, background: 'transparent', borderRadius: 0 },
-    footer: { boxShadow: 'none', border: 0, background: '#f2eee6', borderRadius: 0 },
-    headerTitle: { fontFamily: "'Fraunces', Georgia, serif", color: NAVY, fontSize: '1.6rem', fontWeight: 700 },
-    headerSubtitle: { color: '#4a5270' },
-    socialButtonsBlockButtonText: { color: NAVY, fontWeight: 700 },
-    formFieldLabel: { color: NAVY, fontWeight: 700 },
-    footerActionLink: { color: RED, fontWeight: 800 },
-    footerActionText: { color: '#4a5270' },
-    dividerText: { color: '#4a5270' },
-    identityPreviewEditButton: { color: RED },
-    formFieldSuccessText: { color: '#1d6b45' },
-    alertText: { color: '#121a30' },
-    logoBox: { height: '44px', justifyContent: 'center' },
-    logoImage: { height: '40px' },
-    socialButtonsBlockButton: { border: '1.5px solid #d8d2c4', background: '#fff' },
-    formButtonPrimary: { background: RED, color: '#fff', fontWeight: 800, borderRadius: '999px', padding: '12px', boxShadow: 'none' },
-    formFieldInput: { border: '1.5px solid #d8d2c4', background: '#fff', color: '#121a30' },
-    footerAction: { justifyContent: 'center' },
-    dividerLine: { background: '#e4e0d6' },
-    alert: { border: '1px solid #f3c2c9', background: '#fdf0f2' },
-    otpCodeFieldInput: { border: '1.5px solid #d8d2c4', color: NAVY },
-    formFieldRow: { marginBottom: '4px' },
-    main: { gap: '18px' },
-  },
-};
-
-function AuthShell({ mode }: { mode: 'in' | 'up' }) {
-  useMeta(mode === 'in' ? 'Connexion — KL-FINANCE' : 'Créer un compte — KL-FINANCE');
-  return (
-    <div className="auth-page">
-      <aside className="auth-side">
-        <Brand />
-        <div>
-          <span className="eyebrow">Espace client sécurisé</span>
-          <h1>{mode === 'in' ? <>Retrouvez votre <em>dossier</em>.</> : <>Préparez votre demande, <em>à votre rythme</em>.</>}</h1>
-          <ul className="auth-points">
-            <li>Brouillon enregistré, modifiable jusqu’à l’envoi</li>
-            <li>Pièces justificatives déposées dans un espace privé</li>
-            <li>Échanges écrits avec l’équipe qui étudie votre dossier</li>
-          </ul>
-        </div>
-        <p className="auth-fine">Une demande étudiée n’est ni une offre ni un accord de financement. Un crédit vous engage et doit être remboursé.</p>
-      </aside>
-      <div className="auth-main">
-        {mode === 'in'
-          ? <SignIn routing="path" path={`${basePath}/sign-in`} signUpUrl={`${basePath}/sign-up`} />
-          : <SignUp routing="path" path={`${basePath}/sign-up`} signInUrl={`${basePath}/sign-in`} />}
-      </div>
-    </div>
-  );
-}
-const SignInPage = () => <AuthShell mode="in" />;
-const SignUpPage = () => <AuthShell mode="up" />;
-
 function ClerkQueryClientCacheInvalidator() {
   const { addListener } = useClerk();
   const qc = useQueryClient();
@@ -150,11 +74,51 @@ function ClerkQueryClientCacheInvalidator() {
 
 function HomeRoute() {
   useMeta('KL-FINANCE — Préparer et suivre sa demande de crédit', 'Guides sur le crédit à la consommation, calculateur pédagogique et espace sécurisé pour préparer et suivre votre demande auprès de l’équipe KL-FINANCE.');
+  const { authLoaded, isSignedIn } = useMe();
+  if (!authLoaded) return <section className="section"><div className="container"><div className="skel-wrap" aria-busy="true"><span className="skel" /></div></div></section>;
   return (
     <>
-      <Show when="signed-in"><Redirect to="/espace-client" /></Show>
-      <Show when="signed-out"><Home /></Show>
+      {isSignedIn ? <Redirect to="/espace-client" /> : <Home />}
     </>
+  );
+}
+
+function AuthRoute({ mode }: { mode: 'in' | 'up' }) {
+  useMeta(mode === 'in' ? 'Connexion — KL-FINANCE' : 'Créer un compte — KL-FINANCE');
+  return <AuthForm mode={mode} />;
+}
+
+function LegacyMigrationRoute() {
+  useMeta('Migrer mon compte — KL-FINANCE');
+  const { isLoaded, isSignedIn } = useAuth();
+  return (
+    <div className="auth-page">
+      <aside className="auth-side">
+        <div />
+        <div>
+          <span className="eyebrow">Migration de compte</span>
+          <h1>Gardez l’accès à vos <em>dossiers</em>.</h1>
+          <p className="auth-fine">Connectez-vous avec votre ancien compte pour relier votre identité existante à votre nouveau mot de passe KL-FINANCE.</p>
+        </div>
+        <p className="auth-fine">Cette étape conserve l’identifiant du compte et l’accès aux demandes déjà enregistrées.</p>
+      </aside>
+      <div className="auth-main">
+        {!isLoaded ? <div className="auth-card">Chargement…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
+          <div className="legacy-signin">
+            <p className="eyebrow red">Ancien compte</p>
+            <h2>Connexion à votre ancien espace</h2>
+            <p>Utilisez ici votre compte existant. Une fois connecté, vous pourrez choisir un mot de passe KL-FINANCE.</p>
+            <SignIn
+              routing="path"
+              path={`${basePath}/migration-compte`}
+              forceRedirectUrl={`${basePath}/migration-compte`}
+              fallbackRedirectUrl={`${basePath}/migration-compte`}
+              signUpUrl={`${basePath}/sign-up`}
+            />
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -203,22 +167,17 @@ function ClerkProviderWithRoutes() {
     <ClerkProvider
       publishableKey={clerkPubKey}
       proxyUrl={clerkProxyUrl}
-      appearance={clerkAppearance}
-      signInUrl={`${basePath}/sign-in`}
+      signInUrl={`${basePath}/migration-compte`}
       signUpUrl={`${basePath}/sign-up`}
-      localization={{
-        ...frFR,
-        signIn: { ...frFR.signIn, start: { ...frFR.signIn?.start, title: 'Connexion à votre espace', subtitle: 'Accédez à vos demandes et à vos échanges' } },
-        signUp: { ...frFR.signUp, start: { ...frFR.signUp?.start, title: 'Créer votre espace client', subtitle: 'Pour préparer et suivre votre demande' } },
-      }}
       routerPush={(to) => setLocation(stripBase(to))}
       routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
     >
       <QueryClientProvider client={queryClient}>
         <ClerkQueryClientCacheInvalidator />
         <Switch>
-          <Route path="/sign-in/*?" component={SignInPage} />
-          <Route path="/sign-up/*?" component={SignUpPage} />
+          <Route path="/sign-in" component={() => <AuthRoute mode="in" />} />
+          <Route path="/sign-up" component={() => <AuthRoute mode="up" />} />
+          <Route path="/migration-compte" component={LegacyMigrationRoute} />
           <Route><SiteRoutes /></Route>
         </Switch>
       </QueryClientProvider>

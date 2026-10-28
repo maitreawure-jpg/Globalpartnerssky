@@ -264,6 +264,24 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .auth-points li::before { content: ''; position: absolute; left: 0; top: 9px; width: 12px; height: 3px; background: var(--red); }
 .auth-fine { font-size: .8rem; color: #8f9abd; margin: 0; position: relative; z-index: 1; }
 .auth-main { display: grid; place-items: center; padding: 40px 20px; }
+.auth-card { width: min(100%, 460px); background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: clamp(26px, 5vw, 42px); box-shadow: 0 24px 70px -38px rgba(12,26,61,.5); }
+.auth-card-icon { width: 48px; height: 48px; display: grid; place-items: center; background: var(--navy); color: white; border-radius: 15px; margin-bottom: 24px; }
+.auth-card h2, .legacy-signin h2 { color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.35rem); margin: 0 0 8px; }
+.auth-intro, .legacy-signin > p:not(.eyebrow) { color: var(--muted); margin: 0 0 24px; }
+.auth-field { display: grid; gap: 7px; margin: 17px 0; color: var(--navy); font-size: .9rem; font-weight: 700; }
+.auth-field input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); padding: 13px 14px; font: 500 1rem var(--body); }
+.auth-field input:focus { border-color: var(--navy); outline: 3px solid rgba(12,26,61,.12); }
+.auth-field small { color: var(--muted); font-weight: 500; line-height: 1.45; }
+.auth-submit { width: 100%; margin-top: 8px; border: 0; cursor: pointer; font: 800 .95rem var(--body); }
+.auth-submit:disabled { opacity: .65; cursor: wait; transform: none; }
+.auth-error { background: #fdf0f2; color: #8f1022; border: 1px solid #f3c2c9; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: .88rem; }
+.auth-switch { margin: 20px 0 0; text-align: center; color: var(--muted); font-size: .9rem; }
+.auth-switch a, .auth-legacy a { color: var(--red-d); font-weight: 800; }
+.auth-privacy { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); margin: 20px 0 0; font-size: .78rem; }
+.auth-privacy svg { flex: 0 0 auto; color: #28734d; }
+.auth-legacy, .auth-recovery { color: var(--muted); font-size: .8rem; text-align: center; margin: 16px 0 0; }
+.legacy-signin { width: min(100%, 460px); }
+.legacy-signin .cl-rootBox { width: 100%; }
 
 /* forms */
 .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 30px; display: grid; gap: 18px; }

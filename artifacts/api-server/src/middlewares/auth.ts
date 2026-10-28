@@ -1,7 +1,8 @@
 import type { Request, Response, NextFunction } from "express";
 import { clerkClient, getAuth } from "@clerk/express";
-import { db, profiles, type ProfileRecord } from "@workspace/db";
+import { db, profiles, authSessions, type ProfileRecord } from "@workspace/db";
 import { eq } from "drizzle-orm";
+import { databaseErrorCode, hashSessionToken } from "../lib/passwordAuth";
 
 declare global {
   namespace Express {
@@ -13,6 +14,23 @@ export const isStaff = (req: Request) => req.profile?.role === "admin" || req.pr
 
 export async function authenticated(req: Request, res: Response, next: NextFunction) {
   try {
+    const token = req.cookies?.klfin_session;
+    if (typeof token === "string" && token.length >= 40 && token.length <= 100) {
+      try {
+        const [session] = await db.select().from(authSessions).where(eq(authSessions.tokenHash, hashSessionToken(token))).limit(1);
+        if (session && session.expiresAt > new Date()) {
+          const [profile] = await db.select().from(profiles).where(eq(profiles.id, session.userId)).limit(1);
+          if (profile) {
+            req.profile = profile;
+            next();
+            return;
+          }
+        }
+      } catch (error) {
+        if (databaseErrorCode(error) !== "42P01") throw error;
+        req.log.warn("Password-auth schema is not installed; using the legacy session path.");
+      }
+    }
     const userId = getAuth(req).userId;
     if (!userId) { res.status(401).json({ error: "Connectez-vous pour continuer." }); return; }
     let [profile] = await db.select().from(profiles).where(eq(profiles.id, userId));

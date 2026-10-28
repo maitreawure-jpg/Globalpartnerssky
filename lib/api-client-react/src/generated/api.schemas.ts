@@ -29,6 +29,55 @@ export interface Profile {
   role: ProfileRole;
 }
 
+export interface SignUpInput {
+  /**
+     * @minLength 2
+     * @maxLength 120
+     */
+  name: string;
+  /** @maxLength 254 */
+  email: string;
+  /**
+     * Must contain at least one letter and one digit
+     * @minLength 8
+     * @maxLength 128
+     */
+  password: string;
+}
+
+export interface SignInInput {
+  /** @maxLength 254 */
+  email: string;
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  password: string;
+}
+
+export interface PasswordInput {
+  /**
+     * Must contain at least one letter and one digit
+     * @minLength 8
+     * @maxLength 128
+     */
+  password: string;
+}
+
+export interface ChangePasswordInput {
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  currentPassword: string;
+  /**
+     * Must contain at least one letter and one digit
+     * @minLength 8
+     * @maxLength 128
+     */
+  newPassword: string;
+}
+
 export interface ContentSummary {
   path: string;
   title: string;

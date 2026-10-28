@@ -8,6 +8,84 @@
 import * as zod from 'zod';
 
 
+export const signUpBodyNameMin = 2;
+export const signUpBodyNameMax = 120;
+
+export const signUpBodyEmailMax = 254;
+
+export const signUpBodyPasswordMin = 8;
+export const signUpBodyPasswordMax = 128;
+
+
+
+export const SignUpBody = zod.object({
+  "name": zod.string().min(signUpBodyNameMin).max(signUpBodyNameMax),
+  "email": zod.string().email().max(signUpBodyEmailMax),
+  "password": zod.string().min(signUpBodyPasswordMin).max(signUpBodyPasswordMax).describe('Must contain at least one letter and one digit')
+})
+
+export const SignUpResponse = zod.object({
+  "id": zod.string(),
+  "email": zod.string(),
+  "name": zod.string(),
+  "role": zod.enum(['client', 'staff', 'admin'])
+})
+
+
+export const signInBodyEmailMax = 254;
+
+export const signInBodyPasswordMax = 128;
+
+
+
+export const SignInBody = zod.object({
+  "email": zod.string().email().max(signInBodyEmailMax),
+  "password": zod.string().min(1).max(signInBodyPasswordMax)
+})
+
+export const SignInResponse = zod.object({
+  "id": zod.string(),
+  "email": zod.string(),
+  "name": zod.string(),
+  "role": zod.enum(['client', 'staff', 'admin'])
+})
+
+
+export const SignOutResponse = zod.void()
+
+
+export const upgradeLegacyAccountBodyPasswordMin = 8;
+export const upgradeLegacyAccountBodyPasswordMax = 128;
+
+
+
+export const UpgradeLegacyAccountBody = zod.object({
+  "password": zod.string().min(upgradeLegacyAccountBodyPasswordMin).max(upgradeLegacyAccountBodyPasswordMax).describe('Must contain at least one letter and one digit')
+})
+
+export const UpgradeLegacyAccountResponse = zod.object({
+  "id": zod.string(),
+  "email": zod.string(),
+  "name": zod.string(),
+  "role": zod.enum(['client', 'staff', 'admin'])
+})
+
+
+export const changePasswordBodyCurrentPasswordMax = 128;
+
+export const changePasswordBodyNewPasswordMin = 8;
+export const changePasswordBodyNewPasswordMax = 128;
+
+
+
+export const ChangePasswordBody = zod.object({
+  "currentPassword": zod.string().min(1).max(changePasswordBodyCurrentPasswordMax),
+  "newPassword": zod.string().min(changePasswordBodyNewPasswordMin).max(changePasswordBodyNewPasswordMax).describe('Must contain at least one letter and one digit')
+})
+
+export const ChangePasswordResponse = zod.void()
+
+
 export const HealthCheckResponse = zod.object({
   "status": zod.string()
 })

@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
-import { useAuth } from '@clerk/react';
 import { useGetMe, getGetMeQueryKey, type Profile } from '@workspace/api-client-react';
 import { Skel, ErrorState, SignInPrompt, Denied } from '@/components/States';
 
 export function useMe() {
-  const { isSignedIn, isLoaded } = useAuth();
-  const q = useGetMe({ query: { enabled: !!isSignedIn, queryKey: getGetMeQueryKey(), staleTime: 60_000 } });
-  return { ...q, isSignedIn: !!isSignedIn, authLoaded: isLoaded, me: isSignedIn ? q.data : undefined };
+  const q = useGetMe({ query: { queryKey: getGetMeQueryKey(), staleTime: 60_000, retry: false } });
+  const signedIn = !!q.data;
+  return { ...q, isSignedIn: signedIn, authLoaded: !q.isLoading, me: signedIn ? q.data as Profile : undefined };
 }
 export const isStaff = (p?: Profile) => p?.role === 'staff' || p?.role === 'admin';
 
