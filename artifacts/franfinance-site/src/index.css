@@ -89,6 +89,16 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .sol-kicker { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .sol-card strong { font-family: var(--display); font-size: 1.25rem; color: var(--navy); line-height: 1.2; }
 .sol-more { margin-top: auto; padding-top: 12px; color: var(--red); font-weight: 700; font-size: .88rem; display: flex; align-items: center; gap: 4px; }
+@media (max-width: 600px) {
+  #solutions .sol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2.5vw, 14px); }
+  #solutions .sol-card { min-width: 0; padding: clamp(12px, 3.5vw, 20px); border-radius: 14px; overflow-wrap: anywhere; }
+  #solutions .sol-icon { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 6px; }
+  #solutions .sol-icon svg { width: 22px; height: 22px; }
+  #solutions .sol-kicker { font-size: clamp(.62rem, 2.5vw, .74rem); letter-spacing: .04em; }
+  #solutions .sol-card strong { font-size: clamp(1rem, 4.2vw, 1.25rem); line-height: 1.25; }
+  #solutions .sol-more { font-size: clamp(.72rem, 2.9vw, .88rem); gap: 3px; }
+  #solutions .sol-more svg { flex-shrink: 0; }
+}
 
 .navy { background: var(--navy); color: #fff; }
 .method { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; }
