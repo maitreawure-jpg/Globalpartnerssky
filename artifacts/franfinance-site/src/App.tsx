@@ -6,6 +6,8 @@ import { Switch, Route, Redirect, useLocation, Router as WouterRouter } from 'wo
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { Layout, Brand } from '@/components/Layout';
 import Home from '@/pages/Home';
+import PersonalLoan from '@/pages/PersonalLoan';
+import { ThankYou, Rejected } from '@/pages/Outcome';
 import CreditPage from '@/pages/Credit';
 import Simulation from '@/pages/Simulation';
 import ContentRoute from '@/pages/ContentRoute';
@@ -128,6 +130,12 @@ function SiteRoutes() {
     <Layout>
       <Switch>
         <Route path="/" component={HomeRoute} />
+        <Route path="/personal-loan" component={PersonalLoan} />
+        <Route path="/personal-loan/" component={PersonalLoan} />
+        <Route path="/thank-you" component={ThankYou} />
+        <Route path="/thank-you/" component={ThankYou} />
+        <Route path="/rejected" component={Rejected} />
+        <Route path="/rejected/" component={Rejected} />
         <Route path="/simulation" component={Simulation} />
         <Route path="/simulation/" component={Simulation} />
         <Route path="/solutions-credits/:slug/" component={CreditPage} />

@@ -14,3 +14,9 @@ Les demandes de crédit KL-FINANCE doivent être traitées « par mon équipe, a
 **Why:** choix explicite du créateur, plutôt qu’une transmission à un partenaire externe.
 
 **How to apply:** conserver un parcours client et un espace équipe avec étude manuelle ; ne pas substituer une simple redirection vers un autre prêteur.
+
+Le marché public reste la version actuelle en euros. Le site malaisien kl-finance.com sert de référence visuelle et structurelle, pas de source pour ses règles, sa devise ou ses promesses commerciales.
+
+**Why:** le créateur a explicitement choisi le marché actuel en euros lors de l’analyse du site de référence.
+
+**How to apply:** conserver les montants et simulateurs en euros, et ne pas importer les affirmations réglementaires, restrictions géographiques ou promesses d’approbation malaisiennes.

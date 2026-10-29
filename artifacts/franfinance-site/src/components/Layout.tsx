@@ -10,6 +10,7 @@ import { CookieBanner } from '@/components/CookieBanner';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 export const mainNav = [
+  { href: '/personal-loan/', label: "Henkilökohtainen laina" },
   { href: '/rachat-credit/', label: "Lainojen yhdistäminen" },
   { href: '/assurances/', label: "Vakuutukset" },
   { href: '/guides/', label: "Oppaat" },
@@ -184,7 +185,7 @@ export function Footer() {
           ))}
           <div className="footer-col">
             <h3>Palvelut</h3>
-            {mainNav.slice(0, 4).map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
+            {mainNav.slice(0, 5).map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
             <Link href="/simulation">Opettavainen laskuri</Link>
             <Link href="/espace-client">Asiakastila</Link>
           </div>
