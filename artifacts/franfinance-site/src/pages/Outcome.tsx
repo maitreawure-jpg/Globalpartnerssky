@@ -1,28 +1,22 @@
-import { Link } from 'wouter';
-import { ArrowRight, Check, Info, FolderOpen, Compass } from 'lucide-react';
+import { Link, useSearch } from 'wouter';
+import { ArrowRight, Check, Info, Compass } from 'lucide-react';
 import { useMeta } from '@/lib/meta';
 import { useMe } from '@/components/Guards';
+import { Brand } from '@/components/Layout';
 
 export function ThankYou() {
   useMeta('Kiitos — Globalpartnersky');
-  const { isSignedIn } = useMe();
+  const search = useSearch();
+  const isLoan = new URLSearchParams(search).get('type') === 'loan';
   return (
-    <section className="kl-out">
-      <div className="container">
-        <div className="kl-out-card reveal" data-testid="page-thank-you">
-          <span className="kl-out-badge"><FolderOpen size={34} aria-hidden="true" /></span>
-          <h1>Kiitos yhteydenotostasi.</h1>
-          <p>Tämä sivu ei vahvista lomakkeen lähettämistä. Tarkista lähetyksen jälkeen näytetty viitenumero ennen kuin suljet lomakkeen.</p>
-          <ul className="kl-out-list">
-            <li><Check size={18} aria-hidden="true" />Yhteydenottopyyntö ei ole luottotarjous eikä sopimus.</li>
-            <li><Check size={18} aria-hidden="true" />Tiimi vastaa kirjallisesti hakemuksen viestiketjuun.</li>
-            <li><Info size={18} aria-hidden="true" />Lähettäminen ei ole luottotarjous eikä sopimus.</li>
-          </ul>
-          <div className="gate-actions" style={{ justifyContent: 'flex-start' }}>
-            <Link href={isSignedIn ? '/espace-client' : '/sign-in'} className="button button-red" data-testid="link-ty-space">{isSignedIn ? 'Avaa asiakastilini' : 'Kirjaudu tarkistamaan tila'}<ArrowRight size={16} aria-hidden="true" /></Link>
-            <Link href="/" className="button button-navy-line" data-testid="link-ty-home">Etusivulle</Link>
-          </div>
-        </div>
+    <section className="thank-you-page" data-testid="page-thank-you">
+      <div className="thank-you-card">
+        <Brand />
+        <span className="thank-you-kicker"><Check size={15} aria-hidden="true" /> Pyyntö vastaanotettu</span>
+        <h1>{isLoan ? 'Hakemuksesi on lähetetty.' : 'Viestisi on lähetetty.'}</h1>
+        <p>Kiitos yhteydenotostasi. Lomakkeesi on välitetty Globalpartnerskylle käsiteltäväksi.</p>
+        {isLoan && <p className="thank-you-note">Hakemuksen lähettäminen ei ole luottotarjous eikä takaa luoton myöntämistä.</p>}
+        <Link href="/" className="thank-you-home" data-testid="link-ty-home">Etusivulle<ArrowRight size={15} aria-hidden="true" /></Link>
       </div>
     </section>
   );

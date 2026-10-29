@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 48" width="388" height="48"><rect x="2" y="6" width="36" height="36" rx="9" fill="#003249"/><path d="M13 30 L20 22 L27 30" fill="none" stroke="#06AED5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="33" font-family="Poppins, sans-serif" font-size="23" font-weight="800" fill="#003249">Global<tspan fill="#06AED5">partnersky</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 48" width="348" height="48" role="img" aria-labelledby="title">
+  <title id="title">Globalpartnersky</title>
+  <circle cx="24" cy="24" r="22" fill="#003249"/>
+  <g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+    <ellipse cx="24" cy="24" rx="13" ry="14.5"/>
+    <path d="M11.2 24h25.6M15.5 16.5c5.5 3.6 11.5 3.6 17 0M15.5 31.5c5.5-3.6 11.5-3.6 17 0"/>
+  </g>
+  <g fill="#fee440">
+    <circle cx="11" cy="24" r="2.6"/>
+    <circle cx="37" cy="24" r="2.6"/>
+    <circle cx="24" cy="9.5" r="2.4"/>
+  </g>
+  <text x="58" y="32" font-family="Poppins, Arial, sans-serif" font-size="23" font-weight="800" fill="#003249">Global<tspan fill="#06aed5">partnersky</tspan></text>
+</svg>

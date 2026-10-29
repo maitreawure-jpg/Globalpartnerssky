@@ -10,7 +10,7 @@ const CONF: Record<'contact' | 'callback' | 'complaint' | 'unsubscribe', { eyebr
   contact: {
     eyebrow: "Ota yhteyttä", title: "Kysyttävää? Kirjoita meille.", Icon: MessageSquareText,
     intro: "Lähetä yleinen kysymys tai kerro, millaista rahoitusta koskevaa tietoa etsit. Älä sisällytä pankkitunnuksia tai muita salaisia tietoja.",
-    points: ["Pyyntö tallentuu sisäiseen jonoon", "Sähköpostilähetys otetaan käyttöön osoitteen vahvistamisen jälkeen", "Älä lähetä tunnuksia tai pankkiyhteystietoja"],
+    points: ["Viesti lähetetään yhteydenottosähköpostiin", "Viestin lähetys vahvistetaan kiitossivulla", "Älä lähetä tunnuksia tai pankkiyhteystietoja"],
   },
   callback: {
     eyebrow: "Pyydä takaisinsoittoa", title: "Pyydä takaisinsoittoa.", Icon: PhoneCall,

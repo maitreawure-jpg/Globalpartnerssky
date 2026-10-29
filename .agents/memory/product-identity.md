@@ -9,11 +9,11 @@ La marque publique du site est **Globalpartnersky**. La vitrine est en finnois, 
 
 **How to apply:** utiliser Globalpartnersky dans le site, ses métadonnées, ses formulaires et ses nouveaux contenus. Ne pas afficher les anciens onglets comme navigation publique.
 
-Les formulaires publics doivent envoyer les demandes par e-mail à l’adresse que le créateur fournira ultérieurement. Les pages publiques ne doivent pas exiger d’authentification; les espaces privés d’équipe et de dossiers restent protégés.
+Les formulaires publics de contact et de demande de prêt doivent envoyer les données par e-mail via l’API serveur Resend, sans enregistrer leur contenu dans la base de l’application ni créer de numéro de suivi visible. Les pages publiques ne doivent pas exiger d’authentification; les espaces privés d’équipe et de dossiers restent protégés.
 
-**Why:** choix explicite du créateur pour une vitrine publique avec envoi des formulaires à son adresse e-mail.
+**Why:** le créateur a choisi l’envoi serveur via Resend vers son adresse de contact, sans numéro d’envoi.
 
-**How to apply:** avant de confirmer la réception ou l’envoi par e-mail, vérifier que le destinataire et le service d’envoi sont configurés. Ne pas présenter la file interne temporaire comme un envoi e-mail.
+**How to apply:** afficher une confirmation uniquement après acceptation de l’envoi par Resend. La vérification du domaine expéditeur est nécessaire; ne pas prétendre que l’e-mail a été livré dans la boîte de réception. Le service d’e-mail et la boîte destinataire peuvent conserver le message, même si l’application ne le stocke pas en base.
 
 Le marché public reste la version actuelle en euros. Le site kl-finance.com sert de référence visuelle et structurelle, pas de source pour ses règles, sa devise ou ses promesses commerciales.
 

@@ -14,7 +14,19 @@ export const mainNav = [
 export function Brand() {
   return (
     <Link href="/" className="brand" aria-label="Globalpartnersky, etusivu">
-      <span className="brand-mark" aria-hidden="true"><span /></span>
+      <svg className="brand-mark-svg" viewBox="0 0 40 40" aria-hidden="true">
+        <circle className="mark-bg" cx="20" cy="20" r="19" />
+        <g className="globe" fill="none" strokeWidth="1.8" strokeLinecap="round">
+          <ellipse cx="20" cy="20" rx="11.5" ry="13" />
+          <path d="M8.8 20h22.4M12.5 13.5c4.8 3.1 10.2 3.1 15 0M12.5 26.5c4.8-3.1 10.2-3.1 15 0" />
+          <path className="network-lines" d="M8.7 20 20 7l11.3 13M8.7 20l11.3 13 11.3-13" />
+        </g>
+        <g className="nodes">
+          <circle cx="8.7" cy="20" r="2.4" />
+          <circle cx="31.3" cy="20" r="2.4" />
+          <circle cx="20" cy="7" r="2.2" />
+        </g>
+      </svg>
       <span className="brand-text">Globalpartnersky</span>
     </Link>
   );
@@ -95,6 +107,7 @@ export function Footer() {
 
 export function Layout({ children }: { children: ReactNode }) {
   const [loc] = useLocation();
+  const isThankYou = loc === '/thank-you' || loc.startsWith('/thank-you?');
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (id) {
@@ -107,9 +120,9 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="site-shell">
       <a className="skip-link" href="#contenu">Siirry sisältöön</a>
-      <Header />
+      {!isThankYou && <Header />}
       <main id="contenu">{children}</main>
-      <Footer />
+      {!isThankYou && <Footer />}
       <CookieBanner />
     </div>
   );

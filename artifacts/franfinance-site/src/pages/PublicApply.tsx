@@ -1,42 +1,35 @@
-import { ArrowRight, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { Link, useSearch } from 'wouter';
-import { InquiryForm } from '@/components/InquiryForm';
+import { LoanRequestForm } from '@/components/LoanRequestForm';
 import { useMeta } from '@/lib/meta';
 
 export default function PublicApply() {
   const search = useSearch();
   const product = new URLSearchParams(search).get('produit');
-  useMeta('Hae nyt — Globalpartnersky', 'Lähetä yhteydenottopyyntö rahoitustarpeestasi ilman käyttäjätiliä.');
+  useMeta('Hae nyt — Globalpartnersky', 'Lähetä lainapyyntösi Globalpartnerskylle ilman käyttäjätiliä.');
 
   return (
     <>
-      <section className="page-hero" aria-labelledby="apply-title">
+      <section className="page-hero loan-page-hero" aria-labelledby="apply-title">
         <div className="container">
           <span className="eyebrow">Hae nyt</span>
-          <h1 id="apply-title">Kerro meille rahoitustarpeestasi.</h1>
+          <h1 id="apply-title">Lähetä lainahakemuksesi.</h1>
           <p>
-            Täytä yhteydenottopyyntö ilman käyttäjätiliä. Kerro viestissäsi hankkeen
-            tarkoitus ja halutessasi arvioitu summa{product ? ` (${product})` : ''}.
+            Täytä hakemus ilman käyttäjätiliä. Valitse lainatyyppi ja kerro taloudellisesta tilanteestasi
+            {product ? ` (${product})` : ''}.
             Älä lähetä pankkitunnuksia, salasanoja tai muita salaisia tietoja.
           </p>
         </div>
       </section>
-      <section className="section">
+      <section className="section loan-application-section">
         <div className="container two-col">
-          <div>
-            <InquiryForm
-              kind="contact"
-              defaultMessage={product ? `Rahoitustarve: ${product}\nArvioitu summa:\nHankkeen kuvaus:` : 'Rahoitustarve:\nArvioitu summa:\nHankkeen kuvaus:'}
-            />
-            <p className="fine" style={{ marginTop: 16 }}>
-              <Mail size={14} aria-hidden="true" /> Pyyntö tallentuu tällä hetkellä Globalpartnerskyn sisäiseen jonoon.
-              Sähköpostiin lähetys otetaan käyttöön, kun vastaanottajan osoite ja lähetyspalvelu on vahvistettu.
-            </p>
+          <div className="loan-form-column">
+            <LoanRequestForm />
           </div>
-          <aside className="side-stack">
+          <aside className="side-stack loan-aside" aria-label="Hakemukseen liittyvät tiedot">
             <div className="side-card navy-card">
-              <h3><ShieldCheck size={17} aria-hidden="true" /> Lähetä vain tarpeelliset tiedot</h3>
-              <p>Älä lisää viestiin pankkitunnuksia, salasanoja tai korttitietoja. Yhteydenottopyyntö ei ole lainatarjous eikä sopimus.</p>
+              <h3><ShieldCheck size={17} aria-hidden="true" /> Tietojesi käsittely</h3>
+              <p>Hakemus lähetetään Globalpartnerskyn yhteydenottosähköpostiin. Älä ilmoita henkilötunnusta, pankkitunnuksia tai korttitietoja.</p>
             </div>
             <div className="side-card">
               <h3>Haluatko ensin lukea ohjeet?</h3>

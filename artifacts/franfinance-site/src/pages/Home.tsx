@@ -8,7 +8,7 @@ import { useReveal } from '@/components/Reveal';
 
 const faq = [
   { q: "Voiko tällä sivustolla lähettää rahoituspyynnön?", a: "Kyllä. Voit lähettää yhteydenottopyynnön ilman käyttäjätiliä. Pyynnön lähettäminen ei ole luottotarjous tai sopimus." },
-  { q: "Kuka näkee tietoni?", a: "Pyyntösi tallentuu käsittelyä varten Globalpartnerskyn sisäiseen jonoon. Älä lähetä pankkitunnuksia, salasanoja tai muita salaisia tietoja." },
+  { q: "Kuka näkee tietoni?", a: "Julkiset yhteydenotto- ja lainapyyntölomakkeet lähetetään Globalpartnerskyn sähköpostiin Resend-palvelun kautta, eikä sovellus tallenna niiden sisältöä tietokantaan. Älä lähetä pankkitunnuksia, salasanoja tai henkilötunnusta." },
   { q: "Mikä on todellinen vuosikorko?", a: "Todellinen vuosikorko sisältää korot ja pakolliset kulut. Se on lakisääteinen mittari kulutusluottojen vertailuun eurooppalaisilla markkinoilla." },
   { q: "Kuinka paljon aikaa peruutukseen on?", a: "Kulutusluotossa 14 kalenteripäivää sopimuksen allekirjoittamisesta." },
   { q: "Tallentaako laskuri syöttämäni luvut?", a: "Ei. Laskenta tapahtuu selaimessasi, eikä laskurin lukuja lähetetä." },
@@ -107,7 +107,7 @@ export default function Home() {
             {[
               { t: 'Simuloi', d: 'Kokeile summaa ja kestoa laskurissa. Mitään ei tallenneta.' },
               { t: 'Lähetä pyyntö', d: 'Kerro hankkeesta yhteydenottolomakkeella ilman kirjautumista.' },
-              { t: 'Tiimi tarkastelee', d: 'Pyyntö kirjataan käsittelyjonoon.' },
+              { t: 'Tiimi tarkastelee', d: 'Pyyntö välitetään Globalpartnerskyn yhteydenottosähköpostiin.' },
               { t: 'Sovi jatkosta', d: 'Mahdollisista ehdoista ja jatkotoimista sovitaan erikseen.' },
             ].map((s, i) => <li key={s.t} data-rv><span className="n">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
           </ol>

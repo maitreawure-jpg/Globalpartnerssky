@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useLocation } from 'wouter';
 import { CheckCircle2, Send, Copy } from 'lucide-react';
 import { useCreateInquiry, type InquiryInputKind, type InquiryReceipt } from '@workspace/api-client-react';
 import { errMsg } from '@/lib/format';
@@ -17,20 +18,45 @@ export const INQUIRY_COPY: Record<InquiryInputKind, { button: string; messageLab
 
 export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputKind; defaultMessage?: string }) {
   const key = `gps-inquiry-${kind}`;
+  const submissionStorageKey = `${key}-submission`;
   const copy = INQUIRY_COPY[kind];
   const [d, setD] = useState<Draft>(() => {
+    if (kind === 'contact') return { ...empty, message: defaultMessage };
     try { const raw = sessionStorage.getItem(key); if (raw) return JSON.parse(raw) as Draft; } catch { /* ignore */ }
     return { ...empty, message: defaultMessage };
+  });
+  const [submissionKey, setSubmissionKey] = useState(() => {
+    try {
+      const previous = sessionStorage.getItem(submissionStorageKey);
+      if (previous && /^[0-9a-f-]{36}$/i.test(previous)) return previous;
+      const next = crypto.randomUUID();
+      sessionStorage.setItem(submissionStorageKey, next);
+      return next;
+    } catch { return crypto.randomUUID(); }
   });
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<Partial<Record<keyof Draft | 'consent', string>>>({});
   const [receipt, setReceipt] = useState<InquiryReceipt | null>(null);
   const create = useCreateInquiry();
+  const [, navigate] = useLocation();
 
-  useEffect(() => { if (!receipt) sessionStorage.setItem(key, JSON.stringify(d)); }, [d, key, receipt]);
+  useEffect(() => {
+    try {
+      if (kind === 'contact') sessionStorage.removeItem(key);
+      else if (!receipt) sessionStorage.setItem(key, JSON.stringify(d));
+    } catch { /* storage may be disabled */ }
+  }, [d, key, kind, receipt]);
 
-  const set = (k: keyof Draft) => (v: string) => setD((p) => ({ ...p, [k]: v }));
+  const refreshSubmissionKey = () => {
+    const next = crypto.randomUUID();
+    setSubmissionKey(next);
+    try { sessionStorage.setItem(submissionStorageKey, next); } catch { /* storage may be disabled */ }
+  };
+  const set = (k: keyof Draft) => (v: string) => {
+    setD((p) => ({ ...p, [k]: v }));
+    refreshSubmissionKey();
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -44,8 +70,13 @@ export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputK
     if (!consent) er.consent = "Suostumuksesi vaaditaan hakemuksen käsittelyä varten.";
     setErrors(er);
     if (Object.keys(er).length) return;
-    create.mutate({ data: { kind, name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim() || undefined, message: d.message.trim(), consent: true, website } }, {
-      onSuccess: (r) => { sessionStorage.removeItem(key); setReceipt(r); setD(empty); setConsent(false); },
+    create.mutate({ data: { kind, name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim() || undefined, message: d.message.trim(), consent: true, website, submissionKey } }, {
+      onSuccess: (r) => {
+        try { sessionStorage.removeItem(submissionStorageKey); } catch { /* storage may be disabled */ }
+        if (kind === 'contact') { navigate('/thank-you?type=contact'); return; }
+        try { sessionStorage.removeItem(key); } catch { /* storage may be disabled */ }
+        setReceipt(r); setD(empty); setConsent(false);
+      },
     });
   };
 
@@ -55,10 +86,10 @@ export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputK
         <CheckCircle2 size={34} aria-hidden="true" />
         <h3>Hakemus tallennettu</h3>
         <p>{receipt.message}</p>
-        <div className="ref-box"><span>Viite</span><strong data-testid="text-inquiry-reference">{receipt.reference}</strong>
-          <button type="button" className="icon-btn sm" aria-label="Kopioi viite" onClick={() => navigator.clipboard?.writeText(receipt.reference)}><Copy size={15} /></button>
-        </div>
-        <p className="fine">Hakemuksesi on tiimin käsittelyjonossa. Säilytä tämä viite tulevaa viestintää varten. Tässä vaiheessa ei ole vielä tapahtunut soittoa tai lähetystä.</p>
+        {receipt.reference && <div className="ref-box"><span>Viite</span><strong data-testid="text-inquiry-reference">{receipt.reference}</strong>
+          <button type="button" className="icon-btn sm" aria-label="Kopioi viite" onClick={() => navigator.clipboard?.writeText(receipt.reference!)}><Copy size={15} /></button>
+        </div>}
+        <p className="fine">{receipt.reference ? 'Hakemuksesi on kirjattu käsittelyjonoon. Säilytä viite mahdollista yhteydenottoa varten.' : 'Kiitos. Viestisi on lähetetty Globalpartnerskylle.'}</p>
         <button type="button" className="btn-line" onClick={() => setReceipt(null)}>Tee toinen hakemus</button>
       </div>
     );
@@ -81,11 +112,11 @@ export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputK
         <label>Verkkosivusto<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
       </div>
       <label className="check">
-        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} data-testid="checkbox-consent" />
+        <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); refreshSubmissionKey(); }} data-testid="checkbox-consent" />
         <span>Hyväksyn, että Globalpartnersky käsittelee näitä tietoja yhteydenottopyynnön käsittelyä varten. Älä lisää viestiin pankkitunnuksia tai salasanoja.</span>
       </label>
       {errors.consent && <small className="err">{errors.consent}</small>}
-      {create.isError && <p className="form-error" role="alert">{errMsg(create.error, "Lähetys epäonnistui. Syöttämäsi tiedot on tallennettu: yritä uudelleen.")}</p>}
+      {create.isError && <p className="form-error" role="alert">{errMsg(create.error, "Lähetys epäonnistui. Tietoja ei välitetty. Yritä uudelleen.")}</p>}
       <button type="submit" className="button button-red" disabled={create.isPending} data-testid="button-submit-inquiry">
         {create.isPending ? "Lähetetään…" : copy.button} <Send size={16} aria-hidden="true" />
       </button>

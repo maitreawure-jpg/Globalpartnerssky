@@ -24,8 +24,8 @@ const steps = [
   },
   {
     number: '04',
-    title: 'Säilytä viitenumero',
-    text: 'Lähetyksen jälkeen näytetään viitenumero. Säilytä se mahdollista myöhempää yhteydenottoa varten.',
+    title: 'Saat vahvistuksen',
+    text: 'Onnistuneen lähetyksen jälkeen näet kiitossivun. Hakemukselle ei luoda viitenumeroa.',
     icon: MessageSquareText,
   },
 ];
