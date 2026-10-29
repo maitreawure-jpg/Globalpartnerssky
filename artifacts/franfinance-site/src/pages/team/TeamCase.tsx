@@ -15,7 +15,7 @@ import { useMeta } from '@/lib/meta';
 import NotFound from '@/pages/not-found';
 
 export default function TeamCase() {
-  useMeta("Tiimi · Hakemus — KL-FINANCE");
+  useMeta("Tiimi · Hakemus — Globalpartnersky");
   return <Protected level="staff">{(me) => <View me={me} />}</Protected>;
 }
 

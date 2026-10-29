@@ -14,7 +14,7 @@ import { useMeta } from '@/lib/meta';
 import NotFound from '@/pages/not-found';
 
 export default function ClientCase() {
-  useMeta('Hakemukseni — KL-FINANCE');
+  useMeta('Hakemukseni — Globalpartnersky');
   return <Protected gateTitle="Kirjaudu sisään nähdäksesi tämän hakemuksen">{(me) => <CaseView me={me} />}</Protected>;
 }
 

@@ -53,7 +53,7 @@ export function SignInPrompt({ title, text }: { title: string; text: string }) {
   );
 }
 
-export function Denied({ text = "Tämä tila on varattu KL-FINANCE-tiimille. Jos uskot tämän olevan virhe, ota yhteyttä ylläpitäjään." }: { text?: string }) {
+export function Denied({ text = "Tämä tila on varattu Globalpartnerskyn tiimille. Jos uskot tämän olevan virhe, ota yhteyttä ylläpitäjään." }: { text?: string }) {
   return (
     <section className="section gate" data-testid="state-denied">
       <div className="container narrow gate-card">

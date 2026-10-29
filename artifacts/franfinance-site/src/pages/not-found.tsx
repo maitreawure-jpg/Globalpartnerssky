@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useMeta } from '@/lib/meta';
 
 export default function NotFound() {
-  useMeta("Sivua ei löytynyt — KL-FINANCE");
+  useMeta("Sivua ei löytynyt — Globalpartnersky");
   return (
     <section className="section notfound" data-testid="page-not-found">
       <div className="container narrow">

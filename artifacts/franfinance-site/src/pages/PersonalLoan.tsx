@@ -5,7 +5,7 @@ import { useMeta } from '@/lib/meta';
 import { useReveal } from '@/components/Reveal';
 
 export default function PersonalLoan() {
-  useMeta('Henkilökohtainen laina euroina — KL-FINANCE', 'Kiinteä summa, kiinteä kesto, vapaa käyttötarkoitus. Ymmärrä henkilökohtainen laina ja valmistele hakemus.');
+  useMeta('Henkilökohtainen laina euroina — Globalpartnersky', 'Tutustu henkilökohtaisen lainan ominaisuuksiin euroissa ja lähetä yhteydenottopyyntö ilman käyttäjätiliä.');
   useReveal();
   return (
     <>
@@ -17,7 +17,7 @@ export default function PersonalLoan() {
             <h1 id="pl-t">Yksi summa. <span className="hl">Tasaiset erät.</span></h1>
             <p>Henkilökohtainen laina on kulutusluotto, jossa summa, kesto ja kuukausierä sovitaan etukäteen. Käyttötarkoitus on vapaa, ja takaisinmaksun loppupäivä on tiedossa alusta asti.</p>
             <div className="kl-actions">
-              <Link href="/demande-credit?produit=credit-personnel" className="button button-red" data-testid="link-pl-apply">Tee hakemus<ArrowRight size={17} aria-hidden="true" /></Link>
+              <Link href="/demande-credit?produit=credit-personnel" className="button button-red" data-testid="link-pl-apply">Hae nyt<ArrowRight size={17} aria-hidden="true" /></Link>
               <Link href="/simulation" className="button button-outline" data-testid="link-pl-sim"><Calculator size={17} aria-hidden="true" />Simuloi</Link>
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function PersonalLoan() {
         <div className="container">
           <div className="kl-cta" data-rv>
             <div><h2>Valmistele hakemus rauhassa.</h2><p>Hakemus vaatii kirjautumisen. Luonnos tallentuu asiakastiliisi, ja tiimi vastaa kirjallisesti.</p></div>
-            <Link href="/demande-credit?produit=credit-personnel" className="button button-red" data-testid="link-pl-cta">Tee hakemus<ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/demande-credit?produit=credit-personnel" className="button button-red" data-testid="link-pl-cta">Hae nyt<ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

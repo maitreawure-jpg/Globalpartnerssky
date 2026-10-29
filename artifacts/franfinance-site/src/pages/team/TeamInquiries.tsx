@@ -12,7 +12,7 @@ const KIND: Record<string, string> = { contact: "Yhteystiedot", callback: "Takai
 const ST: Record<InquiryStatus, string> = { new: "Uusi", processing: "Käsittelyssä", done: "Käsitelty" };
 
 export default function TeamInquiries() {
-  useMeta("Tiimi · Saapuvat hakemukset — KL-FINANCE");
+  useMeta("Tiimi · Saapuvat pyynnöt — Globalpartnersky");
   return <Protected level="staff">{(me) => <Queue me={me} />}</Protected>;
 }
 

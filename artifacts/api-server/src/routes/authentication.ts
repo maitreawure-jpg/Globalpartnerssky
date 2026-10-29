@@ -69,7 +69,7 @@ const legacyClerkAccountOnly: RequestHandler = async (req, res, next) => {
 
   const [profile] = await db.select().from(profiles).where(eq(profiles.id, userId)).limit(1);
   if (!profile) {
-    res.status(404).json({ error: "Tähän tiliin ei liity vanhaa profiilia. Ota yhteyttä KL-FINANCE-tiimiin." });
+    res.status(404).json({ error: "Tähän tiliin ei liity vanhaa profiilia. Ota yhteyttä Globalpartnerskyn tiimiin." });
     return;
   }
 

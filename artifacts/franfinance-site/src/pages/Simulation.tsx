@@ -13,7 +13,7 @@ export function computeLoan(amount: number, months: number, annualRate: number) 
 }
 
 export default function Simulation() {
-  useMeta("Opettavainen kuukausierälaskuri — KL-FINANCE", "Arvioi kuukausierä, kokonaiskustannus ja korot pelkästään opetustarkoituksessa.");
+  useMeta("Opettavainen kuukausierälaskuri — Globalpartnersky", "Arvioi kuukausierä, kokonaiskustannus ja korot pelkästään opetustarkoituksessa.");
   const [amount, setAmount] = useState('8000');
   const [months, setMonths] = useState('48');
   const [rate, setRate] = useState('5.9');
@@ -68,7 +68,7 @@ export default function Simulation() {
             <AlertTriangle size={18} aria-hidden="true" />
             <p>Ei-sopimuksellinen opetuksellinen arvio, ei sisällä kuluja tai vakuutuksia. Tämä ei ole luottotarjous; laskelmaa ei tallenneta tai lähetetä. <b>Luoton ottaminen sitouttaa ja se on maksettava takaisin. Tarkista takaisinmaksukykysi ennen sitoutumista.</b></p>
           </div>
-          <Link href="/demande-credit" className="button button-red sim-cta" data-testid="link-apply-sim">Valmistele hakemukseni<ArrowRight size={16} aria-hidden="true" /></Link>
+          <Link href="/demande-credit" className="button button-red sim-cta" data-testid="link-apply-sim">Hae nyt<ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>

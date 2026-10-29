@@ -94,14 +94,14 @@ function ApplyBand({ product }: { product?: string }) {
           <h2>Konkreettinen projekti? Valmistele hakemuksesi.</h2>
           <p>Tallennettu luonnos, yksityiselle alueelle ladatut liitteet, kirjallinen seuranta tiimin kanssa. Hakemuksen lähettäminen ei ole luottotarjous.</p>
         </div>
-        <Link href={product ? `/demande-credit?produit=${encodeURIComponent(product)}` : '/demande-credit'} className="button button-red" data-testid="link-apply-band">Valmistele hakemukseni<ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link href={product ? `/demande-credit?produit=${encodeURIComponent(product)}` : '/demande-credit'} className="button button-red" data-testid="link-apply-band">Hae nyt<ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </section>
   );
 }
 
 function ContentView({ page }: { page: ContentPage }) {
-  useMeta(`${page.title} — KL-FINANCE`, page.summary);
+  useMeta(`${page.title} — Globalpartnersky`, page.summary);
   if (page.kind === 'category') return GLOSS_RX.test(page.path) ? <GlossaryIndex page={page} /> : <CategoryView page={page} />;
   if (page.kind === 'faq' || page.kind === 'questions') return <FaqView page={page} />;
   if (page.kind === 'glossary') return <GlossaryTerm page={page} />;
@@ -115,7 +115,7 @@ function PartnerNotice() {
       <ShieldAlert size={22} aria-hidden="true" />
       <div>
         <strong>Kumppaniohjelmia ei ole saatavilla.</strong>
-        <p>Tämä vanha osoite kuvasi kumppanuus- tai etuohjelmaa. KL-FINANCE ei tällä hetkellä tarjoa kortteja, hyvityksiä, bonuksia tai maksuja. Alla olevat tiedot on säilytetty vain viitteeksi.</p>
+        <p>Tämä vanha sivuosoite on säilytetty ohjauksen ja tiedon löytämisen vuoksi. Alla olevat tiedot voivat olla vanhentuneita.</p>
       </div>
     </div>
   );

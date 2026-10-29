@@ -7,6 +7,18 @@ import catalog from "../content/catalog.json";
 export const publicRouter = Router();
 const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const canonical = (s: string) => "/" + s.split("?")[0].split("/").filter(Boolean).join("/") + (s.split("/").filter(Boolean).length ? "/" : "");
+function publicBrand(value: unknown): unknown {
+  if (typeof value === "string") {
+    return value.replaceAll("KL-FINANCE", "Globalpartnersky")
+      .replaceAll("KL-Finance", "Globalpartnersky")
+      .replaceAll("Franfinance", "Globalpartnersky");
+  }
+  if (Array.isArray(value)) return value.map(publicBrand);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, publicBrand(item)]));
+  }
+  return value;
+}
 const byPath = new Map(catalog.map((p) => [canonical(p.path), p]));
 
 publicRouter.get("/content", (req, res) => {
@@ -17,16 +29,16 @@ publicRouter.get("/content", (req, res) => {
   const page = Math.min(100000, Math.max(1, Number.parseInt(String(req.query.page), 10) || 1));
   const filtered = catalog.filter((p) => (!kind || p.kind === kind) && (!prefix || p.path.startsWith(prefix)) &&
     (!q || normalize(`${p.title} ${p.summary}`).includes(q)));
-  res.json(ListContentResponse.parse({
+  res.json(ListContentResponse.parse(publicBrand({
     items: filtered.slice((page - 1) * limit, page * limit),
     total: filtered.length, page, pages: Math.ceil(filtered.length / limit),
-  }));
+  })));
 });
 
 publicRouter.get("/content/page", (req, res) => {
   const page = byPath.get(canonical(String(req.query.path ?? "")));
   if (!page) { res.status(404).json({ error: "Sivua ei löytynyt." }); return; }
-  res.json(GetContentPageResponse.parse(page));
+  res.json(GetContentPageResponse.parse(publicBrand(page)));
 });
 
 const submissions = new Map<string, { count: number; expires: number }>();
@@ -51,6 +63,6 @@ publicRouter.post("/inquiries", async (req, res) => {
     phone: body.phone?.trim() || null, message: body.message.trim(), consent: true,
   });
   res.status(201).json(CreateInquiryResponse.parse({
-    reference, message: "Hakemuksesi on kirjattu KL-FINANCE-tiimin käsittelyjonoon. Rahoitusta tai tiettyä takaisinsoittoaikaa ei taata.",
+    reference, message: "Yhteydenottopyyntösi on kirjattu Globalpartnerskyn käsittelyjonoon. Rahoitusta tai tiettyä yhteydenottoaikaa ei taata.",
   }));
 });

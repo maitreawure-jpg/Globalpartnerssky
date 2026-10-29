@@ -8,13 +8,13 @@ import { useMeta } from '@/lib/meta';
 
 const CONF: Record<'contact' | 'callback' | 'complaint' | 'unsubscribe', { eyebrow: string; title: string; intro: string; Icon: typeof PhoneCall; points: string[] }> = {
   contact: {
-    eyebrow: "Ota yhteyttä", title: "Kysyttävää? Kirjoita tiimille.", Icon: MessageSquareText,
-    intro: "Yleisissä oppaita tai hakemuksen valmistelua koskevissa kysymyksissä. Jos sinulla on jo hakemus, käytä mieluummin asiakaspalvelusi viestipalvelua: keskustelusi pysyy liitettynä hakemukseen.",
-    points: ["Viesti tallennettu viitenumerolla", "Tiimi käsittelee saapumisjärjestyksessä", "Älä lähetä tunnuksia tai pankkiyhteystietoja"],
+    eyebrow: "Ota yhteyttä", title: "Kysyttävää? Kirjoita meille.", Icon: MessageSquareText,
+    intro: "Lähetä yleinen kysymys tai kerro, millaista rahoitusta koskevaa tietoa etsit. Älä sisällytä pankkitunnuksia tai muita salaisia tietoja.",
+    points: ["Pyyntö tallentuu sisäiseen jonoon", "Sähköpostilähetys otetaan käyttöön osoitteen vahvistamisen jälkeen", "Älä lähetä tunnuksia tai pankkiyhteystietoja"],
   },
   callback: {
-    eyebrow: "Pyydä takaisinsoittoa", title: "Pyydä KL-FINANCE-neuvonantajan takaisinsoittoa.", Icon: PhoneCall,
-    intro: "Tätä vanhaa osoitetta hallinnoi nyt KL-FINANCE, eikä se liity muihin rahoituslaitoksiin. Jätä numerosi ja ajat, jolloin olet tavoitettavissa: tiimin jäsen soittaa sinulle, kun he ottavat hakemuksesi käsiteltäväksi.",
+    eyebrow: "Pyydä takaisinsoittoa", title: "Pyydä takaisinsoittoa.", Icon: PhoneCall,
+    intro: "Jätä numerosi ja ajat, jolloin olet tavoitettavissa. Tiimin jäsen voi ottaa sinuun yhteyttä pyyntösi käsittelyn yhteydessä.",
     points: ["Takaisinsoitto ei ole välitön eikä automaattinen", "Ilmoita ajat, jolloin olet tavoitettavissa", "Puhelu ei ole luottopäätös"],
   },
   complaint: {
@@ -32,9 +32,9 @@ const CONF: Record<'contact' | 'callback' | 'complaint' | 'unsubscribe', { eyebr
 export default function InquiryPage({ kind }: { kind: keyof typeof CONF }) {
   const [loc] = useLocation();
   const c = CONF[kind];
-  useMeta(`${c.eyebrow} — KL-FINANCE`, c.intro);
+  useMeta(`${c.eyebrow} — Globalpartnersky`, c.intro);
   const path = loc.endsWith('/') ? loc : `${loc}/`;
-  const page = useGetContentPage({ path }, { query: { retry: false, queryKey: ['/api/content/page', { path }] } });
+  const page = useGetContentPage({ path }, { query: { enabled: path !== '/contact/', retry: false, queryKey: ['/api/content/page', { path }] } });
   const { Icon } = c;
   return (
     <>
@@ -57,8 +57,8 @@ export default function InquiryPage({ kind }: { kind: keyof typeof CONF }) {
             </div>
             <div className="side-card navy-card">
               <h3>Onko sinulla rahoitustarpeita?</h3>
-              <p>Valmistele hakemuksesi palvelussa: tallennettu luonnos, yksityiset liitteet ja online-seuranta.</p>
-              <Link href="/demande-credit" className="button button-red sm">Valmistele hakemukseni</Link>
+              <p>Lähetä yhteydenottopyyntö ilman käyttäjätiliä. Kerro viestissäsi hankkeesta.</p>
+              <Link href="/demande-credit" className="button button-red sm">Hae nyt</Link>
             </div>
             {page.data && page.data.sections.length > 0 && (
               <div className="side-card">

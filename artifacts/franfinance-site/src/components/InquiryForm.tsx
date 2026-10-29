@@ -10,7 +10,7 @@ export const INQUIRY_COPY: Record<InquiryInputKind, { button: string; messageLab
   contact: { button: "Lähetä viestini", messageLabel: "Viestisi", placeholder: "Kuvaile kysymyksesi tai projektisi." },
   callback: { button: "Pyydä takaisinsoittoa", messageLabel: "Aihe ja toivotut ajankohdat", placeholder: "Esim. kysymys lainojen yhdistämisestä, tavoitettavissa arkisin klo 17 jälkeen.", phoneRequired: true },
   complaint: { button: "Tee reklamaatio", messageLabel: "Reklamaation aihe", placeholder: "Tarkenna tapahtumat, päivämäärät ja tarvittaessa hakemuksesi viite." },
-  unsubscribe: { button: "Vahvista tilauksen peruutus", messageLabel: 'Lisätiedot', placeholder: "Esim. en halua enää vastaanottaa viestejä KL-FINANCE-palvelulta." },
+  unsubscribe: { button: "Vahvista tilauksen peruutus", messageLabel: 'Lisätiedot', placeholder: "Esim. en halua enää vastaanottaa viestejä Globalpartnerskyltä." },
   insurance: { button: "Lähetä kysymykseni", messageLabel: "Vakuutustarpeesi", placeholder: "Esim. lainanantajavakuutus remonttilainalle, kysymyksiä takuista." },
   cashback: { button: "Lähetä", messageLabel: "Viestisi", placeholder: '' },
 };
@@ -82,7 +82,7 @@ export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputK
       </div>
       <label className="check">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} data-testid="checkbox-consent" />
-        <span>Hyväksyn, että KL-FINANCE käyttää näitä tietoja vain tämän hakemuksen käsittelyyn. Valtuutettu tiimi tarkastelee niitä, eikä niitä luovuteta eteenpäin.</span>
+        <span>Hyväksyn, että Globalpartnersky käsittelee näitä tietoja yhteydenottopyynnön käsittelyä varten. Älä lisää viestiin pankkitunnuksia tai salasanoja.</span>
       </label>
       {errors.consent && <small className="err">{errors.consent}</small>}
       {create.isError && <p className="form-error" role="alert">{errMsg(create.error, "Lähetys epäonnistui. Syöttämäsi tiedot on tallennettu: yritä uudelleen.")}</p>}

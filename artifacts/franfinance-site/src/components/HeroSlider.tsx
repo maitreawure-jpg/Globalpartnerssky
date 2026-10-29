@@ -10,7 +10,7 @@ type Slide = {
 };
 
 const slides: Slide[] = [
-  { image: 'projet-personnel.jpg', alt: "Pariskunta valmistelee projektiaan kotona", kicker: "Projektilaina", title: "Projektisi ansaitsee", accent: "selkeän suunnitelman.", text: "Valmistele luottohakemuksesi omaan tahtiisi, lataa liitteet ja seuraa KL-FINANCE-tiimin tekemää arviointia suojatusta tilasta.", cta: { href: '/demande-credit', label: "Valmistele hakemukseni" }, tone: '#ff5a6e' },
+  { image: 'projet-personnel.jpg', alt: "Pariskunta valmistelee projektiaan kotona", kicker: "Projektilaina", title: "Projektisi ansaitsee", accent: "selkeän suunnitelman.", text: "Tutustu rahoitukseen ja lähetä yhteydenottopyyntö ilman käyttäjätiliä.", cta: { href: '/demande-credit', label: "Hae nyt" }, tone: '#06AED5' },
   { image: 'travaux-interieur.jpg', alt: "Valoisa huone remontin aikana", kicker: "Remonttilaina", title: "Remontoi kotona,", accent: "projekti kerrallaan.", text: "Keittiö, kylpyhuone, laajennus: määritä summa tarjousten perusteella ja ymmärrä jokainen vaihtoehto ennen sitoutumista.", cta: { href: '/solutions-credits/pret-travaux/', label: "Lue remonttiopas" }, tone: '#ffb547' },
   { image: 'transition-energetique.jpg', alt: "Aurinkopaneeleilla varustettu talo kirkkaan taivaan alla", kicker: "Energiatehokas remontti", title: "Kuluta vähemmän,", accent: "rahoita paremmin.", text: "Eristys, lämpöpumppu, aurinkoenergia: oikeat keinot rahoituksen, julkisten tukien ja pätevien ammattilaisten yhteensovittamiseen.", cta: { href: '/solutions-credits/pret-eco/', label: "Tutustu Ekologiseen lainaan" }, tone: '#5ee0a8' },
   { image: 'credit-auto.jpg', alt: "Nykyaikainen auto maantiellä", kicker: "Autolaina", title: "Oikea auto,", accent: "oikea rahoitus.", text: "Kohdennettu luotto, henkilökohtainen laina tai leasing: vertaile vaihtoehtoja niiden kokonaiskustannusten, ei vain kuukausierän perusteella.", cta: { href: '/solutions-credits/credit-auto/', label: "Vertaile vaihtoehtoja" }, tone: '#6ec8ff' },
@@ -62,7 +62,7 @@ export function HeroSlider() {
       ref={rootRef}
       className="hs"
       aria-roledescription="carrousel"
-      aria-label="Valmistele projektisi KL-FINANCE-palvelulla"
+      aria-label="Lähetä yhteydenottopyyntö Globalpartnerskylle"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -108,7 +108,7 @@ export function HeroSlider() {
                   {sl.cta.href !== '/simulation' ? (
                     <Link href="/simulation" className="button button-ghost" data-testid={`link-hero-sim-${i}`}>Simuloi<Calculator size={17} aria-hidden="true" /></Link>
                   ) : (
-                    <Link href="/demande-credit" className="button button-ghost" data-testid={`link-hero-apply-${i}`}>Valmistele hakemukseni</Link>
+                    <Link href="/demande-credit" className="button button-ghost" data-testid={`link-hero-apply-${i}`}>Hae nyt</Link>
                   )}
                 </div>
               </div>

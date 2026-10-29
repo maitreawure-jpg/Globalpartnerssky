@@ -1,21 +1,21 @@
 ---
-name: Identité du site
-description: Marque publique choisie par le créateur, référence visuelle et traitement des demandes.
+name: Identité du site et parcours public
+description: Marque Globalpartnersky, expérience publique en finnois et traitement des demandes.
 ---
 
-Le site est un site public avec la propre marque du créateur : **KL-FINANCE**. Aucun logo n’a été fourni. Franfinance sert de référence de présentation et de navigation, pas d’identité à afficher sur le site public.
+La marque publique du site est **Globalpartnersky**. La vitrine est en finnois, sans authentification; elle conserve le design actuel de la page d’accueil et une navigation limitée à l’accueil, aux instructions de demande, à la présentation, au contact et à l’action « Hae nyt ».
 
-**Why:** le créateur a demandé de renommer le site « KL-FINANCE » et de remplacer toutes les apparitions de l’ancienne marque sur la plateforme.
+**Why:** le créateur a demandé de renommer la plateforme Globalpartnersky, de garder le design actuel de la page d’accueil et de rendre la vitrine accessible sans connexion.
 
-**How to apply:** utiliser cette identité pour les pages, les métadonnées et les nouveaux contenus ; ne pas présenter KL-FINANCE comme Franfinance ou comme un service affilié.
+**How to apply:** utiliser Globalpartnersky dans le site, ses métadonnées, ses formulaires et ses nouveaux contenus. Ne pas afficher les anciens onglets comme navigation publique.
 
-Les demandes de crédit KL-FINANCE doivent être traitées « par mon équipe, avec un espace de gestion des dossiers ».
+Les formulaires publics doivent envoyer les demandes par e-mail à l’adresse que le créateur fournira ultérieurement. Les pages publiques ne doivent pas exiger d’authentification; les espaces privés d’équipe et de dossiers restent protégés.
 
-**Why:** choix explicite du créateur, plutôt qu’une transmission à un partenaire externe.
+**Why:** choix explicite du créateur pour une vitrine publique avec envoi des formulaires à son adresse e-mail.
 
-**How to apply:** conserver un parcours client et un espace équipe avec étude manuelle ; ne pas substituer une simple redirection vers un autre prêteur.
+**How to apply:** avant de confirmer la réception ou l’envoi par e-mail, vérifier que le destinataire et le service d’envoi sont configurés. Ne pas présenter la file interne temporaire comme un envoi e-mail.
 
-Le marché public reste la version actuelle en euros. Le site malaisien kl-finance.com sert de référence visuelle et structurelle, pas de source pour ses règles, sa devise ou ses promesses commerciales.
+Le marché public reste la version actuelle en euros. Le site kl-finance.com sert de référence visuelle et structurelle, pas de source pour ses règles, sa devise ou ses promesses commerciales.
 
 **Why:** le créateur a explicitement choisi le marché actuel en euros lors de l’analyse du site de référence.
 

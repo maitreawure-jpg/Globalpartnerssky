@@ -2,10 +2,13 @@ import { useEffect, useRef } from 'react';
 import { ClerkProvider, SignIn, useAuth, useClerk } from '@clerk/react';
 import { fiFI } from '@clerk/localizations';
 import { publishableKeyFromHost } from '@clerk/react/internal';
-import { Switch, Route, Redirect, useLocation, Router as WouterRouter } from 'wouter';
+import { Switch, Route, useLocation, useSearch, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { Layout, Brand } from '@/components/Layout';
 import Home from '@/pages/Home';
+import About from '@/pages/About';
+import HowToApply from '@/pages/HowToApply';
+import PublicApply from '@/pages/PublicApply';
 import PersonalLoan from '@/pages/PersonalLoan';
 import { ThankYou, Rejected } from '@/pages/Outcome';
 import CreditPage from '@/pages/Credit';
@@ -24,7 +27,6 @@ import TeamInquiries from '@/pages/team/TeamInquiries';
 import TeamMembers from '@/pages/team/TeamMembers';
 import { useMeta } from '@/lib/meta';
 import { AuthForm, PasswordUpgradeForm } from '@/components/AuthForms';
-import { useMe } from '@/components/Guards';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -76,23 +78,23 @@ function ClerkQueryClientCacheInvalidator() {
 }
 
 function HomeRoute() {
-  useMeta("KL-FINANCE — Valmistele ja seuraa luottohakemustasi", "Oppaita kulutusluottoihin, opettavainen laskuri ja suojattu tila luottohakemuksen valmisteluun ja seurantaan KL-FINANCE-tiimin kanssa.");
-  const { authLoaded, isSignedIn } = useMe();
-  if (!authLoaded) return <section className="section"><div className="container"><div className="skel-wrap" aria-busy="true"><span className="skel" /></div></div></section>;
-  return (
-    <>
-      {isSignedIn ? <Redirect to="/espace-client" /> : <Home />}
-    </>
-  );
+  useMeta("Globalpartnersky — Rahoitustietoa ja hakemus", "Tutustu rahoitustietoihin, arvioi vaihtoehtoja ja lähetä yhteydenottopyyntö Globalpartnerskylle.");
+  return <Home />;
 }
 
 function AuthRoute({ mode }: { mode: 'in' | 'up' }) {
-  useMeta(mode === 'in' ? "Kirjaudu sisään — KL-FINANCE" : "Luo tili — KL-FINANCE");
+  useMeta(mode === 'in' ? "Kirjaudu sisään — Globalpartnersky" : "Luo tili — Globalpartnersky");
   return <AuthForm mode={mode} />;
 }
 
+function PublicApplicationRoute() {
+  const search = useSearch();
+  const editId = new URLSearchParams(search).get('edit');
+  return editId ? <ApplicationForm /> : <PublicApply />;
+}
+
 function LegacyMigrationRoute() {
-  useMeta("Siirrä tilini — KL-FINANCE");
+  useMeta("Siirrä tilini — Globalpartnersky");
   const { isLoaded, isSignedIn } = useAuth();
   return (
     <div className="auth-page">
@@ -101,7 +103,7 @@ function LegacyMigrationRoute() {
         <div>
           <span className="eyebrow">Tilin siirto</span>
           <h1>Säilytä pääsy<em>hakemuksiisi</em>.</h1>
-          <p className="auth-fine">Kirjaudu sisään vanhalla tililläsi yhdistääksesi olemassa olevan identiteettisi uuteen KL-FINANCE-salasanaasi.</p>
+          <p className="auth-fine">Kirjaudu sisään vanhalla tililläsi yhdistääksesi olemassa olevan identiteettisi Globalpartnersky-tiliisi.</p>
         </div>
         <p className="auth-fine">Tämä vaihe säilyttää käyttäjätunnuksesi ja pääsyn jo tallennettuihin hakemuksiin.</p>
       </aside>
@@ -110,7 +112,7 @@ function LegacyMigrationRoute() {
           <div className="legacy-signin">
             <p className="eyebrow red">Vanha tili</p>
             <h2>Kirjaudu vanhaan tilaasi</h2>
-            <p>Käytä tässä aiempaa tiliäsi. Kun olet kirjautunut sisään, voit valita uuden KL-FINANCE-salasanan.</p>
+            <p>Käytä tässä aiempaa tiliäsi. Kun olet kirjautunut sisään, voit valita uuden Globalpartnersky-salasanan.</p>
             <SignIn
               routing="path"
               path={`${basePath}/migration-compte`}
@@ -130,6 +132,10 @@ function SiteRoutes() {
     <Layout>
       <Switch>
         <Route path="/" component={HomeRoute} />
+        <Route path="/how-to-apply" component={HowToApply} />
+        <Route path="/about" component={About} />
+        <Route path="/contact">{() => <InquiryPage kind="contact" />}</Route>
+        <Route path="/contact/">{() => <InquiryPage kind="contact" />}</Route>
         <Route path="/personal-loan" component={PersonalLoan} />
         <Route path="/personal-loan/" component={PersonalLoan} />
         <Route path="/thank-you" component={ThankYou} />
@@ -154,8 +160,8 @@ function SiteRoutes() {
         <Route path="/reclamations">{() => <InquiryPage kind="complaint" />}</Route>
         <Route path="/desinscription/">{() => <InquiryPage kind="unsubscribe" />}</Route>
         <Route path="/desinscription">{() => <InquiryPage kind="unsubscribe" />}</Route>
-        <Route path="/demande-credit" component={ApplicationForm} />
-        <Route path="/demande-credit/" component={ApplicationForm} />
+        <Route path="/demande-credit" component={PublicApplicationRoute} />
+        <Route path="/demande-credit/" component={PublicApplicationRoute} />
         <Route path="/espace-client" component={ClientSpace} />
         <Route path="/espace-client/" component={ClientSpace} />
         <Route path="/espace-client/dossiers/:id" component={ClientCase} />

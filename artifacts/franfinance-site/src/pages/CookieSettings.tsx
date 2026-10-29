@@ -5,7 +5,7 @@ import { fmtDateTime } from '@/lib/format';
 import { useMeta } from '@/lib/meta';
 
 export default function CookieSettings() {
-  useMeta("Evästeasetukset — KL-FINANCE");
+  useMeta("Evästeasetukset — Globalpartnersky");
   const choice = useCookieChoice();
   const [pref, setPref] = useState(choice?.preferences ?? false);
   const [saved, setSaved] = useState(false);
@@ -15,7 +15,7 @@ export default function CookieSettings() {
       <section className="page-hero"><div className="container">
         <span className="eyebrow"><Cookie size={15} aria-hidden="true" /> Evästeet</span>
         <h1>Valintasi tallennetaan laitteellesi.</h1>
-        <p>KL-FINANCE ei käytä mainosevästeitä eikä kävijäseurantaa. Valintasi tallennetaan selaimeesi ja voit muuttaa niitä milloin tahansa.</p>
+        <p>Globalpartnersky ei käytä mainosevästeitä eikä kävijäseurantaa. Valintasi tallennetaan selaimeesi ja voit muuttaa niitä milloin tahansa.</p>
       </div></section>
       <section className="section"><div className="container narrow">
         <div className="cookie-row">

@@ -10,7 +10,7 @@ import { STATUS, STATUS_ORDER, eur, fmtDateTime, num } from '@/lib/format';
 import { useMeta } from '@/lib/meta';
 
 export default function TeamOverview() {
-  useMeta("Tiimi · Hakemukset — KL-FINANCE");
+  useMeta("Tiimi · Hakemukset — Globalpartnersky");
   return <Protected level="staff">{(me) => <Overview me={me} />}</Protected>;
 }
 

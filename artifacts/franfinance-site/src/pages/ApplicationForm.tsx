@@ -59,7 +59,7 @@ function validate(f: Form, step: number): Errs {
 const allValid = (f: Form) => [0, 1, 2].every((s) => Object.keys(validate(f, s)).length === 0);
 
 export default function ApplicationForm() {
-  useMeta('Valmistele luottohakemuksesi — KL-FINANCE');
+  useMeta('Valmistele luottohakemuksesi — Globalpartnersky');
   return (
     <Protected gateTitle="Kirjaudu sisään valmistellaksesi hakemuksesi" gateText="Hakemuksesi tallennetaan suojattuun asiakastilaasi. Voit keskeyttää sen, jatkaa myöhemmin ja seurata käsittelyä. Kirjautumisen jälkeen palaat suoraan tähän näkymään.">
       {() => <Wizard />}
@@ -274,11 +274,11 @@ function Wizard() {
                 </dl>
                 <div className="notice warn">
                   <AlertTriangle size={20} aria-hidden="true" />
-                  <p>Hakemus toimitetaan KL-FINANCE-tiimille arvioitavaksi. <b>Tämä ei ole luottotarjous eikä sinun tai meidän rahoitussitoumuksemme.</b> Arvioinnin jälkeen ei makseta mitään summaa ilman erillistä luottosopimusta, jonka on allekirjoittanut valtuutettu luotonantaja.</p>
+                  <p>Hakemus toimitetaan Globalpartnerskyn tiimille arvioitavaksi. <b>Tämä ei ole luottotarjous eikä sinun tai meidän rahoitussitoumuksemme.</b> Arvioinnin jälkeen ei makseta mitään summaa ilman erillistä luottosopimusta, jonka on allekirjoittanut valtuutettu luotonantaja.</p>
                 </div>
                 <label className="check">
                   <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setConsentErr(''); }} data-testid="checkbox-submit-consent" />
-                  <span>Vakuutan, että nämä tiedot ovat oikein, ja hyväksyn niiden käsittelyn KL-FINANCE-tiimissä. Ymmärrän, ettei hakemuksen lähettäminen ole luottotarjous.</span>
+                  <span>Vakuutan, että nämä tiedot ovat oikein, ja hyväksyn niiden käsittelyn Globalpartnerskyn tiimissä. Ymmärrän, ettei hakemuksen lähettäminen ole luottotarjous.</span>
                 </label>
                 {consentErr && <small className="err" role="alert">{consentErr}</small>}
                 {submit.isError && <p className="form-error" role="alert">{errMsg(submit.error, 'Lähettäminen epäonnistui. Luonnoksesi on tallessa.')}</p>}

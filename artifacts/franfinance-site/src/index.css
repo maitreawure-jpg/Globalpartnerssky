@@ -624,7 +624,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); }
 }
 .auth-side .brand-mark, .footer .brand-mark { background: #fff; }
 
-/* ===== KL-FINANCE brand system: Poppins / cyan / deep blue / yellow ===== */
+/* ===== Globalpartnersky brand system: Poppins / cyan / deep blue / yellow ===== */
 body { background: var(--paper); }
 h1, h2, h3 { font-weight: 700; letter-spacing: -0.025em; }
 em { font-style: normal; }

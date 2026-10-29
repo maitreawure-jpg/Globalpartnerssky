@@ -8,7 +8,7 @@ import { CLOSED, eur, fmtDate, STATUS } from '@/lib/format';
 import { useMeta } from '@/lib/meta';
 
 export default function ClientSpace() {
-  useMeta("Asiakassivuni — KL-FINANCE");
+  useMeta("Asiakassivuni — Globalpartnersky");
   return <Protected gateTitle="Asiakassivusi" gateText="Kirjaudu sisään löytääksesi hakemuksesi, liitteesi ja viestinvaihdon tiimin kanssa.">{(me) => <Space me={me} />}</Protected>;
 }
 

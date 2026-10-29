@@ -74,7 +74,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
       <div className="auth-main">
         <form className="auth-card" onSubmit={submit} noValidate>
           <span className="auth-card-icon"><LockKeyhole size={22} aria-hidden="true" /></span>
-          <span className="eyebrow red">KL-FINANCE-asiakastila</span>
+          <span className="eyebrow red">Globalpartnersky-asiakastila</span>
           <h2>{signingUp ? "Luo tilini" : "Tervetuloa takaisin"}</h2>
           <p className="auth-intro">{signingUp ? "Tili hakemuksesi valmistelua ja seurantaa varten." : "Kirjaudu sisään löytääksesi hakemuksesi ja viestisi."}</p>
           {signingUp && (
@@ -105,7 +105,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           {!signingUp && (
             <p className="auth-legacy">Oliko sinulla aiempi tili?<Link href="/migration-compte">Siirrä tilini ja säilytä hakemukseni</Link></p>
           )}
-          {!signingUp && <p className="auth-recovery">Unohditko salasanasi? Ota yhteyttä KL-FINANCE-tiimiin pääsyn palauttamiseksi.</p>}
+          {!signingUp && <p className="auth-recovery">Unohditko salasanasi? Ota yhteyttä Globalpartnerskyn tiimiin pääsyn palauttamiseksi.</p>}
         </form>
       </div>
     </div>
@@ -147,7 +147,7 @@ export function PasswordUpgradeForm() {
       <span className="auth-card-icon"><ShieldCheck size={22} aria-hidden="true" /></span>
       <span className="eyebrow red">Suojattu siirto</span>
       <h2>Säilytä hakemuksesi</h2>
-      <p className="auth-intro">Vanhalla tililläsi on yhteys. Valitse KL-FINANCE-salasana: profiilisi, tiimiroolisi ja niihin liittyvät hakemukset pysyvät ennallaan.</p>
+      <p className="auth-intro">Vanhalla tililläsi on yhteys. Valitse Globalpartnersky-salasana: profiilisi, tiimiroolisi ja niihin liittyvät hakemukset pysyvät ennallaan.</p>
       <label className="auth-field">
         <span>Uusi salasana</span>
         <input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={8} maxLength={128} required />
@@ -155,7 +155,7 @@ export function PasswordUpgradeForm() {
       </label>
       {error && <p className="auth-error" role="alert">{error}</p>}
       <button className="button button-red auth-submit" type="submit" disabled={busy}>
-        {busy ? "Siirto käynnissä…" : "Aktivoi KL-FINANCE-tilini"} <ArrowRight size={17} aria-hidden="true" />
+        {busy ? "Siirto käynnissä…" : "Aktivoi Globalpartnersky-tilini"} <ArrowRight size={17} aria-hidden="true" />
       </button>
     </form>
   );

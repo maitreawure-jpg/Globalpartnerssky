@@ -11,7 +11,7 @@ import { useMeta } from '@/lib/meta';
 const ROLE: Record<MemberInputRole, string> = { client: "Asiakas", staff: "Neuvonantaja", admin: "Ylläpitäjä" };
 
 export default function TeamMembers() {
-  useMeta("Tiimi · Jäsenet — KL-FINANCE");
+  useMeta("Tiimi · Jäsenet — Globalpartnersky");
   return <Protected level="admin">{(me) => <Members me={me} />}</Protected>;
 }
 
@@ -39,7 +39,7 @@ function Members({ me }: { me: Profile }) {
         : migration.isError ? <p className="form-error" role="alert">Tilien siirron etenemistä ei voitu tarkistaa. Pidä Clerk aktiivisena ja yritä uudelleen.</p>
         : !migration.data ? <p className="auth-fine" aria-live="polite">Tarkistetaan vanhoja tilejä…</p>
         : migration.data.clerkRetirementReady
-          ? <p className="auth-fine" role="status">Kaikilla profiileilla on KL-FINANCE-salasana. Clerk-sillan poistamista voidaan arvioida lopullisen tarkistuksen jälkeen.</p>
+          ? <p className="auth-fine" role="status">Kaikilla profiileilla on Globalpartnersky-salasana. Clerk-sillan poistamista voidaan arvioida lopullisen tarkistuksen jälkeen.</p>
           : <p className="auth-fine" role="status">{migration.data.remainingProfiles} {migration.data.remainingProfiles > 1 ? "vanhaa tiliä" : "vanha tili"} siirrettäväksi{migration.data.totalProfiles}. Pidä Clerk aktiivisena, kunnes kaikki asiakkaat ja tiimin jäsenet on siirretty.</p>}
       <div className="toolbar"><label className="inline-search grow"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nimi tai sähköposti" aria-label="Etsi jäsentä" data-testid="input-member-search" /></label></div>
       {upd.isError && <p className="form-error" role="alert">{errMsg(upd.error, "Roolin muutos hylätty.")}</p>}
