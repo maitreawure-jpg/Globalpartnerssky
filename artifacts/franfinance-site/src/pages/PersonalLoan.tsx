@@ -5,7 +5,7 @@ import { useMeta } from '@/lib/meta';
 import { useReveal } from '@/components/Reveal';
 
 export default function PersonalLoan() {
-  useMeta('Henkilökohtainen laina euroina — Globalpartnersky', 'Tutustu henkilökohtaisen lainan ominaisuuksiin euroissa ja lähetä yhteydenottopyyntö ilman käyttäjätiliä.');
+  useMeta('Henkilökohtainen laina euroina — Globalpartnersky', 'Tutustu henkilökohtaisen lainan ominaisuuksiin euroissa ja lähetä hakemus suojatusta asiakastilistä.');
   useReveal();
   return (
     <>

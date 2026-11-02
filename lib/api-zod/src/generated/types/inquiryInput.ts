@@ -30,5 +30,5 @@ export interface InquiryInput {
      */
   website?: string;
   /** Stable idempotency key for safe retries */
-  submissionKey?: string;
+  submissionKey: string;
 }

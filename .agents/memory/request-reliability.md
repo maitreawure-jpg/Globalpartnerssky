@@ -9,8 +9,8 @@ Un envoi de message doit pouvoir être réessayé sans créer de doublon. Une ab
 
 **How to apply:** conserver une identité logique stable pour chaque envoi lors des reprises, vérifier l’enregistrement avant d’annoncer un échec et préserver le texte si le résultat reste incertain.
 
-Pour les formulaires publics Globalpartnersky envoyés par Resend, réutiliser la même clé d’idempotence lors d’une reprise; l’application ne crée pas d’enregistrement en base ni de référence visible. Une confirmation signifie que Resend a accepté la demande, pas que le message est déjà arrivé dans la boîte du destinataire.
+Les soumissions Globalpartnersky enregistrées dans Neon doivent être idempotentes : une reprise avec la même clé ne doit pas créer un deuxième dossier ou une deuxième demande de contact.
 
-**Why:** le créateur a choisi l’e-mail comme seul canal de traitement de ces demandes et a demandé qu’aucun numéro d’envoi ne soit affiché.
+**Why:** une connexion interrompue peut laisser l’utilisateur dans le doute sur l’enregistrement; les dossiers sont maintenant traités dans l’application plutôt qu’envoyés par e-mail.
 
-**How to apply:** ne jamais journaliser le contenu personnel du formulaire; en cas d’échec du fournisseur, afficher un message de reprise sans prétendre que la demande a été transmise.
+**How to apply:** réutiliser la même clé lors d’une reprise, confirmer seulement après persistance en base et ne pas afficher de numéro de suivi.

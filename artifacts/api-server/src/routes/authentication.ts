@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod/v4";
 import { db, profiles, authCredentials, authSessions } from "@workspace/db";
-import { getAuth } from "@clerk/express";
+import { clerkClient, getAuth } from "@clerk/express";
 import { authenticated } from "../middlewares/auth";
 import { createSessionToken, databaseErrorCode, databaseFailureKind, hashPassword, hashSessionToken, PASSWORD_RULE, sessionExpiry, verifyPassword } from "../lib/passwordAuth";
 
@@ -56,8 +56,8 @@ async function issueSession(req: Request, res: Response, userId: string): Promis
   res.cookie(COOKIE_NAME, token, cookieOptions(req));
 }
 
-function profileResponse(profile: { id: string; name: string; email: string; role: string }) {
-  return { id: profile.id, name: profile.name, email: profile.email, role: profile.role };
+function profileResponse(profile: { id: string; name: string; email: string; phone: string | null; role: string }) {
+  return { id: profile.id, name: profile.name, email: profile.email, phone: profile.phone, role: profile.role };
 }
 
 const legacyClerkAccountOnly: RequestHandler = async (req, res, next) => {
@@ -67,7 +67,35 @@ const legacyClerkAccountOnly: RequestHandler = async (req, res, next) => {
     return;
   }
 
-  const [profile] = await db.select().from(profiles).where(eq(profiles.id, userId)).limit(1);
+  let [profile] = await db.select().from(profiles).where(eq(profiles.id, userId)).limit(1);
+  const allowed = (process.env.GLOBALPARTNERSKY_ADMIN_EMAILS ?? "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
+  if (!profile || (allowed.includes(profile.email.toLowerCase()) && !profile.adminBootstrapApplied)) {
+    const user = await clerkClient.users.getUser(userId);
+    const primary = user.emailAddresses.find((entry) => entry.id === user.primaryEmailAddressId && entry.verification?.status === "verified");
+    if (!primary) {
+      if (!profile) { res.status(404).json({ error: "Tähän tiliin ei liity vanhaa profiilia. Ota yhteyttä Globalpartnerskyn tiimiin." }); return; }
+    } else {
+      const email = primary.emailAddress.toLowerCase();
+      if (allowed.includes(email)) {
+        const [existingEmailProfile] = await db.select().from(profiles).where(sql`lower(${profiles.email}) = ${email}`).limit(1);
+        if (existingEmailProfile) {
+          [profile] = await db.update(profiles).set({ role: "admin", adminBootstrapApplied: true })
+            .where(eq(profiles.id, existingEmailProfile.id)).returning();
+        } else {
+          [profile] = await db.insert(profiles).values({
+            id: userId,
+            email,
+            name: [user.firstName, user.lastName].filter(Boolean).join(" ") || "Globalpartnersky-asiakas",
+            role: "admin",
+            adminBootstrapApplied: true,
+          }).onConflictDoUpdate({
+            target: profiles.id,
+            set: { email, role: "admin", adminBootstrapApplied: true },
+          }).returning();
+        }
+      }
+    }
+  }
   if (!profile) {
     res.status(404).json({ error: "Tähän tiliin ei liity vanhaa profiilia. Ota yhteyttä Globalpartnerskyn tiimiin." });
     return;

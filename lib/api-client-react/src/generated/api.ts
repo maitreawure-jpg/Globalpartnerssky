@@ -36,11 +36,12 @@ import type {
   ContentPage,
   DocumentInput,
   DocumentUpload,
-  EmailSubmissionReceipt,
   GetContentPageParams,
   HealthStatus,
   Inquiry,
+  InquiryDetail,
   InquiryInput,
+  InquiryMessage,
   InquiryReceipt,
   InquiryUpdate,
   LegacyMigrationStatus,
@@ -55,7 +56,8 @@ import type {
   SignUpInput,
   StatusInput,
   Success,
-  TeamSummary
+  TeamSummary,
+  UpdateProfileInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -670,6 +672,88 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Err
 
 
 
+
+export const getUpdateMyProfileUrl = () => {
+
+
+
+
+  return `/api/profile`
+}
+
+export const updateMyProfile = async (updateProfileInput: UpdateProfileInput, options?: Parameters<typeof customFetch>[1]): Promise<Profile> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Profile>(getUpdateMyProfileUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(updateProfileInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateMyProfileMutationKey = () => ['updateMyProfile'] as const;
+
+export const getUpdateMyProfileMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMyProfile>>, TError,UpdateMyProfileMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateMyProfile>>, TError,UpdateMyProfileMutationVariables, TContext> => {
+
+const mutationKey = getUpdateMyProfileMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateMyProfile>>, UpdateMyProfileMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  updateMyProfile(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateMyProfileMutationResult = NonNullable<Awaited<ReturnType<typeof updateMyProfile>>>
+    export type UpdateMyProfileMutationBody = BodyType<UpdateProfileInput>
+    export type UpdateMyProfileMutationError = ErrorType<void>
+    export type UpdateMyProfileMutationVariables = {data: BodyType<UpdateProfileInput>}
+
+    export const useUpdateMyProfile = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMyProfile>>, TError,UpdateMyProfileMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateMyProfile>>,
+        TError,
+        UpdateMyProfileMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateMyProfileMutationOptions(options), queryClient);
+    }
 
 export const getListContentUrl = (params?: ListContentParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -1950,15 +2034,206 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getCreateInquiryMutationOptions(options), queryClient);
     }
 
-export const getSendLoanRequestUrl = () => {
+export const getListMyInquiriesUrl = () => {
 
 
 
 
-  return `/api/loan-requests`
+  return `/api/inquiries/mine`
 }
 
-export const sendLoanRequest = async (loanRequestInput: LoanRequestInput, options?: Parameters<typeof customFetch>[1]): Promise<EmailSubmissionReceipt> => {
+export const listMyInquiries = async ( options?: Parameters<typeof customFetch>[1]): Promise<Inquiry[]> => {
+
+  return customFetch<Inquiry[]>(getListMyInquiriesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyInquiriesQueryKey = () => {
+    return [
+    `/api/inquiries/mine`
+    ] as const;
+    }
+
+
+export const getListMyInquiriesQueryOptions = <TData = Awaited<ReturnType<typeof listMyInquiries>>, TError = ErrorType<void>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyInquiries>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyInquiriesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyInquiries>>> = ({ signal }) => listMyInquiries({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyInquiries>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyInquiriesQueryResult = NonNullable<Awaited<ReturnType<typeof listMyInquiries>>>
+export type ListMyInquiriesQueryError = ErrorType<void>
+
+
+export function useListMyInquiries<TData = Awaited<ReturnType<typeof listMyInquiries>>, TError = ErrorType<void>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyInquiries>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyInquiries>>,
+          TError,
+          Awaited<ReturnType<typeof listMyInquiries>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListMyInquiries<TData = Awaited<ReturnType<typeof listMyInquiries>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyInquiries>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyInquiries>>,
+          TError,
+          Awaited<ReturnType<typeof listMyInquiries>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListMyInquiries<TData = Awaited<ReturnType<typeof listMyInquiries>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyInquiries>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useListMyInquiries<TData = Awaited<ReturnType<typeof listMyInquiries>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyInquiries>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyInquiriesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetInquiryUrl = (id: string,) => {
+
+
+
+
+  return `/api/inquiries/${id}`
+}
+
+export const getInquiry = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<InquiryDetail> => {
+
+  return customFetch<InquiryDetail>(getGetInquiryUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetInquiryQueryKey = (id: string,) => {
+    return [
+    `/api/inquiries/${id}`
+    ] as const;
+    }
+
+
+export const getGetInquiryQueryOptions = <TData = Awaited<ReturnType<typeof getInquiry>>, TError = ErrorType<void>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInquiry>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetInquiryQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getInquiry>>> = ({ signal }) => getInquiry(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getInquiry>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetInquiryQueryResult = NonNullable<Awaited<ReturnType<typeof getInquiry>>>
+export type GetInquiryQueryError = ErrorType<void>
+
+
+export function useGetInquiry<TData = Awaited<ReturnType<typeof getInquiry>>, TError = ErrorType<void>>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInquiry>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getInquiry>>,
+          TError,
+          Awaited<ReturnType<typeof getInquiry>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetInquiry<TData = Awaited<ReturnType<typeof getInquiry>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInquiry>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getInquiry>>,
+          TError,
+          Awaited<ReturnType<typeof getInquiry>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetInquiry<TData = Awaited<ReturnType<typeof getInquiry>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInquiry>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useGetInquiry<TData = Awaited<ReturnType<typeof getInquiry>>, TError = ErrorType<void>>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getInquiry>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetInquiryQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getAddInquiryMessageUrl = (id: string,) => {
+
+
+
+
+  return `/api/inquiries/${id}/messages`
+}
+
+export const addInquiryMessage = async (id: string,
+    messageInput: MessageInput, options?: Parameters<typeof customFetch>[1]): Promise<InquiryMessage> => {
 
     const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
     if (!h) return {};
@@ -1974,7 +2249,89 @@ export const sendLoanRequest = async (loanRequestInput: LoanRequestInput, option
     }
     return headers;
   };
-return customFetch<EmailSubmissionReceipt>(getSendLoanRequestUrl(),
+return customFetch<InquiryMessage>(getAddInquiryMessageUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(messageInput)
+  }
+);}
+
+
+
+
+
+export const getAddInquiryMessageMutationKey = () => ['addInquiryMessage'] as const;
+
+export const getAddInquiryMessageMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addInquiryMessage>>, TError,AddInquiryMessageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof addInquiryMessage>>, TError,AddInquiryMessageMutationVariables, TContext> => {
+
+const mutationKey = getAddInquiryMessageMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addInquiryMessage>>, AddInquiryMessageMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  addInquiryMessage(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AddInquiryMessageMutationResult = NonNullable<Awaited<ReturnType<typeof addInquiryMessage>>>
+    export type AddInquiryMessageMutationBody = BodyType<MessageInput>
+    export type AddInquiryMessageMutationError = ErrorType<void>
+    export type AddInquiryMessageMutationVariables = {id: string;data: BodyType<MessageInput>}
+
+    export const useAddInquiryMessage = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addInquiryMessage>>, TError,AddInquiryMessageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof addInquiryMessage>>,
+        TError,
+        AddInquiryMessageMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAddInquiryMessageMutationOptions(options), queryClient);
+    }
+
+export const getSendLoanRequestUrl = () => {
+
+
+
+
+  return `/api/loan-requests`
+}
+
+export const sendLoanRequest = async (loanRequestInput: LoanRequestInput, options?: Parameters<typeof customFetch>[1]): Promise<Application> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<Application>(getSendLoanRequestUrl(),
   {
     ...options,
     method: 'POST',
@@ -2570,3 +2927,10 @@ export function useGetLegacyMigrationStatus<TData = Awaited<ReturnType<typeof ge
 
   return withQueryKey(query, queryOptions.queryKey);
 }
+
+
+
+
+
+
+

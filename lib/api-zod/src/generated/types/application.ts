@@ -5,15 +5,42 @@
  * Globalpartnersky public content and authenticated case management
  * OpenAPI spec version: 1.0.0
  */
-import type { ApplicationInput } from './applicationInput';
+import type { ApplicationLoanType } from './applicationLoanType';
+import type { ApplicationSalaryMethod } from './applicationSalaryMethod';
 import type { ApplicationStatus } from './applicationStatus';
 
-export type Application = ApplicationInput & {
+export interface Application {
   id: string;
   reference: string;
   ownerId: string;
   email: string;
+  product: string;
+  amount: number;
+  /** @nullable */
+  months?: number | null;
+  firstName: string;
+  /** @nullable */
+  lastName?: string | null;
+  phone: string;
+  income: number;
+  /** @nullable */
+  charges?: number | null;
+  employment: string;
+  /** @nullable */
+  housing?: string | null;
+  /** @nullable */
+  applicantName?: string | null;
+  /** @nullable */
+  loanType?: ApplicationLoanType;
+  /** @nullable */
+  jobTitle?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  salaryMethod?: ApplicationSalaryMethod;
+  /** @nullable */
+  submissionKey?: string | null;
   status: ApplicationStatus;
   createdAt: string;
   updatedAt: string;
-};
+}

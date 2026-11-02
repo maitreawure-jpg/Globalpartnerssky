@@ -26,7 +26,25 @@ export interface Profile {
   id: string;
   email: string;
   name: string;
+  /**
+     * @maxLength 25
+     * @nullable
+     */
+  phone?: string | null;
   role: ProfileRole;
+}
+
+export interface UpdateProfileInput {
+  /**
+     * @minLength 2
+     * @maxLength 120
+     */
+  name: string;
+  /**
+     * @minLength 8
+     * @maxLength 25
+     */
+  phone: string;
 }
 
 export interface LegacyMigrationStatus {
@@ -164,6 +182,28 @@ export interface ApplicationInput {
   housing: string;
 }
 
+/**
+ * @nullable
+ */
+export type ApplicationLoanType = typeof ApplicationLoanType[keyof typeof ApplicationLoanType] | null;
+
+
+export const ApplicationLoanType = {
+  personal: 'personal',
+  business: 'business',
+} as const;
+
+/**
+ * @nullable
+ */
+export type ApplicationSalaryMethod = typeof ApplicationSalaryMethod[keyof typeof ApplicationSalaryMethod] | null;
+
+
+export const ApplicationSalaryMethod = {
+  bank_transfer: 'bank_transfer',
+  other: 'other',
+} as const;
+
 export type ApplicationStatus = typeof ApplicationStatus[keyof typeof ApplicationStatus];
 
 
@@ -177,15 +217,41 @@ export const ApplicationStatus = {
   cancelled: 'cancelled',
 } as const;
 
-export type Application = ApplicationInput & {
+export interface Application {
   id: string;
   reference: string;
   ownerId: string;
   email: string;
+  product: string;
+  amount: number;
+  /** @nullable */
+  months?: number | null;
+  firstName: string;
+  /** @nullable */
+  lastName?: string | null;
+  phone: string;
+  income: number;
+  /** @nullable */
+  charges?: number | null;
+  employment: string;
+  /** @nullable */
+  housing?: string | null;
+  /** @nullable */
+  applicantName?: string | null;
+  /** @nullable */
+  loanType?: ApplicationLoanType;
+  /** @nullable */
+  jobTitle?: string | null;
+  /** @nullable */
+  location?: string | null;
+  /** @nullable */
+  salaryMethod?: ApplicationSalaryMethod;
+  /** @nullable */
+  submissionKey?: string | null;
   status: ApplicationStatus;
   createdAt: string;
   updatedAt: string;
-};
+}
 
 export interface CaseMessage {
   id: string;
@@ -310,10 +376,11 @@ export interface InquiryInput {
      */
   website?: string;
   /** Stable idempotency key for safe retries */
-  submissionKey?: string;
+  submissionKey: string;
 }
 
 export interface InquiryReceipt {
+  id: string;
   reference?: string;
   message: string;
 }
@@ -418,6 +485,18 @@ export interface EmailSubmissionReceipt {
   message: string;
 }
 
+export type InquiryKind = typeof InquiryKind[keyof typeof InquiryKind];
+
+
+export const InquiryKind = {
+  contact: 'contact',
+  callback: 'callback',
+  complaint: 'complaint',
+  unsubscribe: 'unsubscribe',
+  insurance: 'insurance',
+  cashback: 'cashback',
+} as const;
+
 export type InquiryStatus = typeof InquiryStatus[keyof typeof InquiryStatus];
 
 
@@ -427,12 +506,45 @@ export const InquiryStatus = {
   done: 'done',
 } as const;
 
-export type Inquiry = InquiryInput & {
+export interface Inquiry {
   id: string;
   reference: string;
+  /** @nullable */
+  ownerId: string | null;
+  kind: InquiryKind;
+  name: string;
+  email: string;
+  /** @nullable */
+  phone?: string | null;
+  message: string;
+  consent: boolean;
   status: InquiryStatus;
   createdAt: string;
-};
+}
+
+export type InquiryMessageSenderRole = typeof InquiryMessageSenderRole[keyof typeof InquiryMessageSenderRole];
+
+
+export const InquiryMessageSenderRole = {
+  client: 'client',
+  staff: 'staff',
+  admin: 'admin',
+} as const;
+
+export interface InquiryMessage {
+  id: string;
+  text: string;
+  senderName: string;
+  senderRole: InquiryMessageSenderRole;
+  internal: boolean;
+  createdAt: string;
+  clientMessageId: string;
+}
+
+export interface InquiryDetail {
+  inquiry: Inquiry;
+  messages: InquiryMessage[];
+}
 
 export type InquiryUpdateStatus = typeof InquiryUpdateStatus[keyof typeof InquiryUpdateStatus];
 

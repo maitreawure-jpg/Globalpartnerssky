@@ -7,15 +7,15 @@ import { eur } from '@/lib/format';
 import { useReveal } from '@/components/Reveal';
 
 const faq = [
-  { q: "Voiko tällä sivustolla lähettää rahoituspyynnön?", a: "Kyllä. Voit lähettää yhteydenottopyynnön ilman käyttäjätiliä. Pyynnön lähettäminen ei ole luottotarjous tai sopimus." },
-  { q: "Kuka näkee tietoni?", a: "Julkiset yhteydenotto- ja lainapyyntölomakkeet lähetetään Globalpartnerskyn sähköpostiin Resend-palvelun kautta, eikä sovellus tallenna niiden sisältöä tietokantaan. Älä lähetä pankkitunnuksia, salasanoja tai henkilötunnusta." },
+  { q: "Voiko tällä sivustolla lähettää rahoituspyynnön?", a: "Kyllä. Kirjaudu sisään tai luo tili ennen hakemuksen tai yhteydenottopyynnön lähettämistä. Pyyntö ei ole luottotarjous tai sopimus." },
+  { q: "Kuka näkee tietoni?", a: "Hakemukset ja yhteydenotot tallennetaan asiakastilille ja ovat hakijan sekä valtuutetun tiimin nähtävissä. Älä lähetä pankkitunnuksia, salasanoja tai henkilötunnusta." },
   { q: "Mikä on todellinen vuosikorko?", a: "Todellinen vuosikorko sisältää korot ja pakolliset kulut. Se on lakisääteinen mittari kulutusluottojen vertailuun eurooppalaisilla markkinoilla." },
   { q: "Kuinka paljon aikaa peruutukseen on?", a: "Kulutusluotossa 14 kalenteripäivää sopimuksen allekirjoittamisesta." },
   { q: "Tallentaako laskuri syöttämäni luvut?", a: "Ei. Laskenta tapahtuu selaimessasi, eikä laskurin lukuja lähetetä." },
   { q: "Luvataanko minulle hyväksyntää?", a: "Ei. Emme lupaa hyväksyntää, korkoa tai aikataulua etukäteen. Yhteydenottopyyntö ei ole lainapäätös." },
 ];
 
-const strip = ['Summat euroina', 'Yhteydenottopyyntö ilman tiliä', 'Ei pankkitunnuksia', 'Tarkista ehdot ennen päätöstä', 'Älä lähetä salaisia tietoja', 'Laskuri ei tallenna mitään'];
+const strip = ['Summat euroina', 'Turvallinen asiakastili', 'Ei pankkitunnuksia', 'Tarkista ehdot ennen päätöstä', 'Älä lähetä salaisia tietoja', 'Laskuri ei tallenna mitään'];
 
 export default function Home() {
   useReveal();
@@ -32,13 +32,13 @@ export default function Home() {
           <div className="kl-hero-copy reveal">
             <span className="eyebrow">Henkilökohtainen laina euroina</span>
             <h1 id="hero-t">Selkeä laina. <span className="hl">Oikeat ihmiset</span> <span className="cy">mukana.</span></h1>
-            <p>Tutustu vaihtoehtoihin, arvioi kuukausierää ja lähetä rahoitustarpeestasi yhteydenottopyyntö ilman käyttäjätiliä.</p>
+            <p>Tutustu vaihtoehtoihin ja arvioi kuukausierää. Kirjaudu sisään ennen hakemuksen tai yhteydenottopyynnön lähettämistä.</p>
             <div className="kl-actions">
               <Link href="/demande-credit" className="button button-red" data-testid="link-hero-apply">Hae nyt<ArrowRight size={17} aria-hidden="true" /></Link>
               <Link href="/simulation" className="button button-outline" data-testid="link-hero-sim"><Calculator size={17} aria-hidden="true" />Laske kuukausierä</Link>
             </div>
             <ul className="kl-trust">
-              <li><Lock size={15} aria-hidden="true" />Ei käyttäjätiliä</li>
+              <li><Lock size={15} aria-hidden="true" />Suojattu asiakastili</li>
               <li><ShieldCheck size={15} aria-hidden="true" />Ei pankkitunnuksia</li>
               <li><UserCheck size={15} aria-hidden="true" />Ei automaattisia lupauksia</li>
             </ul>
@@ -106,8 +106,8 @@ export default function Home() {
           <ol className="kl-steps" style={{ padding: 0 }}>
             {[
               { t: 'Simuloi', d: 'Kokeile summaa ja kestoa laskurissa. Mitään ei tallenneta.' },
-              { t: 'Lähetä pyyntö', d: 'Kerro hankkeesta yhteydenottolomakkeella ilman kirjautumista.' },
-              { t: 'Tiimi tarkastelee', d: 'Pyyntö välitetään Globalpartnerskyn yhteydenottosähköpostiin.' },
+              { t: 'Lähetä pyyntö', d: 'Kirjaudu sisään ja täytä yhteydenotto- tai hakemuslomake.' },
+              { t: 'Tiimi tarkastelee', d: 'Pyyntö tallennetaan suojattuun käsittelyjonoon asiakastilillesi.' },
               { t: 'Sovi jatkosta', d: 'Mahdollisista ehdoista ja jatkotoimista sovitaan erikseen.' },
             ].map((s, i) => <li key={s.t} data-rv><span className="n">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
           </ol>
@@ -183,7 +183,7 @@ export default function Home() {
       <section className="kl-sec" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="kl-cta" data-rv>
-            <div><h2>Valmis lähettämään pyynnön?</h2><p>Voit ottaa yhteyttä ilman käyttäjätiliä. Yhteydenottopyyntö ei sido sinua lainasopimukseen.</p></div>
+            <div><h2>Valmis lähettämään pyynnön?</h2><p>Kirjaudu sisään tai luo tili. Yhteydenottopyyntö ei sido sinua lainasopimukseen.</p></div>
             <Link href="/demande-credit" className="button button-red" data-testid="link-cta-apply"><FileText size={17} aria-hidden="true" />Hae nyt</Link>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { clerkClient, getAuth } from "@clerk/express";
 import { db, profiles, authSessions, type ProfileRecord } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { databaseErrorCode, hashSessionToken } from "../lib/passwordAuth";
 
 declare global {
@@ -40,11 +40,32 @@ export async function authenticated(req: Request, res: Response, next: NextFunct
       const primary = user.emailAddresses.find((e) => e.id === user.primaryEmailAddressId && e.verification?.status === "verified");
       if (!primary) { res.status(403).json({ error: "Vahvistettu sähköpostiosoite vaaditaan." }); return; }
       const email = primary.emailAddress.toLowerCase();
-      const role = allowed.includes(email) ? "admin" : profile?.role ?? "client";
-      const adminBootstrapApplied = allowed.includes(email) || profile?.adminBootstrapApplied || false;
-      [profile] = await db.insert(profiles).values({
-        id: userId, email, name: [user.firstName, user.lastName].filter(Boolean).join(" ") || "Globalpartnersky-asiakas", role, adminBootstrapApplied,
-      }).onConflictDoUpdate({ target: profiles.id, set: { email, role, adminBootstrapApplied } }).returning();
+      const isAllowlistedAdmin = allowed.includes(email);
+      if (isAllowlistedAdmin) {
+        const [existingEmailProfile] = await db.select().from(profiles)
+          .where(sql`lower(${profiles.email}) = ${email}`).limit(1);
+        if (existingEmailProfile) {
+          [profile] = await db.update(profiles)
+            .set({ role: "admin", adminBootstrapApplied: true })
+            .where(eq(profiles.id, existingEmailProfile.id)).returning();
+        }
+      }
+      if (!profile) {
+        [profile] = await db.insert(profiles).values({
+          id: userId,
+          email,
+          name: [user.firstName, user.lastName].filter(Boolean).join(" ") || "Globalpartnersky-asiakas",
+          role: isAllowlistedAdmin ? "admin" : "client",
+          adminBootstrapApplied: isAllowlistedAdmin,
+        }).onConflictDoUpdate({
+          target: profiles.id,
+          set: {
+            email,
+            role: isAllowlistedAdmin ? "admin" : "client",
+            adminBootstrapApplied: isAllowlistedAdmin,
+          },
+        }).returning();
+      }
     }
     req.profile = profile;
     next();

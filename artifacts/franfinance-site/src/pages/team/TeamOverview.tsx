@@ -69,8 +69,8 @@ function Overview({ me }: { me: Profile }) {
                 {list.data!.map((a) => (
                   <tr key={a.id} data-testid={`row-application-${a.id}`}>
                     <td className="mono">{a.reference}</td>
-                    <td><strong>{a.firstName} {a.lastName}</strong><small>{a.email}</small></td>
-                    <td>{a.product}<small>{a.months} kk</small></td>
+                    <td><strong>{a.applicantName || `${a.firstName} ${a.lastName ?? ''}`.trim()}</strong><small>{a.email}</small></td>
+                    <td>{a.product}{a.months != null && <small>{a.months} kk</small>}</td>
                     <td className="r mono">{eur.format(a.amount)}</td>
                     <td><StatusBadge status={a.status} /></td>
                     <td><small>{fmtDateTime(a.updatedAt)}</small></td>

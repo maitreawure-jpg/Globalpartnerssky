@@ -62,11 +62,11 @@ function stableSubmissionKey() {
   }
 }
 
-export function LoanRequestForm() {
+export function LoanRequestForm({ initialValues }: { initialValues?: Pick<Draft, 'name' | 'phone' | 'email'> }) {
   const [, navigate] = useLocation();
   const form = useForm<Draft>({
     resolver: zodResolver(loanDraftSchema),
-    defaultValues: empty,
+    defaultValues: { ...empty, ...initialValues },
     mode: 'onSubmit',
     reValidateMode: 'onChange',
   });
@@ -153,7 +153,7 @@ export function LoanRequestForm() {
             <input id="loan-consent" name={field.name} ref={field.ref} type="checkbox" checked={field.value}
               onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked)}
               aria-invalid={fieldState.invalid} data-testid="checkbox-loan-consent" />
-            <span>Hyväksyn, että Globalpartnersky käsittelee lomakkeella antamiani tietoja hakemukseni käsittelyä varten ja lähettää ne sähköpostitse.</span>
+            <span>Hyväksyn, että Globalpartnersky käsittelee lomakkeella antamiani tietoja hakemukseni käsittelyä ja asiakastilini viestintää varten.</span>
           </label>
           {fieldState.error?.message && <small className="err loan-consent-error" role="alert">{fieldState.error.message}</small>}
         </div>

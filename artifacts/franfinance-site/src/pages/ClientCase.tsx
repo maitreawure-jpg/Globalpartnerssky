@@ -50,7 +50,7 @@ function CaseView({ me }: { me: Profile }) {
             <div>
               <span className="ref light" data-testid="text-reference">{a.reference}</span>
               <h1>{a.product}</h1>
-              <p className="case-amt light">{eur.format(a.amount)} <span>/ {a.months} kuukautta</span></p>
+              <p className="case-amt light">{eur.format(a.amount)} <span>{a.months ? `/ ${a.months} kuukautta` : 'hakemus'}</span></p>
             </div>
             <StatusBadge status={a.status} />
           </div>
@@ -113,14 +113,18 @@ function CaseView({ me }: { me: Profile }) {
                 <dl className="kv" data-testid="list-application-details">
                   <div><dt>Projekti</dt><dd>{a.product}</dd></div>
                   <div><dt>Summa</dt><dd>{eur.format(a.amount)}</dd></div>
-                  <div><dt>Kesto</dt><dd>{a.months} kuukautta</dd></div>
-                  <div><dt>Nimi</dt><dd>{a.firstName} {a.lastName}</dd></div>
+                  <div><dt>Kesto</dt><dd>{a.months ? `${a.months} kuukautta` : 'Ei ilmoitettu tässä lomakkeessa'}</dd></div>
+                  <div><dt>Nimi</dt><dd>{a.applicantName || `${a.firstName} ${a.lastName ?? ''}`.trim()}</dd></div>
                   <div><dt>Puhelinnumero</dt><dd>{a.phone}</dd></div>
                   <div><dt>Sähköposti</dt><dd>{a.email}</dd></div>
                   <div><dt>Kuukausitulot</dt><dd>{eur.format(a.income)}</dd></div>
-                  <div><dt>Kuukausimenot</dt><dd>{eur.format(a.charges)}</dd></div>
+                  <div><dt>Kuukausimenot</dt><dd>{a.charges == null ? 'Ei ilmoitettu tässä lomakkeessa' : eur.format(a.charges)}</dd></div>
                   <div><dt>Tilanne</dt><dd>{a.employment}</dd></div>
-                  <div><dt>Asuminen</dt><dd>{a.housing}</dd></div>
+                  <div><dt>Asuminen</dt><dd>{a.housing || 'Ei ilmoitettu tässä lomakkeessa'}</dd></div>
+                  {a.loanType && <div><dt>Lainatyyppi</dt><dd>{a.loanType === 'personal' ? 'Henkilökohtainen laina' : 'Yrityslaina'}</dd></div>}
+                  {a.jobTitle && <div><dt>Ammatti</dt><dd>{a.jobTitle}</dd></div>}
+                  {a.location && <div><dt>Paikkakunta</dt><dd>{a.location}</dd></div>}
+                  {a.salaryMethod && <div><dt>Palkanmaksutapa</dt><dd>{a.salaryMethod === 'bank_transfer' ? 'Pankkisiirto' : 'Muu maksutapa'}</dd></div>}
                   <div><dt>Luotu</dt><dd>{fmtDate(a.createdAt)}</dd></div>
                 </dl>
               </article>

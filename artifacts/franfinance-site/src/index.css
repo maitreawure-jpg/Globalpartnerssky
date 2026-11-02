@@ -965,3 +965,74 @@ em { font-style: normal; }
   .cookie-bar .btn-line, .cookie-bar .btn-solid { padding: 8px 10px; font-size: .72rem; }
   .cookie-more { font-size: .73rem; }
 }
+
+.brand-logo { display: block; width: 220px; height: 58px; object-fit: contain; flex: none; }
+.nav-account { white-space: nowrap; }
+.footer .brand, .auth-side .brand {
+  width: 228px;
+  height: 64px;
+  padding: 4px 9px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+}
+.footer .brand-logo, .auth-side .brand-logo, .thank-you-card .brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thank-you-card > .brand { width: 220px; height: 58px; }
+
+.gp-thread { display: grid; gap: 18px; }
+.gp-thread-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.gp-thread-head h2 { margin: 8px 0 5px; font-family: var(--display); font-size: 1.45rem; }
+.gp-thread-head p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.gp-thread-list {
+  display: grid;
+  gap: 12px;
+  max-height: 58vh;
+  overflow-y: auto;
+  padding: 8px 2px;
+}
+.gp-thread-message {
+  max-width: min(760px, 94%);
+  padding: 15px 17px;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(6, 37, 62, .04);
+}
+.gp-thread-message header { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.gp-thread-message time { color: var(--muted); font-size: .77rem; }
+.gp-thread-message p { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gp-thread-message.is-internal { border-color: #ecd395; background: #fff9e9; }
+.gp-thread-compose {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.gp-thread-internal { margin: 0; }
+.gp-thread-closed { margin: 0; padding: 16px; border-radius: 12px; background: #f1f5f8; color: var(--muted); }
+.gp-inbox-head { margin-top: 54px; }
+.gp-inbox-cards { margin-top: 18px; }
+
+@media (max-width: 760px) {
+  .brand-logo { width: 180px; height: 50px; }
+  .footer .brand, .auth-side .brand { width: 205px; height: 58px; }
+  .gp-thread-head { flex-direction: column; padding: 18px; }
+  .gp-thread-list { max-height: 52vh; }
+  .gp-thread-message { max-width: 100%; }
+  .gp-thread-compose { padding: 16px; }
+}

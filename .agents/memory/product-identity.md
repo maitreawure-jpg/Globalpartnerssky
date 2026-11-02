@@ -3,17 +3,17 @@ name: Identité du site et parcours public
 description: Marque Globalpartnersky, expérience publique en finnois et traitement des demandes.
 ---
 
-La marque publique du site est **Globalpartnersky**. La vitrine est en finnois, sans authentification; elle conserve le design actuel de la page d’accueil et une navigation limitée à l’accueil, aux instructions de demande, à la présentation, au contact et à l’action « Hae nyt ».
+La marque publique du site est **Globalpartnersky**. Les pages d’information en finnois restent accessibles sans connexion et conservent le design actuel de l’accueil; la navigation publique comprend l’accueil, les instructions, la présentation, le contact, l’accès au compte et « Hae nyt ».
 
 **Why:** le créateur a demandé de renommer la plateforme Globalpartnersky, de garder le design actuel de la page d’accueil et de rendre la vitrine accessible sans connexion.
 
 **How to apply:** utiliser Globalpartnersky dans le site, ses métadonnées, ses formulaires et ses nouveaux contenus. Ne pas afficher les anciens onglets comme navigation publique.
 
-Les formulaires publics de contact et de demande de prêt doivent envoyer les données par e-mail via l’API serveur Resend, sans enregistrer leur contenu dans la base de l’application ni créer de numéro de suivi visible. Les pages publiques ne doivent pas exiger d’authentification; les espaces privés d’équipe et de dossiers restent protégés.
+Les demandes de prêt et les messages de contact exigent une connexion. Ils sont enregistrés dans Neon et traités dans les espaces privés du client et de l’équipe, avec des conversations intégrées plutôt qu’un envoi par e-mail.
 
-**Why:** le créateur a choisi l’envoi serveur via Resend vers son adresse de contact, sans numéro d’envoi.
+**Why:** le créateur a demandé que les soumissions nécessitent un compte et soient transmises à l’administration dans l’application, sans e-mail ni numéro visible.
 
-**How to apply:** afficher une confirmation uniquement après acceptation de l’envoi par Resend. La vérification du domaine expéditeur est nécessaire; ne pas prétendre que l’e-mail a été livré dans la boîte de réception. Le service d’e-mail et la boîte destinataire peuvent conserver le message, même si l’application ne le stocke pas en base.
+**How to apply:** conserver les soumissions dans la base Neon, les rendre visibles uniquement à leur propriétaire et à l’équipe autorisée, et garder les échanges et demandes de pièces jointes dans l’application.
 
 Le marché public reste la version actuelle en euros. Le site kl-finance.com sert de référence visuelle et structurelle, pas de source pour ses règles, sa devise ou ses promesses commerciales.
 

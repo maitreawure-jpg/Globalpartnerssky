@@ -1,4 +1,4 @@
-- [Identité et parcours public](product-identity.md) — Globalpartnersky, vitrine finnoise accessible sans compte et demandes destinées par e-mail après configuration.
-- [Fiabilité des envois](request-reliability.md) — une réponse réseau perdue ne prouve pas l’échec ; reprises sans doublons et confirmation d’enregistrement.
-- [Transition d’authentification](auth-transition.md) — comptes locaux sans code e-mail ; conserver le pont Clerk tant que les anciens comptes ne sont pas migrés.
+- [Identité et parcours public](product-identity.md) — vitrine finnoise publique; demandes authentifiées, dossiers Neon et conversations client-équipe dans l’application.
+- [Fiabilité des envois](request-reliability.md) — les reprises utilisent la même clé afin d’éviter les dossiers ou demandes en double.
+- [Transition d’authentification](auth-transition.md) — comptes locaux Neon; pont Clerk conservé pour migration et activation d’administrateur vérifiée.
 - [Version finnoise](finnish-edition.md) — traduire l’interface sans convertir les références juridiques françaises en droit finlandais.

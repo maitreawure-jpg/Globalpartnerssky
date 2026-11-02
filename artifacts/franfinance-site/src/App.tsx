@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ClerkProvider, SignIn, useAuth, useClerk } from '@clerk/react';
+import { ClerkProvider, SignIn, SignUp, useAuth, useClerk } from '@clerk/react';
 import { fiFI } from '@clerk/localizations';
 import { publishableKeyFromHost } from '@clerk/react/internal';
 import { Switch, Route, useLocation, useSearch, Router as WouterRouter } from 'wouter';
@@ -21,8 +21,10 @@ import InquiryPage from '@/pages/InquiryPage';
 import ApplicationForm from '@/pages/ApplicationForm';
 import ClientSpace from '@/pages/ClientSpace';
 import ClientCase from '@/pages/ClientCase';
+import ClientInquiry from '@/pages/ClientInquiry';
 import TeamOverview from '@/pages/team/TeamOverview';
 import TeamCase from '@/pages/team/TeamCase';
+import TeamInquiry from '@/pages/team/TeamInquiry';
 import TeamInquiries from '@/pages/team/TeamInquiries';
 import TeamMembers from '@/pages/team/TeamMembers';
 import { useMeta } from '@/lib/meta';
@@ -103,7 +105,7 @@ function LegacyMigrationRoute() {
         <div>
           <span className="eyebrow">Tilin siirto</span>
           <h1>Säilytä pääsy<em>hakemuksiisi</em>.</h1>
-          <p className="auth-fine">Kirjaudu sisään vanhalla tililläsi yhdistääksesi olemassa olevan identiteettisi Globalpartnersky-tiliisi.</p>
+            <p className="auth-fine">Kirjaudu vanhalla tililläsi tai luo vahvistettu tili yhdistääksesi identiteettisi Globalpartnersky-asiakastilaan.</p>
         </div>
         <p className="auth-fine">Tämä vaihe säilyttää käyttäjätunnuksesi ja pääsyn jo tallennettuihin hakemuksiin.</p>
       </aside>
@@ -111,14 +113,45 @@ function LegacyMigrationRoute() {
         {!isLoaded ? <div className="auth-card">Ladataan…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
           <div className="legacy-signin">
             <p className="eyebrow red">Vanha tili</p>
-            <h2>Kirjaudu vanhaan tilaasi</h2>
-            <p>Käytä tässä aiempaa tiliäsi. Kun olet kirjautunut sisään, voit valita uuden Globalpartnersky-salasanan.</p>
+            <h2>Vahvista tilisi</h2>
+            <p>Kirjaudu aiemmalla tililläsi tai luo vahvistettu tili. Sen jälkeen voit valita paikallisen Globalpartnersky-salasanan.</p>
             <SignIn
               routing="path"
               path={`${basePath}/migration-compte`}
               forceRedirectUrl={`${basePath}/migration-compte`}
               fallbackRedirectUrl={`${basePath}/migration-compte`}
-              signUpUrl={`${basePath}/sign-up`}
+              signUpUrl={`${basePath}/migration-compte/inscription`}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function LegacySignUpRoute() {
+  useMeta("Vahvista tili — Globalpartnersky");
+  const { isLoaded, isSignedIn } = useAuth();
+  return (
+    <div className="auth-page">
+      <aside className="auth-side">
+        <Brand />
+        <div>
+          <span className="eyebrow">Suojattu tilin vahvistus</span>
+          <h1>Vahvista<em> sähköpostiosoitteesi</em>.</h1>
+          <p className="auth-fine">Vahvistettua osoitetta käytetään vanhojen tilien yhdistämiseen ja ylläpitäjätilin turvalliseen aktivointiin.</p>
+        </div>
+        <p className="auth-fine">Valitse vahvistuksen jälkeen oma Globalpartnersky-salasanasi.</p>
+      </aside>
+      <div className="auth-main">
+        {!isLoaded ? <div className="auth-card">Ladataan…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
+          <div className="legacy-signin">
+            <SignUp
+              routing="path"
+              path={`${basePath}/migration-compte/inscription`}
+              signInUrl={`${basePath}/migration-compte`}
+              forceRedirectUrl={`${basePath}/migration-compte`}
+              fallbackRedirectUrl={`${basePath}/migration-compte`}
             />
           </div>
         )}
@@ -165,9 +198,11 @@ function SiteRoutes() {
         <Route path="/espace-client" component={ClientSpace} />
         <Route path="/espace-client/" component={ClientSpace} />
         <Route path="/espace-client/dossiers/:id" component={ClientCase} />
+        <Route path="/espace-client/messages/:id" component={ClientInquiry} />
         <Route path="/equipe" component={TeamOverview} />
         <Route path="/equipe/" component={TeamOverview} />
         <Route path="/equipe/dossiers/:id" component={TeamCase} />
+        <Route path="/equipe/messages/:id" component={TeamInquiry} />
         <Route path="/equipe/messages" component={TeamInquiries} />
         <Route path="/equipe/membres" component={TeamMembers} />
         <Route component={ContentRoute} />
@@ -193,6 +228,8 @@ function ClerkProviderWithRoutes() {
         <Switch>
           <Route path="/sign-in" component={() => <AuthRoute mode="in" />} />
           <Route path="/sign-up" component={() => <AuthRoute mode="up" />} />
+          <Route path="/migration-compte/inscription" component={LegacySignUpRoute} />
+          <Route path="/migration-compte/inscription/:rest*" component={LegacySignUpRoute} />
           <Route path="/migration-compte" component={LegacyMigrationRoute} />
           <Route><SiteRoutes /></Route>
         </Switch>

@@ -24,10 +24,15 @@ export const SignUpBody = zod.object({
   "password": zod.string().min(signUpBodyPasswordMin).max(signUpBodyPasswordMax).describe('Must contain at least one letter and one digit')
 })
 
+export const signUpResponsePhoneMax = 25;
+
+
+
 export const SignUpResponse = zod.object({
   "id": zod.string(),
   "email": zod.string(),
   "name": zod.string(),
+  "phone": zod.string().max(signUpResponsePhoneMax).nullish(),
   "role": zod.enum(['client', 'staff', 'admin'])
 })
 
@@ -43,10 +48,15 @@ export const SignInBody = zod.object({
   "password": zod.string().min(1).max(signInBodyPasswordMax)
 })
 
+export const signInResponsePhoneMax = 25;
+
+
+
 export const SignInResponse = zod.object({
   "id": zod.string(),
   "email": zod.string(),
   "name": zod.string(),
+  "phone": zod.string().max(signInResponsePhoneMax).nullish(),
   "role": zod.enum(['client', 'staff', 'admin'])
 })
 
@@ -63,10 +73,15 @@ export const UpgradeLegacyAccountBody = zod.object({
   "password": zod.string().min(upgradeLegacyAccountBodyPasswordMin).max(upgradeLegacyAccountBodyPasswordMax).describe('Must contain at least one letter and one digit')
 })
 
+export const upgradeLegacyAccountResponsePhoneMax = 25;
+
+
+
 export const UpgradeLegacyAccountResponse = zod.object({
   "id": zod.string(),
   "email": zod.string(),
   "name": zod.string(),
+  "phone": zod.string().max(upgradeLegacyAccountResponsePhoneMax).nullish(),
   "role": zod.enum(['client', 'staff', 'admin'])
 })
 
@@ -91,10 +106,41 @@ export const HealthCheckResponse = zod.object({
 })
 
 
+export const getMeResponsePhoneMax = 25;
+
+
+
 export const GetMeResponse = zod.object({
   "id": zod.string(),
   "email": zod.string(),
   "name": zod.string(),
+  "phone": zod.string().max(getMeResponsePhoneMax).nullish(),
+  "role": zod.enum(['client', 'staff', 'admin'])
+})
+
+
+export const updateMyProfileBodyNameMin = 2;
+export const updateMyProfileBodyNameMax = 120;
+
+export const updateMyProfileBodyPhoneMin = 8;
+export const updateMyProfileBodyPhoneMax = 25;
+
+
+
+export const UpdateMyProfileBody = zod.object({
+  "name": zod.string().min(updateMyProfileBodyNameMin).max(updateMyProfileBodyNameMax),
+  "phone": zod.string().min(updateMyProfileBodyPhoneMin).max(updateMyProfileBodyPhoneMax)
+})
+
+export const updateMyProfileResponsePhoneMax = 25;
+
+
+
+export const UpdateMyProfileResponse = zod.object({
+  "id": zod.string(),
+  "email": zod.string(),
+  "name": zod.string(),
+  "phone": zod.string().max(updateMyProfileResponsePhoneMax).nullish(),
   "role": zod.enum(['client', 'staff', 'admin'])
 })
 
@@ -147,56 +193,31 @@ export const ListApplicationsQueryParams = zod.object({
   "q": zod.coerce.string().optional()
 })
 
-export const listApplicationsResponseOneProductMin = 2;
-export const listApplicationsResponseOneProductMax = 100;
-
-export const listApplicationsResponseOneAmountMin = 100;
-export const listApplicationsResponseOneAmountMax = 200000;
-
-export const listApplicationsResponseOneMonthsMin = 3;
-export const listApplicationsResponseOneMonthsMax = 120;
-
-export const listApplicationsResponseOneFirstNameMax = 80;
-
-export const listApplicationsResponseOneLastNameMax = 80;
-
-export const listApplicationsResponseOnePhoneMin = 8;
-export const listApplicationsResponseOnePhoneMax = 25;
-
-export const listApplicationsResponseOneIncomeMin = 0;
-export const listApplicationsResponseOneIncomeMax = 1000000;
-
-export const listApplicationsResponseOneChargesMin = 0;
-export const listApplicationsResponseOneChargesMax = 1000000;
-
-export const listApplicationsResponseOneEmploymentMin = 2;
-export const listApplicationsResponseOneEmploymentMax = 100;
-
-export const listApplicationsResponseOneHousingMin = 2;
-export const listApplicationsResponseOneHousingMax = 100;
-
-
-
 export const ListApplicationsResponseItem = zod.object({
-  "product": zod.string().min(listApplicationsResponseOneProductMin).max(listApplicationsResponseOneProductMax),
-  "amount": zod.number().int().min(listApplicationsResponseOneAmountMin).max(listApplicationsResponseOneAmountMax),
-  "months": zod.number().int().min(listApplicationsResponseOneMonthsMin).max(listApplicationsResponseOneMonthsMax),
-  "firstName": zod.string().min(1).max(listApplicationsResponseOneFirstNameMax),
-  "lastName": zod.string().min(1).max(listApplicationsResponseOneLastNameMax),
-  "phone": zod.string().min(listApplicationsResponseOnePhoneMin).max(listApplicationsResponseOnePhoneMax),
-  "income": zod.number().min(listApplicationsResponseOneIncomeMin).max(listApplicationsResponseOneIncomeMax),
-  "charges": zod.number().min(listApplicationsResponseOneChargesMin).max(listApplicationsResponseOneChargesMax),
-  "employment": zod.string().min(listApplicationsResponseOneEmploymentMin).max(listApplicationsResponseOneEmploymentMax),
-  "housing": zod.string().min(listApplicationsResponseOneHousingMin).max(listApplicationsResponseOneHousingMax)
-}).and(zod.object({
   "id": zod.string(),
   "reference": zod.string(),
   "ownerId": zod.string(),
   "email": zod.string(),
+  "product": zod.string(),
+  "amount": zod.number().int(),
+  "months": zod.number().int().nullish(),
+  "firstName": zod.string(),
+  "lastName": zod.string().nullish(),
+  "phone": zod.string(),
+  "income": zod.number(),
+  "charges": zod.number().nullish(),
+  "employment": zod.string(),
+  "housing": zod.string().nullish(),
+  "applicantName": zod.string().nullish(),
+  "loanType": zod.union([zod.literal('personal'),zod.literal('business'),zod.literal(null)]).nullish(),
+  "jobTitle": zod.string().nullish(),
+  "location": zod.string().nullish(),
+  "salaryMethod": zod.union([zod.literal('bank_transfer'),zod.literal('other'),zod.literal(null)]).nullish(),
+  "submissionKey": zod.string().uuid().nullish(),
   "status": zod.enum(['draft', 'submitted', 'review', 'documents_requested', 'approved', 'rejected', 'cancelled']),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
-}))
+})
 export const ListApplicationsResponse = zod.array(ListApplicationsResponseItem)
 
 
@@ -243,113 +264,63 @@ export const CreateApplicationBody = zod.object({
   "housing": zod.string().min(createApplicationBodyHousingMin).max(createApplicationBodyHousingMax)
 })
 
-export const createApplicationResponseOneProductMin = 2;
-export const createApplicationResponseOneProductMax = 100;
-
-export const createApplicationResponseOneAmountMin = 100;
-export const createApplicationResponseOneAmountMax = 200000;
-
-export const createApplicationResponseOneMonthsMin = 3;
-export const createApplicationResponseOneMonthsMax = 120;
-
-export const createApplicationResponseOneFirstNameMax = 80;
-
-export const createApplicationResponseOneLastNameMax = 80;
-
-export const createApplicationResponseOnePhoneMin = 8;
-export const createApplicationResponseOnePhoneMax = 25;
-
-export const createApplicationResponseOneIncomeMin = 0;
-export const createApplicationResponseOneIncomeMax = 1000000;
-
-export const createApplicationResponseOneChargesMin = 0;
-export const createApplicationResponseOneChargesMax = 1000000;
-
-export const createApplicationResponseOneEmploymentMin = 2;
-export const createApplicationResponseOneEmploymentMax = 100;
-
-export const createApplicationResponseOneHousingMin = 2;
-export const createApplicationResponseOneHousingMax = 100;
-
-
-
 export const CreateApplicationResponse = zod.object({
-  "product": zod.string().min(createApplicationResponseOneProductMin).max(createApplicationResponseOneProductMax),
-  "amount": zod.number().int().min(createApplicationResponseOneAmountMin).max(createApplicationResponseOneAmountMax),
-  "months": zod.number().int().min(createApplicationResponseOneMonthsMin).max(createApplicationResponseOneMonthsMax),
-  "firstName": zod.string().min(1).max(createApplicationResponseOneFirstNameMax),
-  "lastName": zod.string().min(1).max(createApplicationResponseOneLastNameMax),
-  "phone": zod.string().min(createApplicationResponseOnePhoneMin).max(createApplicationResponseOnePhoneMax),
-  "income": zod.number().min(createApplicationResponseOneIncomeMin).max(createApplicationResponseOneIncomeMax),
-  "charges": zod.number().min(createApplicationResponseOneChargesMin).max(createApplicationResponseOneChargesMax),
-  "employment": zod.string().min(createApplicationResponseOneEmploymentMin).max(createApplicationResponseOneEmploymentMax),
-  "housing": zod.string().min(createApplicationResponseOneHousingMin).max(createApplicationResponseOneHousingMax)
-}).and(zod.object({
   "id": zod.string(),
   "reference": zod.string(),
   "ownerId": zod.string(),
   "email": zod.string(),
+  "product": zod.string(),
+  "amount": zod.number().int(),
+  "months": zod.number().int().nullish(),
+  "firstName": zod.string(),
+  "lastName": zod.string().nullish(),
+  "phone": zod.string(),
+  "income": zod.number(),
+  "charges": zod.number().nullish(),
+  "employment": zod.string(),
+  "housing": zod.string().nullish(),
+  "applicantName": zod.string().nullish(),
+  "loanType": zod.union([zod.literal('personal'),zod.literal('business'),zod.literal(null)]).nullish(),
+  "jobTitle": zod.string().nullish(),
+  "location": zod.string().nullish(),
+  "salaryMethod": zod.union([zod.literal('bank_transfer'),zod.literal('other'),zod.literal(null)]).nullish(),
+  "submissionKey": zod.string().uuid().nullish(),
   "status": zod.enum(['draft', 'submitted', 'review', 'documents_requested', 'approved', 'rejected', 'cancelled']),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
-}))
+})
 
 
 export const GetApplicationParams = zod.object({
   "id": zod.coerce.string()
 })
 
-export const getApplicationResponseApplicationOneProductMin = 2;
-export const getApplicationResponseApplicationOneProductMax = 100;
-
-export const getApplicationResponseApplicationOneAmountMin = 100;
-export const getApplicationResponseApplicationOneAmountMax = 200000;
-
-export const getApplicationResponseApplicationOneMonthsMin = 3;
-export const getApplicationResponseApplicationOneMonthsMax = 120;
-
-export const getApplicationResponseApplicationOneFirstNameMax = 80;
-
-export const getApplicationResponseApplicationOneLastNameMax = 80;
-
-export const getApplicationResponseApplicationOnePhoneMin = 8;
-export const getApplicationResponseApplicationOnePhoneMax = 25;
-
-export const getApplicationResponseApplicationOneIncomeMin = 0;
-export const getApplicationResponseApplicationOneIncomeMax = 1000000;
-
-export const getApplicationResponseApplicationOneChargesMin = 0;
-export const getApplicationResponseApplicationOneChargesMax = 1000000;
-
-export const getApplicationResponseApplicationOneEmploymentMin = 2;
-export const getApplicationResponseApplicationOneEmploymentMax = 100;
-
-export const getApplicationResponseApplicationOneHousingMin = 2;
-export const getApplicationResponseApplicationOneHousingMax = 100;
-
-
-
 export const GetApplicationResponse = zod.object({
   "application": zod.object({
-  "product": zod.string().min(getApplicationResponseApplicationOneProductMin).max(getApplicationResponseApplicationOneProductMax),
-  "amount": zod.number().int().min(getApplicationResponseApplicationOneAmountMin).max(getApplicationResponseApplicationOneAmountMax),
-  "months": zod.number().int().min(getApplicationResponseApplicationOneMonthsMin).max(getApplicationResponseApplicationOneMonthsMax),
-  "firstName": zod.string().min(1).max(getApplicationResponseApplicationOneFirstNameMax),
-  "lastName": zod.string().min(1).max(getApplicationResponseApplicationOneLastNameMax),
-  "phone": zod.string().min(getApplicationResponseApplicationOnePhoneMin).max(getApplicationResponseApplicationOnePhoneMax),
-  "income": zod.number().min(getApplicationResponseApplicationOneIncomeMin).max(getApplicationResponseApplicationOneIncomeMax),
-  "charges": zod.number().min(getApplicationResponseApplicationOneChargesMin).max(getApplicationResponseApplicationOneChargesMax),
-  "employment": zod.string().min(getApplicationResponseApplicationOneEmploymentMin).max(getApplicationResponseApplicationOneEmploymentMax),
-  "housing": zod.string().min(getApplicationResponseApplicationOneHousingMin).max(getApplicationResponseApplicationOneHousingMax)
-}).and(zod.object({
   "id": zod.string(),
   "reference": zod.string(),
   "ownerId": zod.string(),
   "email": zod.string(),
+  "product": zod.string(),
+  "amount": zod.number().int(),
+  "months": zod.number().int().nullish(),
+  "firstName": zod.string(),
+  "lastName": zod.string().nullish(),
+  "phone": zod.string(),
+  "income": zod.number(),
+  "charges": zod.number().nullish(),
+  "employment": zod.string(),
+  "housing": zod.string().nullish(),
+  "applicantName": zod.string().nullish(),
+  "loanType": zod.union([zod.literal('personal'),zod.literal('business'),zod.literal(null)]).nullish(),
+  "jobTitle": zod.string().nullish(),
+  "location": zod.string().nullish(),
+  "salaryMethod": zod.union([zod.literal('bank_transfer'),zod.literal('other'),zod.literal(null)]).nullish(),
+  "submissionKey": zod.string().uuid().nullish(),
   "status": zod.enum(['draft', 'submitted', 'review', 'documents_requested', 'approved', 'rejected', 'cancelled']),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
-})),
+}),
   "messages": zod.array(zod.object({
   "id": zod.string(),
   "text": zod.string(),
@@ -421,56 +392,31 @@ export const UpdateApplicationBody = zod.object({
   "housing": zod.string().min(updateApplicationBodyHousingMin).max(updateApplicationBodyHousingMax)
 })
 
-export const updateApplicationResponseOneProductMin = 2;
-export const updateApplicationResponseOneProductMax = 100;
-
-export const updateApplicationResponseOneAmountMin = 100;
-export const updateApplicationResponseOneAmountMax = 200000;
-
-export const updateApplicationResponseOneMonthsMin = 3;
-export const updateApplicationResponseOneMonthsMax = 120;
-
-export const updateApplicationResponseOneFirstNameMax = 80;
-
-export const updateApplicationResponseOneLastNameMax = 80;
-
-export const updateApplicationResponseOnePhoneMin = 8;
-export const updateApplicationResponseOnePhoneMax = 25;
-
-export const updateApplicationResponseOneIncomeMin = 0;
-export const updateApplicationResponseOneIncomeMax = 1000000;
-
-export const updateApplicationResponseOneChargesMin = 0;
-export const updateApplicationResponseOneChargesMax = 1000000;
-
-export const updateApplicationResponseOneEmploymentMin = 2;
-export const updateApplicationResponseOneEmploymentMax = 100;
-
-export const updateApplicationResponseOneHousingMin = 2;
-export const updateApplicationResponseOneHousingMax = 100;
-
-
-
 export const UpdateApplicationResponse = zod.object({
-  "product": zod.string().min(updateApplicationResponseOneProductMin).max(updateApplicationResponseOneProductMax),
-  "amount": zod.number().int().min(updateApplicationResponseOneAmountMin).max(updateApplicationResponseOneAmountMax),
-  "months": zod.number().int().min(updateApplicationResponseOneMonthsMin).max(updateApplicationResponseOneMonthsMax),
-  "firstName": zod.string().min(1).max(updateApplicationResponseOneFirstNameMax),
-  "lastName": zod.string().min(1).max(updateApplicationResponseOneLastNameMax),
-  "phone": zod.string().min(updateApplicationResponseOnePhoneMin).max(updateApplicationResponseOnePhoneMax),
-  "income": zod.number().min(updateApplicationResponseOneIncomeMin).max(updateApplicationResponseOneIncomeMax),
-  "charges": zod.number().min(updateApplicationResponseOneChargesMin).max(updateApplicationResponseOneChargesMax),
-  "employment": zod.string().min(updateApplicationResponseOneEmploymentMin).max(updateApplicationResponseOneEmploymentMax),
-  "housing": zod.string().min(updateApplicationResponseOneHousingMin).max(updateApplicationResponseOneHousingMax)
-}).and(zod.object({
   "id": zod.string(),
   "reference": zod.string(),
   "ownerId": zod.string(),
   "email": zod.string(),
+  "product": zod.string(),
+  "amount": zod.number().int(),
+  "months": zod.number().int().nullish(),
+  "firstName": zod.string(),
+  "lastName": zod.string().nullish(),
+  "phone": zod.string(),
+  "income": zod.number(),
+  "charges": zod.number().nullish(),
+  "employment": zod.string(),
+  "housing": zod.string().nullish(),
+  "applicantName": zod.string().nullish(),
+  "loanType": zod.union([zod.literal('personal'),zod.literal('business'),zod.literal(null)]).nullish(),
+  "jobTitle": zod.string().nullish(),
+  "location": zod.string().nullish(),
+  "salaryMethod": zod.union([zod.literal('bank_transfer'),zod.literal('other'),zod.literal(null)]).nullish(),
+  "submissionKey": zod.string().uuid().nullish(),
   "status": zod.enum(['draft', 'submitted', 'review', 'documents_requested', 'approved', 'rejected', 'cancelled']),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
-}))
+})
 
 
 export const DeleteApplicationParams = zod.object({
@@ -490,56 +436,31 @@ export const SubmitApplicationBody = zod.object({
   "consent": zod.boolean()
 })
 
-export const submitApplicationResponseOneProductMin = 2;
-export const submitApplicationResponseOneProductMax = 100;
-
-export const submitApplicationResponseOneAmountMin = 100;
-export const submitApplicationResponseOneAmountMax = 200000;
-
-export const submitApplicationResponseOneMonthsMin = 3;
-export const submitApplicationResponseOneMonthsMax = 120;
-
-export const submitApplicationResponseOneFirstNameMax = 80;
-
-export const submitApplicationResponseOneLastNameMax = 80;
-
-export const submitApplicationResponseOnePhoneMin = 8;
-export const submitApplicationResponseOnePhoneMax = 25;
-
-export const submitApplicationResponseOneIncomeMin = 0;
-export const submitApplicationResponseOneIncomeMax = 1000000;
-
-export const submitApplicationResponseOneChargesMin = 0;
-export const submitApplicationResponseOneChargesMax = 1000000;
-
-export const submitApplicationResponseOneEmploymentMin = 2;
-export const submitApplicationResponseOneEmploymentMax = 100;
-
-export const submitApplicationResponseOneHousingMin = 2;
-export const submitApplicationResponseOneHousingMax = 100;
-
-
-
 export const SubmitApplicationResponse = zod.object({
-  "product": zod.string().min(submitApplicationResponseOneProductMin).max(submitApplicationResponseOneProductMax),
-  "amount": zod.number().int().min(submitApplicationResponseOneAmountMin).max(submitApplicationResponseOneAmountMax),
-  "months": zod.number().int().min(submitApplicationResponseOneMonthsMin).max(submitApplicationResponseOneMonthsMax),
-  "firstName": zod.string().min(1).max(submitApplicationResponseOneFirstNameMax),
-  "lastName": zod.string().min(1).max(submitApplicationResponseOneLastNameMax),
-  "phone": zod.string().min(submitApplicationResponseOnePhoneMin).max(submitApplicationResponseOnePhoneMax),
-  "income": zod.number().min(submitApplicationResponseOneIncomeMin).max(submitApplicationResponseOneIncomeMax),
-  "charges": zod.number().min(submitApplicationResponseOneChargesMin).max(submitApplicationResponseOneChargesMax),
-  "employment": zod.string().min(submitApplicationResponseOneEmploymentMin).max(submitApplicationResponseOneEmploymentMax),
-  "housing": zod.string().min(submitApplicationResponseOneHousingMin).max(submitApplicationResponseOneHousingMax)
-}).and(zod.object({
   "id": zod.string(),
   "reference": zod.string(),
   "ownerId": zod.string(),
   "email": zod.string(),
+  "product": zod.string(),
+  "amount": zod.number().int(),
+  "months": zod.number().int().nullish(),
+  "firstName": zod.string(),
+  "lastName": zod.string().nullish(),
+  "phone": zod.string(),
+  "income": zod.number(),
+  "charges": zod.number().nullish(),
+  "employment": zod.string(),
+  "housing": zod.string().nullish(),
+  "applicantName": zod.string().nullish(),
+  "loanType": zod.union([zod.literal('personal'),zod.literal('business'),zod.literal(null)]).nullish(),
+  "jobTitle": zod.string().nullish(),
+  "location": zod.string().nullish(),
+  "salaryMethod": zod.union([zod.literal('bank_transfer'),zod.literal('other'),zod.literal(null)]).nullish(),
+  "submissionKey": zod.string().uuid().nullish(),
   "status": zod.enum(['draft', 'submitted', 'review', 'documents_requested', 'approved', 'rejected', 'cancelled']),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
-}))
+})
 
 
 export const UpdateApplicationStatusParams = zod.object({
@@ -555,56 +476,31 @@ export const UpdateApplicationStatusBody = zod.object({
   "reason": zod.string().max(updateApplicationStatusBodyReasonMax).optional()
 })
 
-export const updateApplicationStatusResponseOneProductMin = 2;
-export const updateApplicationStatusResponseOneProductMax = 100;
-
-export const updateApplicationStatusResponseOneAmountMin = 100;
-export const updateApplicationStatusResponseOneAmountMax = 200000;
-
-export const updateApplicationStatusResponseOneMonthsMin = 3;
-export const updateApplicationStatusResponseOneMonthsMax = 120;
-
-export const updateApplicationStatusResponseOneFirstNameMax = 80;
-
-export const updateApplicationStatusResponseOneLastNameMax = 80;
-
-export const updateApplicationStatusResponseOnePhoneMin = 8;
-export const updateApplicationStatusResponseOnePhoneMax = 25;
-
-export const updateApplicationStatusResponseOneIncomeMin = 0;
-export const updateApplicationStatusResponseOneIncomeMax = 1000000;
-
-export const updateApplicationStatusResponseOneChargesMin = 0;
-export const updateApplicationStatusResponseOneChargesMax = 1000000;
-
-export const updateApplicationStatusResponseOneEmploymentMin = 2;
-export const updateApplicationStatusResponseOneEmploymentMax = 100;
-
-export const updateApplicationStatusResponseOneHousingMin = 2;
-export const updateApplicationStatusResponseOneHousingMax = 100;
-
-
-
 export const UpdateApplicationStatusResponse = zod.object({
-  "product": zod.string().min(updateApplicationStatusResponseOneProductMin).max(updateApplicationStatusResponseOneProductMax),
-  "amount": zod.number().int().min(updateApplicationStatusResponseOneAmountMin).max(updateApplicationStatusResponseOneAmountMax),
-  "months": zod.number().int().min(updateApplicationStatusResponseOneMonthsMin).max(updateApplicationStatusResponseOneMonthsMax),
-  "firstName": zod.string().min(1).max(updateApplicationStatusResponseOneFirstNameMax),
-  "lastName": zod.string().min(1).max(updateApplicationStatusResponseOneLastNameMax),
-  "phone": zod.string().min(updateApplicationStatusResponseOnePhoneMin).max(updateApplicationStatusResponseOnePhoneMax),
-  "income": zod.number().min(updateApplicationStatusResponseOneIncomeMin).max(updateApplicationStatusResponseOneIncomeMax),
-  "charges": zod.number().min(updateApplicationStatusResponseOneChargesMin).max(updateApplicationStatusResponseOneChargesMax),
-  "employment": zod.string().min(updateApplicationStatusResponseOneEmploymentMin).max(updateApplicationStatusResponseOneEmploymentMax),
-  "housing": zod.string().min(updateApplicationStatusResponseOneHousingMin).max(updateApplicationStatusResponseOneHousingMax)
-}).and(zod.object({
   "id": zod.string(),
   "reference": zod.string(),
   "ownerId": zod.string(),
   "email": zod.string(),
+  "product": zod.string(),
+  "amount": zod.number().int(),
+  "months": zod.number().int().nullish(),
+  "firstName": zod.string(),
+  "lastName": zod.string().nullish(),
+  "phone": zod.string(),
+  "income": zod.number(),
+  "charges": zod.number().nullish(),
+  "employment": zod.string(),
+  "housing": zod.string().nullish(),
+  "applicantName": zod.string().nullish(),
+  "loanType": zod.union([zod.literal('personal'),zod.literal('business'),zod.literal(null)]).nullish(),
+  "jobTitle": zod.string().nullish(),
+  "location": zod.string().nullish(),
+  "salaryMethod": zod.union([zod.literal('bank_transfer'),zod.literal('other'),zod.literal(null)]).nullish(),
+  "submissionKey": zod.string().uuid().nullish(),
   "status": zod.enum(['draft', 'submitted', 'review', 'documents_requested', 'approved', 'rejected', 'cancelled']),
   "createdAt": zod.string(),
   "updatedAt": zod.string()
-}))
+})
 
 
 export const AddApplicationMessageParams = zod.object({
@@ -712,12 +608,84 @@ export const CreateInquiryBody = zod.object({
   "message": zod.string().min(createInquiryBodyMessageMin).max(createInquiryBodyMessageMax),
   "consent": zod.boolean(),
   "website": zod.string().max(createInquiryBodyWebsiteMax).optional().describe('Honeypot must remain empty'),
-  "submissionKey": zod.string().uuid().optional().describe('Stable idempotency key for safe retries')
+  "submissionKey": zod.string().uuid().describe('Stable idempotency key for safe retries')
 })
 
 export const CreateInquiryResponse = zod.object({
+  "id": zod.string(),
   "reference": zod.string().optional(),
   "message": zod.string()
+})
+
+
+export const ListMyInquiriesResponseItem = zod.object({
+  "id": zod.string(),
+  "reference": zod.string(),
+  "ownerId": zod.string().nullable(),
+  "kind": zod.enum(['contact', 'callback', 'complaint', 'unsubscribe', 'insurance', 'cashback']),
+  "name": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().nullish(),
+  "message": zod.string(),
+  "consent": zod.boolean(),
+  "status": zod.enum(['new', 'processing', 'done']),
+  "createdAt": zod.string()
+})
+export const ListMyInquiriesResponse = zod.array(ListMyInquiriesResponseItem)
+
+
+export const GetInquiryParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const GetInquiryResponse = zod.object({
+  "inquiry": zod.object({
+  "id": zod.string(),
+  "reference": zod.string(),
+  "ownerId": zod.string().nullable(),
+  "kind": zod.enum(['contact', 'callback', 'complaint', 'unsubscribe', 'insurance', 'cashback']),
+  "name": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().nullish(),
+  "message": zod.string(),
+  "consent": zod.boolean(),
+  "status": zod.enum(['new', 'processing', 'done']),
+  "createdAt": zod.string()
+}),
+  "messages": zod.array(zod.object({
+  "id": zod.string(),
+  "text": zod.string(),
+  "senderName": zod.string(),
+  "senderRole": zod.enum(['client', 'staff', 'admin']),
+  "internal": zod.boolean(),
+  "createdAt": zod.string(),
+  "clientMessageId": zod.string().uuid()
+}))
+})
+
+
+export const AddInquiryMessageParams = zod.object({
+  "id": zod.coerce.string()
+})
+
+export const addInquiryMessageBodyTextMax = 4000;
+
+export const addInquiryMessageBodyInternalDefault = false;
+
+export const AddInquiryMessageBody = zod.object({
+  "text": zod.string().min(1).max(addInquiryMessageBodyTextMax),
+  "internal": zod.boolean().default(addInquiryMessageBodyInternalDefault),
+  "clientMessageId": zod.string().uuid().optional().describe('Stable idempotency key for safe message retries')
+})
+
+export const AddInquiryMessageResponse = zod.object({
+  "id": zod.string(),
+  "text": zod.string(),
+  "senderName": zod.string(),
+  "senderRole": zod.enum(['client', 'staff', 'admin']),
+  "internal": zod.boolean(),
+  "createdAt": zod.string(),
+  "clientMessageId": zod.string().uuid()
 })
 
 
@@ -759,39 +727,45 @@ export const SendLoanRequestBody = zod.object({
 })
 
 export const SendLoanRequestResponse = zod.object({
-  "message": zod.string()
+  "id": zod.string(),
+  "reference": zod.string(),
+  "ownerId": zod.string(),
+  "email": zod.string(),
+  "product": zod.string(),
+  "amount": zod.number().int(),
+  "months": zod.number().int().nullish(),
+  "firstName": zod.string(),
+  "lastName": zod.string().nullish(),
+  "phone": zod.string(),
+  "income": zod.number(),
+  "charges": zod.number().nullish(),
+  "employment": zod.string(),
+  "housing": zod.string().nullish(),
+  "applicantName": zod.string().nullish(),
+  "loanType": zod.union([zod.literal('personal'),zod.literal('business'),zod.literal(null)]).nullish(),
+  "jobTitle": zod.string().nullish(),
+  "location": zod.string().nullish(),
+  "salaryMethod": zod.union([zod.literal('bank_transfer'),zod.literal('other'),zod.literal(null)]).nullish(),
+  "submissionKey": zod.string().uuid().nullish(),
+  "status": zod.enum(['draft', 'submitted', 'review', 'documents_requested', 'approved', 'rejected', 'cancelled']),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
 })
 
 
-export const listInquiriesResponseOneNameMin = 2;
-export const listInquiriesResponseOneNameMax = 100;
-
-export const listInquiriesResponseOneEmailMax = 200;
-
-export const listInquiriesResponseOnePhoneMax = 25;
-
-export const listInquiriesResponseOneMessageMin = 5;
-export const listInquiriesResponseOneMessageMax = 4000;
-
-export const listInquiriesResponseOneWebsiteMax = 0;
-
-
-
 export const ListInquiriesResponseItem = zod.object({
-  "kind": zod.enum(['contact', 'callback', 'complaint', 'unsubscribe', 'insurance', 'cashback']),
-  "name": zod.string().min(listInquiriesResponseOneNameMin).max(listInquiriesResponseOneNameMax),
-  "email": zod.string().email().max(listInquiriesResponseOneEmailMax),
-  "phone": zod.string().max(listInquiriesResponseOnePhoneMax).optional(),
-  "message": zod.string().min(listInquiriesResponseOneMessageMin).max(listInquiriesResponseOneMessageMax),
-  "consent": zod.boolean(),
-  "website": zod.string().max(listInquiriesResponseOneWebsiteMax).optional().describe('Honeypot must remain empty'),
-  "submissionKey": zod.string().uuid().optional().describe('Stable idempotency key for safe retries')
-}).and(zod.object({
   "id": zod.string(),
   "reference": zod.string(),
+  "ownerId": zod.string().nullable(),
+  "kind": zod.enum(['contact', 'callback', 'complaint', 'unsubscribe', 'insurance', 'cashback']),
+  "name": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().nullish(),
+  "message": zod.string(),
+  "consent": zod.boolean(),
   "status": zod.enum(['new', 'processing', 'done']),
   "createdAt": zod.string()
-}))
+})
 export const ListInquiriesResponse = zod.array(ListInquiriesResponseItem)
 
 
@@ -803,35 +777,19 @@ export const UpdateInquiryBody = zod.object({
   "status": zod.enum(['new', 'processing', 'done'])
 })
 
-export const updateInquiryResponseOneNameMin = 2;
-export const updateInquiryResponseOneNameMax = 100;
-
-export const updateInquiryResponseOneEmailMax = 200;
-
-export const updateInquiryResponseOnePhoneMax = 25;
-
-export const updateInquiryResponseOneMessageMin = 5;
-export const updateInquiryResponseOneMessageMax = 4000;
-
-export const updateInquiryResponseOneWebsiteMax = 0;
-
-
-
 export const UpdateInquiryResponse = zod.object({
-  "kind": zod.enum(['contact', 'callback', 'complaint', 'unsubscribe', 'insurance', 'cashback']),
-  "name": zod.string().min(updateInquiryResponseOneNameMin).max(updateInquiryResponseOneNameMax),
-  "email": zod.string().email().max(updateInquiryResponseOneEmailMax),
-  "phone": zod.string().max(updateInquiryResponseOnePhoneMax).optional(),
-  "message": zod.string().min(updateInquiryResponseOneMessageMin).max(updateInquiryResponseOneMessageMax),
-  "consent": zod.boolean(),
-  "website": zod.string().max(updateInquiryResponseOneWebsiteMax).optional().describe('Honeypot must remain empty'),
-  "submissionKey": zod.string().uuid().optional().describe('Stable idempotency key for safe retries')
-}).and(zod.object({
   "id": zod.string(),
   "reference": zod.string(),
+  "ownerId": zod.string().nullable(),
+  "kind": zod.enum(['contact', 'callback', 'complaint', 'unsubscribe', 'insurance', 'cashback']),
+  "name": zod.string(),
+  "email": zod.string(),
+  "phone": zod.string().nullish(),
+  "message": zod.string(),
+  "consent": zod.boolean(),
   "status": zod.enum(['new', 'processing', 'done']),
   "createdAt": zod.string()
-}))
+})
 
 
 export const GetTeamSummaryResponse = zod.object({
@@ -845,10 +803,15 @@ export const GetTeamSummaryResponse = zod.object({
 })
 
 
+export const listTeamMembersResponsePhoneMax = 25;
+
+
+
 export const ListTeamMembersResponseItem = zod.object({
   "id": zod.string(),
   "email": zod.string(),
   "name": zod.string(),
+  "phone": zod.string().max(listTeamMembersResponsePhoneMax).nullish(),
   "role": zod.enum(['client', 'staff', 'admin'])
 })
 export const ListTeamMembersResponse = zod.array(ListTeamMembersResponseItem)
@@ -859,10 +822,15 @@ export const UpdateTeamMemberBody = zod.object({
   "role": zod.enum(['client', 'staff', 'admin'])
 })
 
+export const updateTeamMemberResponsePhoneMax = 25;
+
+
+
 export const UpdateTeamMemberResponse = zod.object({
   "id": zod.string(),
   "email": zod.string(),
   "name": zod.string(),
+  "phone": zod.string().max(updateTeamMemberResponsePhoneMax).nullish(),
   "role": zod.enum(['client', 'staff', 'admin'])
 })
 

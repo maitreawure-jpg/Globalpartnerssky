@@ -11,5 +11,10 @@ export interface Profile {
   id: string;
   email: string;
   name: string;
+  /**
+     * @maxLength 25
+     * @nullable
+     */
+  phone?: string | null;
   role: ProfileRole;
 }

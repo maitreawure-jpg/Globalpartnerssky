@@ -99,6 +99,21 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Profile" }
+  /profile:
+    patch:
+      operationId: updateMyProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateProfileInput" }
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+        "400": { description: Invalid profile information }
   /content:
     get:
       operationId: listContent
@@ -286,11 +301,50 @@ paths:
             schema: { $ref: "#/components/schemas/InquiryInput" }
       responses:
         "201":
-          description: Sent to the Globalpartnersky contact mailbox or recorded for legacy inquiry types
+          description: Saved to the authenticated user's message inbox
           content:
             application/json:
               schema: { $ref: "#/components/schemas/InquiryReceipt" }
-        "502": { description: Email delivery failed }
+        "401": { description: Authentication required }
+  /inquiries/mine:
+    get:
+      operationId: listMyInquiries
+      responses:
+        "200":
+          description: Current user's inquiries
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Inquiry" } }
+        "401": { description: Authentication required }
+  /inquiries/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    get:
+      operationId: getInquiry
+      responses:
+        "200":
+          description: Inquiry and visible conversation messages
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InquiryDetail" }
+        "404": { description: Inquiry not found }
+  /inquiries/{id}/messages:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      operationId: addInquiryMessage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MessageInput" }
+      responses:
+        "201":
+          description: Message saved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InquiryMessage" }
+        "404": { description: Inquiry not found }
   /loan-requests:
     post:
       operationId: sendLoanRequest
@@ -301,13 +355,13 @@ paths:
             schema: { $ref: "#/components/schemas/LoanRequestInput" }
       responses:
         "201":
-          description: Loan request email accepted for delivery
+          description: Loan application saved in the user's authenticated case area
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/EmailSubmissionReceipt" }
+              schema: { $ref: "#/components/schemas/Application" }
         "400": { description: Invalid request information }
+        "401": { description: Authentication required }
         "429": { description: Too many requests }
-        "502": { description: Email delivery failed }
   /team/inquiries:
     get:
       operationId: listInquiries
@@ -390,7 +444,14 @@ components:
         id: { type: string }
         email: { type: string }
         name: { type: string }
+        phone: { type: [string, "null"], maxLength: 25 }
         role: { type: string, enum: [client, staff, admin] }
+    UpdateProfileInput:
+      type: object
+      required: [name, phone]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 120 }
+        phone: { type: string, minLength: 8, maxLength: 25 }
     LegacyMigrationStatus:
       type: object
       required: [totalProfiles, migratedProfiles, remainingProfiles, clerkRetirementReady]
@@ -469,18 +530,32 @@ components:
         employment: { type: string, minLength: 2, maxLength: 100 }
         housing: { type: string, minLength: 2, maxLength: 100 }
     Application:
-      allOf:
-        - { $ref: "#/components/schemas/ApplicationInput" }
-        - type: object
-          required: [id, reference, ownerId, email, status, createdAt, updatedAt]
-          properties:
-            id: { type: string }
-            reference: { type: string }
-            ownerId: { type: string }
-            email: { type: string }
-            status: { $ref: "#/components/schemas/ApplicationStatus" }
-            createdAt: { type: string }
-            updatedAt: { type: string }
+      type: object
+      required: [id, reference, ownerId, email, product, amount, firstName, phone, income, employment, status, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        reference: { type: string }
+        ownerId: { type: string }
+        email: { type: string }
+        product: { type: string }
+        amount: { type: integer }
+        months: { type: [integer, "null"] }
+        firstName: { type: string }
+        lastName: { type: [string, "null"] }
+        phone: { type: string }
+        income: { type: number }
+        charges: { type: [number, "null"] }
+        employment: { type: string }
+        housing: { type: [string, "null"] }
+        applicantName: { type: [string, "null"] }
+        loanType: { type: [string, "null"], enum: [personal, business, null] }
+        jobTitle: { type: [string, "null"] }
+        location: { type: [string, "null"] }
+        salaryMethod: { type: [string, "null"], enum: [bank_transfer, other, null] }
+        submissionKey: { type: [string, "null"], format: uuid }
+        status: { $ref: "#/components/schemas/ApplicationStatus" }
+        createdAt: { type: string }
+        updatedAt: { type: string }
     ApplicationStatus:
       type: string
       enum: [draft, submitted, review, documents_requested, approved, rejected, cancelled]
@@ -551,7 +626,7 @@ components:
         uploadUrl: { type: string }
     InquiryInput:
       type: object
-      required: [kind, name, email, message, consent]
+      required: [kind, name, email, message, consent, submissionKey]
       properties:
         kind: { type: string, enum: [contact, callback, complaint, unsubscribe, insurance, cashback] }
         name: { type: string, minLength: 2, maxLength: 100 }
@@ -563,8 +638,9 @@ components:
         submissionKey: { type: string, format: uuid, description: Stable idempotency key for safe retries }
     InquiryReceipt:
       type: object
-      required: [message]
+      required: [id, message]
       properties:
+        id: { type: string }
         reference: { type: string }
         message: { type: string }
     LoanRequestInput:
@@ -593,15 +669,37 @@ components:
       properties:
         message: { type: string }
     Inquiry:
-      allOf:
-        - { $ref: "#/components/schemas/InquiryInput" }
-        - type: object
-          required: [id, reference, status, createdAt]
-          properties:
-            id: { type: string }
-            reference: { type: string }
-            status: { type: string, enum: [new, processing, done] }
-            createdAt: { type: string }
+      type: object
+      required: [id, reference, ownerId, kind, name, email, message, consent, status, createdAt]
+      properties:
+        id: { type: string }
+        reference: { type: string }
+        ownerId: { type: [string, "null"] }
+        kind: { type: string, enum: [contact, callback, complaint, unsubscribe, insurance, cashback] }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: [string, "null"] }
+        message: { type: string }
+        consent: { type: boolean }
+        status: { type: string, enum: [new, processing, done] }
+        createdAt: { type: string }
+    InquiryMessage:
+      type: object
+      required: [id, text, senderName, senderRole, internal, createdAt, clientMessageId]
+      properties:
+        id: { type: string }
+        text: { type: string }
+        senderName: { type: string }
+        senderRole: { type: string, enum: [client, staff, admin] }
+        internal: { type: boolean }
+        createdAt: { type: string }
+        clientMessageId: { type: string, format: uuid }
+    InquiryDetail:
+      type: object
+      required: [inquiry, messages]
+      properties:
+        inquiry: { $ref: "#/components/schemas/Inquiry" }
+        messages: { type: array, items: { $ref: "#/components/schemas/InquiryMessage" } }
     InquiryUpdate:
       type: object
       required: [status]

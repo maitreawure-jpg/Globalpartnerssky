@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useLocation } from 'wouter';
 import { CheckCircle2, Send, Copy } from 'lucide-react';
-import { useCreateInquiry, type InquiryInputKind, type InquiryReceipt } from '@workspace/api-client-react';
+import { useCreateInquiry, type InquiryInputKind, type InquiryReceipt, type Profile } from '@workspace/api-client-react';
 import { errMsg } from '@/lib/format';
 
 type Draft = { name: string; email: string; phone: string; message: string };
@@ -16,14 +16,20 @@ export const INQUIRY_COPY: Record<InquiryInputKind, { button: string; messageLab
   cashback: { button: "Lähetä", messageLabel: "Viestisi", placeholder: '' },
 };
 
-export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputKind; defaultMessage?: string }) {
+export function InquiryForm({ kind, defaultMessage = '', profile }: { kind: InquiryInputKind; defaultMessage?: string; profile?: Profile }) {
   const key = `gps-inquiry-${kind}`;
   const submissionStorageKey = `${key}-submission`;
   const copy = INQUIRY_COPY[kind];
   const [d, setD] = useState<Draft>(() => {
-    if (kind === 'contact') return { ...empty, message: defaultMessage };
-    try { const raw = sessionStorage.getItem(key); if (raw) return JSON.parse(raw) as Draft; } catch { /* ignore */ }
-    return { ...empty, message: defaultMessage };
+    const fromProfile = {
+      name: profile?.name ?? '',
+      email: profile?.email ?? '',
+      phone: profile?.phone ?? '',
+      message: defaultMessage,
+    };
+    if (kind === 'contact') return fromProfile;
+    try { const raw = sessionStorage.getItem(key); if (raw) return { ...fromProfile, ...JSON.parse(raw) as Draft }; } catch { /* ignore */ }
+    return fromProfile;
   });
   const [submissionKey, setSubmissionKey] = useState(() => {
     try {
@@ -73,9 +79,8 @@ export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputK
     create.mutate({ data: { kind, name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim() || undefined, message: d.message.trim(), consent: true, website, submissionKey } }, {
       onSuccess: (r) => {
         try { sessionStorage.removeItem(submissionStorageKey); } catch { /* storage may be disabled */ }
-        if (kind === 'contact') { navigate('/thank-you?type=contact'); return; }
         try { sessionStorage.removeItem(key); } catch { /* storage may be disabled */ }
-        setReceipt(r); setD(empty); setConsent(false);
+        navigate(`/espace-client/messages/${r.id}`);
       },
     });
   };
@@ -89,7 +94,7 @@ export function InquiryForm({ kind, defaultMessage = '' }: { kind: InquiryInputK
         {receipt.reference && <div className="ref-box"><span>Viite</span><strong data-testid="text-inquiry-reference">{receipt.reference}</strong>
           <button type="button" className="icon-btn sm" aria-label="Kopioi viite" onClick={() => navigator.clipboard?.writeText(receipt.reference!)}><Copy size={15} /></button>
         </div>}
-        <p className="fine">{receipt.reference ? 'Hakemuksesi on kirjattu käsittelyjonoon. Säilytä viite mahdollista yhteydenottoa varten.' : 'Kiitos. Viestisi on lähetetty Globalpartnerskylle.'}</p>
+        <p className="fine">{receipt.reference ? 'Pyyntösi on tallennettu käsittelyjonoon.' : 'Viestisi on tallennettu asiakastilillesi.'}</p>
         <button type="button" className="btn-line" onClick={() => setReceipt(null)}>Tee toinen hakemus</button>
       </div>
     );

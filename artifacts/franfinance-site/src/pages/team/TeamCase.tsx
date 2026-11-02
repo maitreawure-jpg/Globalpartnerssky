@@ -38,7 +38,7 @@ function View({ me }: { me: Profile }) {
   }
   const d = q.data!;
   const a = d.application;
-  const ratio = a.income > 0 ? (a.charges / a.income) * 100 : null;
+  const ratio = a.charges != null && a.income > 0 ? (a.charges / a.income) * 100 : null;
   const statusOptions = STATUS_ORDER.filter((s) => s !== 'draft' || a.status === 'draft');
 
   const apply = () => {
@@ -49,7 +49,7 @@ function View({ me }: { me: Profile }) {
   };
 
   return (
-    <TeamShell me={me} title={`${a.firstName} ${a.lastName}`} sub={`${a.reference} · ${a.product} · ${eur.format(a.amount)} / ${a.months} kuukautta`}
+    <TeamShell me={me} title={a.applicantName || `${a.firstName} ${a.lastName ?? ''}`.trim()} sub={`${a.reference} · ${a.product} · ${eur.format(a.amount)}${a.months ? ` / ${a.months} kuukautta` : ''}`}
       actions={<Link href="/equipe" className="btn-line"><ArrowLeft size={15} /> Kaikki hakemukset</Link>}>
       <div className="case-grid team-case">
         <div className="case-col">
@@ -94,10 +94,15 @@ function View({ me }: { me: Profile }) {
               <div><dt>Sähköposti</dt><dd>{a.email}</dd></div>
               <div><dt>Puhelin</dt><dd>{a.phone}</dd></div>
               <div><dt>Kuukausitulot</dt><dd>{eur.format(a.income)}</dd></div>
-              <div><dt>Kuukausikulut</dt><dd>{eur.format(a.charges)}</dd></div>
+              <div><dt>Kuukausikulut</dt><dd>{a.charges == null ? 'Ei ilmoitettu tässä lomakkeessa' : eur.format(a.charges)}</dd></div>
               <div><dt>Kulut / tulot</dt><dd>{ratio === null ? '—' : `${ratio.toFixed(1).replace('.', ',')} %`}</dd></div>
               <div><dt>Tilanne</dt><dd>{a.employment}</dd></div>
-              <div><dt>Asuminen</dt><dd>{a.housing}</dd></div>
+              <div><dt>Asuminen</dt><dd>{a.housing || 'Ei ilmoitettu tässä lomakkeessa'}</dd></div>
+              {a.months != null && <div><dt>Kesto</dt><dd>{a.months} kuukautta</dd></div>}
+              {a.loanType && <div><dt>Lainatyyppi</dt><dd>{a.loanType === 'personal' ? 'Henkilökohtainen laina' : 'Yrityslaina'}</dd></div>}
+              {a.jobTitle && <div><dt>Ammatti</dt><dd>{a.jobTitle}</dd></div>}
+              {a.location && <div><dt>Paikkakunta</dt><dd>{a.location}</dd></div>}
+              {a.salaryMethod && <div><dt>Palkanmaksutapa</dt><dd>{a.salaryMethod === 'bank_transfer' ? 'Pankkisiirto' : 'Muu maksutapa'}</dd></div>}
               <div><dt>Luotu</dt><dd>{fmtDateTime(a.createdAt)}</dd></div>
               <div><dt>Päivitetty</dt><dd>{fmtDateTime(a.updatedAt)}</dd></div>
             </dl>

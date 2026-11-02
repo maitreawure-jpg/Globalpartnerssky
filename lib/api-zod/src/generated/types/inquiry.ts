@@ -5,12 +5,21 @@
  * Globalpartnersky public content and authenticated case management
  * OpenAPI spec version: 1.0.0
  */
-import type { InquiryInput } from './inquiryInput';
+import type { InquiryKind } from './inquiryKind';
 import type { InquiryStatus } from './inquiryStatus';
 
-export type Inquiry = InquiryInput & {
+export interface Inquiry {
   id: string;
   reference: string;
+  /** @nullable */
+  ownerId: string | null;
+  kind: InquiryKind;
+  name: string;
+  email: string;
+  /** @nullable */
+  phone?: string | null;
+  message: string;
+  consent: boolean;
   status: InquiryStatus;
   createdAt: string;
-};
+}

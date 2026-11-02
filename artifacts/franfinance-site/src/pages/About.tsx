@@ -38,7 +38,7 @@ export default function About() {
                 <p>
                   Sivustolla voi tutustua yleisiin rahoitustietoihin, käyttää
                   laskuria suuntaa-antavaan arviointiin sekä lähettää yhteydenottopyynnön
-                  ilman käyttäjätiliä. Laskurin tulos ei ole tarjous eikä lupaus ehdoista.
+                  kirjautumalla asiakastilille. Laskurin tulos ei ole tarjous eikä lupaus ehdoista.
                 </p>
               </section>
 

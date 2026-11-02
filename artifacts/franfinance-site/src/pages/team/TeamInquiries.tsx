@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { Link } from 'wouter';
 import { Inbox, Mail, Phone } from 'lucide-react';
 import { useListInquiries, useUpdateInquiry, getListInquiriesQueryKey, getGetTeamSummaryQueryKey, type InquiryStatus, type Profile } from '@workspace/api-client-react';
 import { Protected } from '@/components/Guards';
@@ -59,6 +60,7 @@ function Queue({ me }: { me: Profile }) {
                 <strong>{i.name}</strong>
                 <p className="inq-contact"><Mail size={13} /> <a href={`mailto:${i.email}`}>{i.email}</a>{i.phone && <><Phone size={13} /> <a href={`tel:${i.phone}`}>{i.phone}</a></>}</p>
                 <p className="inq-msg">{i.message}</p>
+                <Link href={`/equipe/messages/${i.id}`} className="mini-link strong" data-testid={`link-inquiry-thread-${i.id}`}>Avaa keskustelu</Link>
                 <div className="seg" role="group" aria-label="Muuta tilaa">
                   {(['new', 'processing', 'done'] as InquiryStatus[]).map((s) => (
                     <button key={s} type="button" className={i.status === s ? 'is-on' : ''} aria-pressed={i.status === s} disabled={upd.isPending || i.status === s}

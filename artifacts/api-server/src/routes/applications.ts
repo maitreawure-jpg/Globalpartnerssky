@@ -2,12 +2,13 @@ import { Router, type Request, type Response } from "express";
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, ilike, ne, or } from "drizzle-orm";
 import { z } from "zod/v4";
-import { db, applications, caseDocuments, caseMessages, caseEvents, type ApplicationRecord } from "@workspace/db";
+import { db, applications, caseDocuments, caseMessages, caseEvents, profiles, type ApplicationRecord } from "@workspace/db";
 import {
   CreateApplicationBody, CreateApplicationResponse, ListApplicationsResponse, GetApplicationResponse,
   UpdateApplicationBody, UpdateApplicationResponse, SubmitApplicationBody, SubmitApplicationResponse,
   UpdateApplicationStatusBody, UpdateApplicationStatusResponse, AddApplicationMessageBody, AddApplicationMessageResponse,
   RequestDocumentUploadBody, RequestDocumentUploadResponse, CompleteDocumentUploadResponse,
+  UpdateMyProfileBody, UpdateMyProfileResponse, SendLoanRequestBody, SendLoanRequestResponse,
 } from "@workspace/api-zod";
 import { authenticated, isStaff } from "../middlewares/auth";
 import { ObjectStorageService, ObjectNotFoundError } from "../lib/objectStorage";
@@ -18,6 +19,17 @@ const storage = new ObjectStorageService();
 const json = <T>(v: T) => JSON.parse(JSON.stringify(v));
 const validId = z.uuid();
 const statusNames = { draft: "Luonnos", submitted: "Hakemus lähetetty", review: "Tarkistettavana", documents_requested: "Liitteitä pyydetty", approved: "Ei-sopimuksellinen myönteinen lausunto", rejected: "Hakemusta ei otettu vastaan", cancelled: "Hakemus peruttu" };
+const submissionCounts = new Map<string, { count: number; expires: number }>();
+
+function withinLoanSubmissionLimit(ip: string): boolean {
+  const now = Date.now();
+  for (const [key, entry] of submissionCounts) if (entry.expires < now) submissionCounts.delete(key);
+  const entry = submissionCounts.get(ip) ?? { count: 0, expires: now + 60 * 60_000 };
+  if (entry.count >= 12) return false;
+  entry.count += 1;
+  submissionCounts.set(ip, entry);
+  return true;
+}
 
 async function getAuthorized(req: Request, res: Response, id: string): Promise<ApplicationRecord | undefined> {
   if (!validId.safeParse(id).success) { res.status(404).json({ error: "Hakemusta ei löytynyt." }); return; }
@@ -36,7 +48,122 @@ function input(body: unknown, update = false) {
 
 applicationsRouter.get("/me", authenticated, (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
-  res.json({ id: req.profile!.id, name: req.profile!.name, email: req.profile!.email, role: req.profile!.role });
+  res.json({ id: req.profile!.id, name: req.profile!.name, email: req.profile!.email, phone: req.profile!.phone, role: req.profile!.role });
+});
+
+applicationsRouter.patch("/profile", authenticated, async (req, res): Promise<void> => {
+  res.setHeader("Cache-Control", "private, no-store");
+  const parsed = UpdateMyProfileBody.safeParse(req.body);
+  if (!parsed.success || !/^[+\d(). -]{8,25}$/.test(parsed.data?.phone ?? "") || (parsed.data?.phone.replace(/\D/g, "").length ?? 0) < 8) {
+    res.status(400).json({ error: "Tarkista nimesi ja puhelinnumerosi." });
+    return;
+  }
+  const [profile] = await db.update(profiles).set({
+    name: parsed.data.name.trim(),
+    phone: parsed.data.phone.trim(),
+  }).where(eq(profiles.id, req.profile!.id)).returning();
+  if (!profile) { res.status(404).json({ error: "Profiilia ei löytynyt." }); return; }
+  req.profile = profile;
+  res.json(UpdateMyProfileResponse.parse({
+    id: profile.id, name: profile.name, email: profile.email, phone: profile.phone, role: profile.role,
+  }));
+});
+
+applicationsRouter.post("/loan-requests", authenticated, async (req, res): Promise<void> => {
+  res.setHeader("Cache-Control", "private, no-store");
+  const parsed = SendLoanRequestBody.safeParse(req.body);
+  if (!parsed.success) { res.status(400).json({ error: "Tarkista hakemuksen kentät." }); return; }
+  const body = parsed.data;
+  if (!body.consent) { res.status(400).json({ error: "Suostumus vaaditaan hakemuksen lähettämiseen." }); return; }
+  if (!req.profile!.phone) {
+    res.status(400).json({ error: "Täydennä ensin yhteystietosi omassa profiilissasi." });
+    return;
+  }
+  if (!/^[+\d(). -]{8,25}$/.test(body.phone) || body.phone.replace(/\D/g, "").length < 8) {
+    res.status(400).json({ error: "Tarkista puhelinnumerosi." });
+    return;
+  }
+  if (body.location === "Muu kunta" && (body.otherLocation?.trim().length ?? 0) < 2) {
+    res.status(400).json({ error: "Ilmoita paikkakuntasi." });
+    return;
+  }
+  if (!withinLoanSubmissionLimit(req.ip ?? "unknown")) {
+    res.status(429).json({ error: "Liikaa pyyntöjä. Yritä myöhemmin uudelleen." });
+    return;
+  }
+
+  const [prior] = await db.select().from(applications).where(and(
+    eq(applications.ownerId, req.profile!.id),
+    eq(applications.submissionKey, body.submissionKey),
+  )).limit(1);
+  if (prior) {
+    const samePayload = prior.applicantName === body.name.trim()
+      && prior.phone === body.phone.trim()
+      && prior.amount === body.loanAmount
+      && prior.income === body.salaryAmount;
+    if (!samePayload) { res.status(409).json({ error: "Hakemuksen lähetysavain on jo käytössä. Päivitä sivu ja yritä uudelleen." }); return; }
+    res.status(201).json(SendLoanRequestResponse.parse(json(prior)));
+    return;
+  }
+
+  const nameParts = body.name.trim().split(/\s+/);
+  const employment = {
+    private_sector: "Yksityinen sektori",
+    public_sector: "Julkinen sektori",
+    self_employed: "Yrittäjä / freelancer",
+  }[body.employmentType];
+  const location = body.location === "Muu kunta" ? body.otherLocation!.trim() : body.location;
+  try {
+    const application = await db.transaction(async (tx) => {
+      const [row] = await tx.insert(applications).values({
+        reference: `GP-${randomUUID().slice(0, 8).toUpperCase()}`,
+        ownerId: req.profile!.id,
+        email: body.email?.trim().toLowerCase() || req.profile!.email,
+        product: body.loanType === "personal" ? "Henkilökohtainen laina" : "Yrityslaina",
+        amount: body.loanAmount,
+        months: null,
+        firstName: nameParts[0],
+        lastName: nameParts.length > 1 ? nameParts.slice(1).join(" ") : null,
+        phone: body.phone.trim(),
+        income: body.salaryAmount,
+        charges: null,
+        employment,
+        housing: null,
+        applicantName: body.name.trim(),
+        loanType: body.loanType,
+        jobTitle: body.jobTitle?.trim() || null,
+        location,
+        salaryMethod: body.salaryMethod,
+        submissionKey: body.submissionKey,
+        status: "submitted",
+        consentAt: new Date(),
+        updatedAt: new Date(),
+      }).onConflictDoNothing().returning();
+      if (!row) return undefined;
+      await tx.insert(caseEvents).values({
+        applicationId: row.id,
+        actorId: req.profile!.id,
+        label: "Hakemus vastaanotettu ja kirjattu suojattuun käsittelyjonoon",
+      });
+      return row;
+    });
+    if (application) {
+      res.status(201).json(SendLoanRequestResponse.parse(json(application)));
+      return;
+    }
+  } catch (error) {
+    req.log.warn({ errorType: error instanceof Error ? error.name : "UnknownError" }, "Could not save loan application.");
+  }
+  const [duplicate] = await db.select().from(applications).where(and(
+    eq(applications.ownerId, req.profile!.id),
+    eq(applications.submissionKey, body.submissionKey),
+  )).limit(1);
+  if (duplicate && duplicate.applicantName === body.name.trim() && duplicate.phone === body.phone.trim()
+    && duplicate.amount === body.loanAmount && duplicate.income === body.salaryAmount) {
+    res.status(201).json(SendLoanRequestResponse.parse(json(duplicate)));
+    return;
+  }
+  res.status(409).json({ error: "Hakemuksen tallennus ei onnistunut. Tarkista tiedot ja yritä uudelleen." });
 });
 
 applicationsRouter.use(["/applications", "/documents"], (_req, res, next) => {

@@ -24,8 +24,8 @@ const blank: Form = { product: '', amount: '', months: '', firstName: '', lastNa
 type Errs = Partial<Record<keyof Form, string>>;
 
 const toForm = (a: Application): Form => ({
-  product: a.product, amount: String(a.amount), months: String(a.months), firstName: a.firstName, lastName: a.lastName, phone: a.phone,
-  income: String(a.income), charges: String(a.charges), employment: a.employment, housing: a.housing,
+  product: a.product, amount: String(a.amount), months: a.months == null ? '' : String(a.months), firstName: a.firstName, lastName: a.lastName ?? '', phone: a.phone,
+  income: String(a.income), charges: a.charges == null ? '' : String(a.charges), employment: a.employment, housing: a.housing ?? '',
 });
 const toInput = (f: Form): ApplicationInput => ({
   product: f.product, amount: Number(f.amount), months: Number(f.months), firstName: f.firstName.trim(), lastName: f.lastName.trim(),

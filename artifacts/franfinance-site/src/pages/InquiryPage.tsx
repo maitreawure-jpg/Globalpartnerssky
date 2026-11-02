@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { MessageSquareText, PhoneCall, Scale, MailX, ShieldCheck, Clock3, FileText } from 'lucide-react';
 import type { InquiryInputKind } from '@workspace/api-client-react';
 import { useGetContentPage } from '@workspace/api-client-react';
+import { Protected } from '@/components/Guards';
 import { InquiryForm } from '@/components/InquiryForm';
 import { useMeta } from '@/lib/meta';
 
@@ -10,7 +11,7 @@ const CONF: Record<'contact' | 'callback' | 'complaint' | 'unsubscribe', { eyebr
   contact: {
     eyebrow: "Ota yhteyttä", title: "Kysyttävää? Kirjoita meille.", Icon: MessageSquareText,
     intro: "Lähetä yleinen kysymys tai kerro, millaista rahoitusta koskevaa tietoa etsit. Älä sisällytä pankkitunnuksia tai muita salaisia tietoja.",
-    points: ["Viesti lähetetään yhteydenottosähköpostiin", "Viestin lähetys vahvistetaan kiitossivulla", "Älä lähetä tunnuksia tai pankkiyhteystietoja"],
+    points: ["Viesti tallennetaan asiakastilillesi", "Valtuutettu tiimi vastaa samassa keskustelussa", "Älä lähetä tunnuksia tai pankkiyhteystietoja"],
   },
   callback: {
     eyebrow: "Pyydä takaisinsoittoa", title: "Pyydä takaisinsoittoa.", Icon: PhoneCall,
@@ -48,7 +49,9 @@ export default function InquiryPage({ kind }: { kind: keyof typeof CONF }) {
       <section className="section">
         <div className="container two-col">
           <div>
-            <InquiryForm kind={kind as InquiryInputKind} />
+            <Protected gateTitle="Kirjaudu ennen viestin lähettämistä" gateText="Kirjaudu sisään tai luo tili. Viestisi tallennetaan asiakastilillesi, josta voit jatkaa keskustelua tiimin kanssa.">
+              {(me) => <InquiryForm kind={kind as InquiryInputKind} profile={me} />}
+            </Protected>
           </div>
           <aside className="side-stack">
             <div className="side-card">
@@ -57,7 +60,7 @@ export default function InquiryPage({ kind }: { kind: keyof typeof CONF }) {
             </div>
             <div className="side-card navy-card">
               <h3>Onko sinulla rahoitustarpeita?</h3>
-              <p>Lähetä yhteydenottopyyntö ilman käyttäjätiliä. Kerro viestissäsi hankkeesta.</p>
+              <p>Kirjaudu sisään, jotta hakemus ja myöhempi viestintä tallentuvat turvallisesti tilillesi.</p>
               <Link href="/demande-credit" className="button button-red sm">Hae nyt</Link>
             </div>
             {page.data && page.data.sections.length > 0 && (

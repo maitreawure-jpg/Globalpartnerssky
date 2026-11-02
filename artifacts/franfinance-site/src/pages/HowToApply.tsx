@@ -33,7 +33,7 @@ const steps = [
 export default function HowToApply() {
   useMeta(
     'Näin haet — Globalpartnersky',
-    'Lue, miten lähetät rahoitusta koskevan yhteydenottopyynnön ilman käyttäjätiliä.',
+    'Lue, miten kirjaudut asiakastilille ja lähetät rahoitusta koskevan yhteydenottopyynnön.',
   );
   useReveal();
 

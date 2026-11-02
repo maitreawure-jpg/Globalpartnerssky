@@ -7,6 +7,7 @@
  */
 
 export interface InquiryReceipt {
+  id: string;
   reference?: string;
   message: string;
 }

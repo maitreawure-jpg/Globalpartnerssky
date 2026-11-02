@@ -22,7 +22,7 @@ timeoutMs = 20000
 [userenv]
 
 [userenv.shared]
-GLOBALPARTNERSKY_ADMIN_EMAILS = "maitreawure@gmail.com"
+GLOBALPARTNERSKY_ADMIN_EMAILS = "maitreawure@gmail.com,haronartech@gmail.com"
 
 [nix]
 channel = "stable-25_05"

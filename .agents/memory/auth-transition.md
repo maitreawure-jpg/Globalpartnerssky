@@ -3,8 +3,8 @@ name: Authentication transition
 description: KL-FINANCE's move from Clerk to local password accounts, including the safe legacy-account path.
 ---
 
-The creator chose KL-FINANCE email/password accounts backed by PostgreSQL, without email confirmation during signup. Passwords must be at least 8 characters and contain a letter and a digit. No email provider was connected, so password recovery must not be presented as automatic.
+The creator chose Globalpartnersky email/password accounts backed by Neon PostgreSQL, without email confirmation during local signup. Passwords must be at least 8 characters and contain a letter and a digit. Do not present password recovery as automatic unless a recovery flow is configured.
 
-**Why:** the creator explicitly chose Neon-backed accounts and dismissed the email integration card.
+**Why:** the creator asked to restore registration and login, protect loan and contact submissions, and use the saved Neon database.
 
-**How to apply:** keep the Clerk sign-in bridge only for existing users to link their verified account to a new password while preserving the existing profile ID and dossier ownership. Do not link or grant admin access based solely on an unverified email. Remove Clerk only after legacy accounts have been safely migrated.
+**How to apply:** keep the Clerk sign-in bridge for legacy users and for secure admin activation. A verified Clerk identity on the configured admin allowlist may promote the matching existing profile before local-password upgrade; never grant admin access based only on an unverified email. Preserve profile IDs and dossier ownership until legacy accounts are safely migrated.

@@ -1,6 +1,6 @@
 import { Link } from 'wouter';
-import { ArrowRight, FilePlus2, FolderOpen, Briefcase, PencilLine } from 'lucide-react';
-import { useListApplications, getListApplicationsQueryKey, type Profile } from '@workspace/api-client-react';
+import { ArrowRight, FilePlus2, FolderOpen, Briefcase, PencilLine, MessageSquareText } from 'lucide-react';
+import { useListApplications, getListApplicationsQueryKey, useListMyInquiries, getListMyInquiriesQueryKey, type Profile } from '@workspace/api-client-react';
 import { Protected, isStaff } from '@/components/Guards';
 import { Skel, ErrorState, Empty } from '@/components/States';
 import { StatusBadge } from '@/components/CaseParts';
@@ -14,6 +14,7 @@ export default function ClientSpace() {
 
 function Space({ me }: { me: Profile }) {
   const list = useListApplications(undefined, { query: { queryKey: getListApplicationsQueryKey(), refetchInterval: 30_000 } });
+  const inbox = useListMyInquiries({ query: { queryKey: getListMyInquiriesQueryKey(), refetchInterval: 30_000 } });
   const staff = isStaff(me);
   const mine = (list.data ?? []).filter((a) => a.ownerId === me.id);
   const active = mine.filter((a) => !CLOSED.includes(a.status));
@@ -46,7 +47,7 @@ function Space({ me }: { me: Profile }) {
                   <li key={a.id} className={`case-card tone-${STATUS[a.status].tone}`} data-testid={`card-application-${a.id}`}>
                     <div className="case-top"><span className="ref">{a.reference}</span><StatusBadge status={a.status} /></div>
                     <h3>{a.product}</h3>
-                    <p className="case-amt">{eur.format(a.amount)} <span>ajalle{a.months} kuukautta</span></p>
+                    <p className="case-amt">{eur.format(a.amount)} <span>{a.months ? `ajalle ${a.months} kuukautta` : 'lainahakemus'}</span></p>
                     <p className="case-hint">{STATUS[a.status].client}</p>
                     <div className="case-foot">
                       <span>Päivitetty{fmtDate(a.updatedAt)}</span>
@@ -57,6 +58,30 @@ function Space({ me }: { me: Profile }) {
                 ))}
               </ul>
             )}
+            <div className="list-head gp-inbox-head">
+              <h2 className="group-title">Viestini</h2>
+              {inbox.data && <span className="count">{inbox.data.length} keskustelua</span>}
+            </div>
+            {inbox.isLoading ? <Skel lines={2} /> : inbox.isError ? <ErrorState error={inbox.error} onRetry={() => inbox.refetch()} />
+              : !inbox.data?.length ? (
+                <Empty icon={<MessageSquareText size={22} />} title="Ei viestejä">
+                  Yhteydenotot ja tiimin vastaukset näkyvät tässä.
+                </Empty>
+              ) : (
+                <ul className="case-cards gp-inbox-cards">
+                  {[...inbox.data].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((item) => (
+                    <li key={item.id} className="case-card" data-testid={`card-inquiry-${item.id}`}>
+                      <div className="case-top"><span className="ref">{item.reference}</span><span className="badge">{item.status === 'done' ? 'Käsitelty' : item.status === 'processing' ? 'Käsittelyssä' : 'Uusi'}</span></div>
+                      <h3>{item.kind === 'contact' ? 'Yhteydenotto' : item.kind === 'callback' ? 'Takaisinsoittopyyntö' : 'Asiakaspalveluviesti'}</h3>
+                      <p className="case-hint">{item.message}</p>
+                      <div className="case-foot">
+                        <span>{fmtDate(item.createdAt)}</span>
+                        <Link href={`/espace-client/messages/${item.id}`} className="mini-link strong">Avaa keskustelu<ArrowRight size={14} /></Link>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
         </div>
       </section>
     </>
