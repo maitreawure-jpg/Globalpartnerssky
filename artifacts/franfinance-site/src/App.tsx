@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ClerkProvider, SignIn, SignUp, useAuth, useClerk } from '@clerk/react';
 import { fiFI } from '@clerk/localizations';
 import { publishableKeyFromHost } from '@clerk/react/internal';
-import { Switch, Route, useLocation, useSearch, Router as WouterRouter } from 'wouter';
+import { Switch, Route, Link, useLocation, useSearch, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { Layout, Brand } from '@/components/Layout';
 import Home from '@/pages/Home';
@@ -15,7 +15,6 @@ import CreditPage from '@/pages/Credit';
 import Simulation from '@/pages/Simulation';
 import ContentRoute from '@/pages/ContentRoute';
 import SearchPage from '@/pages/Search';
-import Sitemap from '@/pages/Sitemap';
 import CookieSettings from '@/pages/CookieSettings';
 import InquiryPage from '@/pages/InquiryPage';
 import ApplicationForm from '@/pages/ApplicationForm';
@@ -51,6 +50,11 @@ const clerkPubKey = publishableKeyFromHost(
 const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const globalpartnerskyAuthAppearance = {
+  elements: {
+    footer: { display: 'none' },
+  },
+};
 
 function stripBase(path: string): string {
   return basePath && path.startsWith(basePath)
@@ -59,7 +63,7 @@ function stripBase(path: string): string {
 }
 
 if (!clerkPubKey) {
-  throw new Error("VITE_CLERK_PUBLISHABLE_KEY puuttuu .env-tiedostosta");
+  throw new Error("Globalpartnerskyn kirjautumista ei voitu alustaa.");
 }
 
 function ClerkQueryClientCacheInvalidator() {
@@ -101,7 +105,7 @@ function LegacyMigrationRoute() {
   return (
     <div className="auth-page">
       <aside className="auth-side">
-        <div />
+        <Brand />
         <div>
           <span className="eyebrow">Tilin siirto</span>
           <h1>Säilytä pääsy<em>hakemuksiisi</em>.</h1>
@@ -122,6 +126,7 @@ function LegacyMigrationRoute() {
               fallbackRedirectUrl={`${basePath}/migration-compte`}
               signUpUrl={`${basePath}/migration-compte/inscription`}
             />
+            <p className="auth-switch auth-legacy">Pas encore de compte ? <Link href="/migration-compte/inscription">Créer un compte Globalpartnersky</Link></p>
           </div>
         )}
       </div>
@@ -153,6 +158,7 @@ function LegacySignUpRoute() {
               forceRedirectUrl={`${basePath}/migration-compte`}
               fallbackRedirectUrl={`${basePath}/migration-compte`}
             />
+            <p className="auth-switch auth-legacy">Vous avez déjà un compte ? <Link href="/migration-compte">Se connecter</Link></p>
           </div>
         )}
       </div>
@@ -181,8 +187,6 @@ function SiteRoutes() {
         <Route path="/solutions-credits/:slug" component={CreditPage} />
         <Route path="/recherche" component={SearchPage} />
         <Route path="/recherche/" component={SearchPage} />
-        <Route path="/plan-du-site/" component={Sitemap} />
-        <Route path="/plan-du-site" component={Sitemap} />
         <Route path="/gestion-des-cookies/" component={CookieSettings} />
         <Route path="/gestion-des-cookies" component={CookieSettings} />
         <Route path="/contactez-nous/">{() => <InquiryPage kind="contact" />}</Route>
@@ -217,6 +221,7 @@ function ClerkProviderWithRoutes() {
     <ClerkProvider
       publishableKey={clerkPubKey}
       proxyUrl={clerkProxyUrl}
+      appearance={globalpartnerskyAuthAppearance}
       localization={fiFI}
       signInUrl={`${basePath}/migration-compte`}
       signUpUrl={`${basePath}/sign-up`}

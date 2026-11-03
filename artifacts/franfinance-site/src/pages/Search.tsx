@@ -55,7 +55,7 @@ export default function SearchPage() {
           </div>
           {list.data && <p className="count" data-testid="text-result-count">{list.data.total} {list.data.total === 1 ? 'hakutulos' : 'hakutulosta'}{term ? ` haulle ”${term}”` : ''}</p>}
           {list.isLoading ? <Skel lines={6} /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
-            : (list.data?.items.length ?? 0) === 0 ? <Empty icon={<SearchIcon size={22} />} title="Ei hakutuloksia">Kokeile yleisempää hakutermiä tai katso sivustokartta.</Empty>
+            : (list.data?.items.length ?? 0) === 0 ? <Empty icon={<SearchIcon size={22} />} title="Ei hakutuloksia">Kokeile yleisempää hakutermiä tai tutustu palvelun muihin osioihin.</Empty>
             : <CardGrid items={list.data!.items} />}
           <Pager page={page} pages={list.data?.pages ?? 1} onPage={(n) => go({ page: n })} />
         </div>

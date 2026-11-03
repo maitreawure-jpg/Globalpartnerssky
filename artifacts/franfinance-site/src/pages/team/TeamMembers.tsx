@@ -36,11 +36,11 @@ function Members({ me }: { me: Profile }) {
   return (
     <TeamShell me={me} title="Jäsenet" sub="Sivustolle rekisteröityneet tilit. Määritä tiimin jäsenille Neuvonantaja- tai Ylläpitäjä-rooli; uudet tilit ovat oletuksena asiakkaita.">
       {migration.isLoading ? <p className="auth-fine" aria-live="polite">Tarkistetaan vanhoja tilejä…</p>
-        : migration.isError ? <p className="form-error" role="alert">Tilien siirron etenemistä ei voitu tarkistaa. Pidä Clerk aktiivisena ja yritä uudelleen.</p>
+        : migration.isError ? <p className="form-error" role="alert">Vanhojen tilien siirron etenemistä ei voitu tarkistaa. Yritä myöhemmin uudelleen.</p>
         : !migration.data ? <p className="auth-fine" aria-live="polite">Tarkistetaan vanhoja tilejä…</p>
         : migration.data.clerkRetirementReady
-          ? <p className="auth-fine" role="status">Kaikilla profiileilla on Globalpartnersky-salasana. Clerk-sillan poistamista voidaan arvioida lopullisen tarkistuksen jälkeen.</p>
-          : <p className="auth-fine" role="status">{migration.data.remainingProfiles} {migration.data.remainingProfiles > 1 ? "vanhaa tiliä" : "vanha tili"} siirrettäväksi{migration.data.totalProfiles}. Pidä Clerk aktiivisena, kunnes kaikki asiakkaat ja tiimin jäsenet on siirretty.</p>}
+          ? <p className="auth-fine" role="status">Kaikki tilit käyttävät Globalpartnerskyn kirjautumista.</p>
+          : <p className="auth-fine" role="status">{migration.data.remainingProfiles} {migration.data.remainingProfiles > 1 ? "vanhaa tiliä" : "vanha tili"} odottaa siirtoa ({migration.data.totalProfiles} yhteensä). Vanhojen tilien kirjautuminen säilyy käytössä siirron ajan.</p>}
       <div className="toolbar"><label className="inline-search grow"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nimi tai sähköposti" aria-label="Etsi jäsentä" data-testid="input-member-search" /></label></div>
       {upd.isError && <p className="form-error" role="alert">{errMsg(upd.error, "Roolin muutos hylätty.")}</p>}
       {list.isLoading ? <Skel lines={6} tall /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />

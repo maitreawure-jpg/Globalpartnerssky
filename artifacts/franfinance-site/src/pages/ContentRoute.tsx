@@ -246,7 +246,7 @@ function CategoryView({ page }: { page: ContentPage }) {
           </div>
           {list.isLoading ? <div className="c-grid">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="c-card"><Skel lines={3} /></div>)}</div>
             : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
-            : items.length === 0 ? <Empty icon={<Search size={22} />} title="Sisältöä ei löytynyt" action={term ? <button type="button" className="btn-line" onClick={() => { setQ(''); setTerm(''); }}>Tyhjennä haku</button> : undefined}>Kokeile toista hakusanaa tai selaa sivustokarttaa.</Empty>
+            : items.length === 0 ? <Empty icon={<Search size={22} />} title="Sisältöä ei löytynyt" action={term ? <button type="button" className="btn-line" onClick={() => { setQ(''); setTerm(''); }}>Tyhjennä haku</button> : undefined}>Kokeile toista hakusanaa tai tutustu palvelun muihin osioihin.</Empty>
             : <CardGrid items={items} />}
           <Pager page={p} pages={list.data?.pages ?? 1} onPage={(n) => { setP(n); window.scrollTo({ top: 300, behavior: 'smooth' }); }} />
         </div>

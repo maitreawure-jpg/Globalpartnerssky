@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { useListContent } from '@workspace/api-client-react';
 import { CookieBanner } from '@/components/CookieBanner';
 
 export const mainNav = [
@@ -60,11 +59,7 @@ export function Header() {
   );
 }
 
-const LEGAL_RX = /tietosuoja|henkilötiet|eväste|saavutettavu|oikeudell|käyttöehdot|mentions|confidentialit|cookies?|accessibilit|conditions|cgu|l[ée]gal/i;
-
 export function Footer() {
-  const { data } = useListContent({ limit: 500 }, { query: { staleTime: 5 * 60_000, queryKey: ['/api/content', { limit: 500 }] } });
-  const legal = useMemo(() => (data?.items ?? []).filter((i) => i.kind === 'page' && LEGAL_RX.test(`${i.title} ${i.path}`)).slice(0, 7), [data]);
   return (
     <footer className="footer">
       <div className="container">
@@ -81,8 +76,7 @@ export function Footer() {
             <Link href="/demande-credit">Hae nyt</Link>
           </div>
           <div className="footer-col">
-            <h3>Tietosuoja ja ehdot</h3>
-            {legal.map((l) => <Link key={l.path} href={l.path}>{l.title}</Link>)}
+            <h3>Asetukset</h3>
             <Link href="/gestion-des-cookies/">Evästeiden hallinta</Link>
           </div>
         </div>

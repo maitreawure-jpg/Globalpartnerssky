@@ -5,6 +5,12 @@ import catalog from "../content/catalog.json";
 export const publicRouter = Router();
 const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const canonical = (s: string) => "/" + s.split("?")[0].split("/").filter(Boolean).join("/") + (s.split("/").filter(Boolean).length ? "/" : "");
+const hiddenPagePaths = new Set([
+  "/mentions-legales/",
+  "/accessibilite-numerique/",
+  "/charte-protection-donnees-personnelles/",
+  "/plan-du-site/",
+]);
 
 function publicBrand(value: unknown): unknown {
   if (typeof value === "string") {
@@ -19,7 +25,8 @@ function publicBrand(value: unknown): unknown {
   return value;
 }
 
-const byPath = new Map(catalog.map((page) => [canonical(page.path), page]));
+const visibleCatalog = catalog.filter((item) => !hiddenPagePaths.has(canonical(item.path)));
+const byPath = new Map(visibleCatalog.map((page) => [canonical(page.path), page]));
 
 publicRouter.get("/content", (req, res) => {
   const q = normalize(String(req.query.q ?? "").slice(0, 200));
@@ -27,7 +34,7 @@ publicRouter.get("/content", (req, res) => {
   const prefix = String(req.query.prefix ?? "");
   const limit = Math.min(500, Math.max(1, Number.parseInt(String(req.query.limit), 10) || 18));
   const page = Math.min(100000, Math.max(1, Number.parseInt(String(req.query.page), 10) || 1));
-  const filtered = catalog.filter((item) => (!kind || item.kind === kind) && (!prefix || item.path.startsWith(prefix)) &&
+  const filtered = visibleCatalog.filter((item) => (!kind || item.kind === kind) && (!prefix || item.path.startsWith(prefix)) &&
     (!q || normalize(`${item.title} ${item.summary}`).includes(q)));
   res.json(ListContentResponse.parse(publicBrand({
     items: filtered.slice((page - 1) * limit, page * limit),
