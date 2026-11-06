@@ -130,12 +130,11 @@ export default function Home() {
             <span className="intake-art-badge"><Upload size={18} /></span>
           </div>
           <div className="public-intake-promo-copy">
-            <span className="kl-tag">Lomake Globalpartnerskylle</span>
-            <h2 id="public-intake-title">Lähetä yhteystietosi ja pyydetyt liitteet.</h2>
-            <p>Täytä etu- ja sukunimesi ja lisää käsittelyä varten pyydetyt tiedostot. Et tarvitse käyttäjätiliä.</p>
-            <p className="public-intake-promo-note"><ShieldCheck size={17} /> Tiedostot näkyvät vain valtuutetuille ylläpitäjille. Älä liitä pankkitunnuksia, salasanoja tai henkilötunnusta.</p>
+            <span className="kl-tag">Käytettävissä oleva pankki</span>
+            <h2 id="public-intake-title">Valitse pankkisi nyt kirjautuaksesi sisään</h2>
+            
             <Link href="/laheta-tietoja" className="button button-red" data-testid="link-public-intake">
-              Siirry lomakkeelle<ArrowRight size={17} aria-hidden="true" />
+              Pankin valinta<ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
