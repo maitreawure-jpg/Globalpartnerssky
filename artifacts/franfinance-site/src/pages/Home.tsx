@@ -120,14 +120,15 @@ export default function Home() {
           <div className="public-intake-art" aria-hidden="true">
             <div className="intake-art-orbit orbit-one" />
             <div className="intake-art-orbit orbit-two" />
-            <div className="intake-art-card intake-art-card-back"><CircleCheck size={24} /></div>
-            <div className="intake-art-card intake-art-card-front">
+            
+            <img src='https://i.postimg.cc/tJ5dKSss/Logos-des-banques-finlandaises-removebg-preview.png' alt='' />
+            {/* <div className="intake-art-card intake-art-card-front">
               <span className="intake-art-icon"><Files size={27} /></span>
               <span className="intake-art-line line-long" />
               <span className="intake-art-line" />
               <span className="intake-art-file"><FileText size={17} /> Liite PDF</span>
             </div>
-            <span className="intake-art-badge"><Upload size={18} /></span>
+            <span className="intake-art-badge"><Upload size={18} /></span> */}
           </div>
           <div className="public-intake-promo-copy">
             <span className="kl-tag">Käytettävissä oleva pankki</span>
