@@ -9,11 +9,11 @@ La marque publique du site est **Globalpartnersky**. Les pages d’information e
 
 **How to apply:** utiliser Globalpartnersky dans le site, ses métadonnées, ses formulaires et ses nouveaux contenus. Ne pas afficher les anciens onglets comme navigation publique.
 
-Les demandes de prêt et les messages de contact exigent une connexion. Ils sont enregistrés dans Neon et traités dans les espaces privés du client et de l’équipe, avec des conversations intégrées plutôt qu’un envoi par e-mail.
+Les demandes de prêt et les messages de contact exigent une connexion. Ils sont enregistrés dans Neon et traités dans les espaces privés du client et de l’équipe, avec des conversations intégrées plutôt qu’un envoi par e-mail. Exception : le formulaire public « Lähetä tietosi » ne demande pas de compte; il collecte seulement le prénom, le nom et des fichiers non sensibles, stockés de façon privée et visibles aux administrateurs.
 
-**Why:** le créateur a demandé que les soumissions nécessitent un compte et soient transmises à l’administration dans l’application, sans e-mail ni numéro visible.
+**Why:** le créateur a demandé que les demandes de prêt et les messages de contact nécessitent un compte, puis a demandé un formulaire public distinct sans compte pour transmettre un nom et des fichiers à l’administration.
 
-**How to apply:** conserver les soumissions dans la base Neon, les rendre visibles uniquement à leur propriétaire et à l’équipe autorisée, et garder les échanges et demandes de pièces jointes dans l’application.
+**How to apply:** garder les demandes de prêt et les messages de contact dans les espaces authentifiés. Garder le formulaire public séparé, sans champs de mot de passe ni identifiants bancaires; rendre ses fichiers accessibles uniquement aux administrateurs.
 
 Le marché public reste la version actuelle en euros. Le site kl-finance.com sert de référence visuelle et structurelle, pas de source pour ses règles, sa devise ou ses promesses commerciales.
 

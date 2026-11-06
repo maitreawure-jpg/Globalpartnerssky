@@ -379,6 +379,99 @@ export interface InquiryInput {
   submissionKey: string;
 }
 
+export type PublicIntakeUploadInputContentType = typeof PublicIntakeUploadInputContentType[keyof typeof PublicIntakeUploadInputContentType];
+
+
+export const PublicIntakeUploadInputContentType = {
+  'application/pdf': 'application/pdf',
+  'image/jpeg': 'image/jpeg',
+  'image/png': 'image/png',
+} as const;
+
+export interface PublicIntakeUploadInput {
+  submissionKey: string;
+  /**
+     * @minLength 1
+     * @maxLength 150
+     */
+  name: string;
+  contentType: PublicIntakeUploadInputContentType;
+  /**
+     * @minimum 1
+     * @maximum 10485760
+     */
+  size: number;
+}
+
+export type PublicIntakeFileContentType = typeof PublicIntakeFileContentType[keyof typeof PublicIntakeFileContentType];
+
+
+export const PublicIntakeFileContentType = {
+  'application/pdf': 'application/pdf',
+  'image/jpeg': 'image/jpeg',
+  'image/png': 'image/png',
+} as const;
+
+export type PublicIntakeFileStatus = typeof PublicIntakeFileStatus[keyof typeof PublicIntakeFileStatus];
+
+
+export const PublicIntakeFileStatus = {
+  pending: 'pending',
+  uploaded: 'uploaded',
+} as const;
+
+export interface PublicIntakeFile {
+  id: string;
+  name: string;
+  contentType: PublicIntakeFileContentType;
+  size: number;
+  status: PublicIntakeFileStatus;
+  createdAt: string;
+}
+
+export interface PublicIntakeUploadResult {
+  file: PublicIntakeFile;
+  uploadUrl: string;
+}
+
+export interface PublicIntakeInput {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  firstName: string;
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  lastName: string;
+  submissionKey: string;
+}
+
+export interface PublicIntakeReceipt {
+  id: string;
+  message: string;
+  createdAt: string;
+}
+
+export type PublicIntakeStatus = typeof PublicIntakeStatus[keyof typeof PublicIntakeStatus];
+
+
+export const PublicIntakeStatus = {
+  new: 'new',
+  processing: 'processing',
+  done: 'done',
+} as const;
+
+export interface PublicIntake {
+  id: string;
+  firstName: string;
+  lastName: string;
+  status: PublicIntakeStatus;
+  createdAt: string;
+  files: PublicIntakeFile[];
+}
+
 export interface InquiryReceipt {
   id: string;
   reference?: string;

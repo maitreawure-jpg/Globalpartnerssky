@@ -618,6 +618,91 @@ export const CreateInquiryResponse = zod.object({
 })
 
 
+export const requestPublicIntakeUploadBodyNameMax = 150;
+
+export const requestPublicIntakeUploadBodySizeMax = 10485760;
+
+
+
+export const RequestPublicIntakeUploadBody = zod.object({
+  "submissionKey": zod.string().uuid(),
+  "name": zod.string().min(1).max(requestPublicIntakeUploadBodyNameMax),
+  "contentType": zod.enum(['application/pdf', 'image/jpeg', 'image/png']),
+  "size": zod.number().int().min(1).max(requestPublicIntakeUploadBodySizeMax)
+})
+
+export const RequestPublicIntakeUploadResponse = zod.object({
+  "file": zod.object({
+  "id": zod.string().uuid(),
+  "name": zod.string(),
+  "contentType": zod.enum(['application/pdf', 'image/jpeg', 'image/png']),
+  "size": zod.number().int(),
+  "status": zod.enum(['pending', 'uploaded']),
+  "createdAt": zod.coerce.date()
+}),
+  "uploadUrl": zod.string()
+})
+
+
+export const CompletePublicIntakeUploadParams = zod.object({
+  "id": zod.coerce.string().uuid()
+})
+
+export const CompletePublicIntakeUploadResponse = zod.object({
+  "id": zod.string().uuid(),
+  "name": zod.string(),
+  "contentType": zod.enum(['application/pdf', 'image/jpeg', 'image/png']),
+  "size": zod.number().int(),
+  "status": zod.enum(['pending', 'uploaded']),
+  "createdAt": zod.coerce.date()
+})
+
+
+export const createPublicIntakeBodyFirstNameMax = 80;
+
+export const createPublicIntakeBodyLastNameMax = 80;
+
+
+
+export const CreatePublicIntakeBody = zod.object({
+  "firstName": zod.string().min(1).max(createPublicIntakeBodyFirstNameMax),
+  "lastName": zod.string().min(1).max(createPublicIntakeBodyLastNameMax),
+  "submissionKey": zod.string().uuid()
+})
+
+export const CreatePublicIntakeResponse = zod.object({
+  "id": zod.string().uuid(),
+  "message": zod.string(),
+  "createdAt": zod.coerce.date()
+})
+
+
+export const ListPublicIntakesResponseItem = zod.object({
+  "id": zod.string().uuid(),
+  "firstName": zod.string(),
+  "lastName": zod.string(),
+  "status": zod.enum(['new', 'processing', 'done']),
+  "createdAt": zod.coerce.date(),
+  "files": zod.array(zod.object({
+  "id": zod.string().uuid(),
+  "name": zod.string(),
+  "contentType": zod.enum(['application/pdf', 'image/jpeg', 'image/png']),
+  "size": zod.number().int(),
+  "status": zod.enum(['pending', 'uploaded']),
+  "createdAt": zod.coerce.date()
+}))
+})
+export const ListPublicIntakesResponse = zod.array(ListPublicIntakesResponseItem)
+
+
+export const DownloadPublicIntakeFileParams = zod.object({
+  "id": zod.coerce.string().uuid(),
+  "fileId": zod.coerce.string().uuid()
+})
+
+export const DownloadPublicIntakeFileResponse = zod.unknown()
+
+
 export const ListMyInquiriesResponseItem = zod.object({
   "id": zod.string(),
   "reference": zod.string(),

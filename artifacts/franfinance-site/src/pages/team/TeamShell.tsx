@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
-import { FolderKanban, Inbox, Users } from 'lucide-react';
+import { FolderKanban, Inbox, Users, Files } from 'lucide-react';
 import type { Profile } from '@workspace/api-client-react';
 
 export function TeamShell({ me, title, sub, children, actions }: { me: Profile; title: string; sub?: string; children: ReactNode; actions?: ReactNode }) {
@@ -8,7 +8,10 @@ export function TeamShell({ me, title, sub, children, actions }: { me: Profile; 
   const tabs = [
     { href: '/equipe', label: "Hakemukset", Icon: FolderKanban, on: loc === '/equipe' || loc.startsWith('/equipe/dossiers') },
     { href: '/equipe/messages', label: "Saapuvat hakemukset", Icon: Inbox, on: loc.startsWith('/equipe/messages') },
-    ...(me.role === 'admin' ? [{ href: '/equipe/membres', label: "Jäsenet", Icon: Users, on: loc.startsWith('/equipe/membres') }] : []),
+    ...(me.role === 'admin' ? [
+      { href: '/equipe/lomakepyynnot', label: "Julkiset lomakkeet", Icon: Files, on: loc.startsWith('/equipe/lomakepyynnot') },
+      { href: '/equipe/membres', label: "Jäsenet", Icon: Users, on: loc.startsWith('/equipe/membres') },
+    ] : []),
   ];
   return (
     <div className="team">

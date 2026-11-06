@@ -106,6 +106,30 @@ export const inquiryMessages = pgTable("gp_inquiry_messages", {
   uniqueIndex("gp_inquiry_message_retry_key").on(t.inquiryId, t.senderId, t.clientMessageId),
 ]);
 
+export const publicIntakes = pgTable("gp_public_intakes", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  submissionKey: uuid("submission_key").notNull().unique(),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  status: text("status", { enum: ["new", "processing", "done"] }).notNull().default("new"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [index("gp_public_intakes_created_idx").on(t.createdAt)]);
+
+export const publicIntakeFiles = pgTable("gp_public_intake_files", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  submissionKey: uuid("submission_key").notNull(),
+  intakeId: uuid("intake_id").references(() => publicIntakes.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  contentType: text("content_type").notNull(),
+  size: integer("size").notNull(),
+  objectPath: text("object_path").notNull().unique(),
+  status: text("status", { enum: ["pending", "uploaded"] }).notNull().default("pending"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [
+  index("gp_public_intake_files_submission_idx").on(t.submissionKey),
+  index("gp_public_intake_files_intake_idx").on(t.intakeId),
+]);
+
 export const insertApplicationSchema = createInsertSchema(applications);
 export const insertProfileSchema = createInsertSchema(profiles);
 export const insertInquirySchema = createInsertSchema(inquiries);

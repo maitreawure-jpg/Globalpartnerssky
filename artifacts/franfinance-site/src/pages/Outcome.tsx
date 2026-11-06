@@ -8,13 +8,14 @@ export function ThankYou() {
   useMeta('Kiitos — Globalpartnersky');
   const search = useSearch();
   const isLoan = new URLSearchParams(search).get('type') === 'loan';
+  const isFiles = new URLSearchParams(search).get('type') === 'files';
   return (
     <section className="thank-you-page" data-testid="page-thank-you">
       <div className="thank-you-card">
         <Brand />
         <span className="thank-you-kicker"><Check size={15} aria-hidden="true" /> Pyyntö vastaanotettu</span>
-        <h1>{isLoan ? 'Hakemuksesi on lähetetty.' : 'Viestisi on lähetetty.'}</h1>
-        <p>Kiitos yhteydenotostasi. Lomakkeesi on välitetty Globalpartnerskylle käsiteltäväksi.</p>
+        <h1>{isFiles ? 'Kiitos, tietosi on vastaanotettu.' : isLoan ? 'Hakemuksesi on lähetetty.' : 'Viestisi on lähetetty.'}</h1>
+        <p>{isFiles ? 'Lähettämäsi tiedot ja liitteet on välitetty Globalpartnerskylle käsiteltäviksi.' : 'Kiitos yhteydenotostasi. Lomakkeesi on välitetty Globalpartnerskylle käsiteltäväksi.'}</p>
         {isLoan && <p className="thank-you-note">Hakemuksen lähettäminen ei ole luottotarjous eikä takaa luoton myöntämistä.</p>}
         <Link href="/" className="thank-you-home" data-testid="link-ty-home">Etusivulle<ArrowRight size={15} aria-hidden="true" /></Link>
       </div>

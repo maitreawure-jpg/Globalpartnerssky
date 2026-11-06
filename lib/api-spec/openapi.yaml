@@ -306,6 +306,76 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/InquiryReceipt" }
         "401": { description: Authentication required }
+  /public-intakes/uploads:
+    post:
+      operationId: requestPublicIntakeUpload
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PublicIntakeUploadInput" }
+      responses:
+        "201":
+          description: Private temporary upload URL
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PublicIntakeUploadResult" }
+        "400": { description: Invalid file information }
+        "429": { description: Too many requests }
+  /public-intakes/uploads/{id}/complete:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: completePublicIntakeUpload
+      responses:
+        "200":
+          description: Verified private upload
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PublicIntakeFile" }
+        "400": { description: Invalid file content }
+        "404": { description: Upload not found }
+  /public-intakes:
+    post:
+      operationId: createPublicIntake
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PublicIntakeInput" }
+      responses:
+        "201":
+          description: Public request saved for administrator review
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PublicIntakeReceipt" }
+        "400": { description: Invalid form or missing files }
+        "429": { description: Too many requests }
+  /team/public-intakes:
+    get:
+      operationId: listPublicIntakes
+      responses:
+        "200":
+          description: Public submissions, restricted to administrators
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/PublicIntake" }
+        "403": { description: Administrator access required }
+  /team/public-intakes/{id}/files/{fileId}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      - { name: fileId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      operationId: downloadPublicIntakeFile
+      responses:
+        "200":
+          description: Private file download, restricted to administrators
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        "404": { description: File not found }
   /inquiries/mine:
     get:
       operationId: listMyInquiries
@@ -636,6 +706,54 @@ components:
         consent: { type: boolean }
         website: { type: string, maxLength: 0, description: Honeypot must remain empty }
         submissionKey: { type: string, format: uuid, description: Stable idempotency key for safe retries }
+    PublicIntakeUploadInput:
+      type: object
+      required: [submissionKey, name, contentType, size]
+      properties:
+        submissionKey: { type: string, format: uuid }
+        name: { type: string, minLength: 1, maxLength: 150 }
+        contentType: { type: string, enum: [application/pdf, image/jpeg, image/png] }
+        size: { type: integer, minimum: 1, maximum: 10485760 }
+    PublicIntakeUploadResult:
+      type: object
+      required: [file, uploadUrl]
+      properties:
+        file: { $ref: "#/components/schemas/PublicIntakeFile" }
+        uploadUrl: { type: string }
+    PublicIntakeInput:
+      type: object
+      required: [firstName, lastName, submissionKey]
+      properties:
+        firstName: { type: string, minLength: 1, maxLength: 80 }
+        lastName: { type: string, minLength: 1, maxLength: 80 }
+        submissionKey: { type: string, format: uuid }
+    PublicIntakeReceipt:
+      type: object
+      required: [id, message, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        message: { type: string }
+        createdAt: { type: string, format: date-time }
+    PublicIntakeFile:
+      type: object
+      required: [id, name, contentType, size, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        contentType: { type: string, enum: [application/pdf, image/jpeg, image/png] }
+        size: { type: integer }
+        status: { type: string, enum: [pending, uploaded] }
+        createdAt: { type: string, format: date-time }
+    PublicIntake:
+      type: object
+      required: [id, firstName, lastName, status, createdAt, files]
+      properties:
+        id: { type: string, format: uuid }
+        firstName: { type: string }
+        lastName: { type: string }
+        status: { type: string, enum: [new, processing, done] }
+        createdAt: { type: string, format: date-time }
+        files: { type: array, items: { $ref: "#/components/schemas/PublicIntakeFile" } }
     InquiryReceipt:
       type: object
       required: [id, message]

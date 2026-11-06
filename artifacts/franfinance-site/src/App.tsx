@@ -9,6 +9,7 @@ import Home from '@/pages/Home';
 import About from '@/pages/About';
 import HowToApply from '@/pages/HowToApply';
 import PublicApply from '@/pages/PublicApply';
+import PublicIntake from '@/pages/PublicIntake';
 import PersonalLoan from '@/pages/PersonalLoan';
 import { ThankYou, Rejected } from '@/pages/Outcome';
 import CreditPage from '@/pages/Credit';
@@ -25,6 +26,7 @@ import TeamOverview from '@/pages/team/TeamOverview';
 import TeamCase from '@/pages/team/TeamCase';
 import TeamInquiry from '@/pages/team/TeamInquiry';
 import TeamInquiries from '@/pages/team/TeamInquiries';
+import TeamPublicIntakes from '@/pages/team/TeamPublicIntakes';
 import TeamMembers from '@/pages/team/TeamMembers';
 import { useMeta } from '@/lib/meta';
 import { AuthForm, PasswordUpgradeForm } from '@/components/AuthForms';
@@ -199,6 +201,8 @@ function SiteRoutes() {
         <Route path="/desinscription">{() => <InquiryPage kind="unsubscribe" />}</Route>
         <Route path="/demande-credit" component={PublicApplicationRoute} />
         <Route path="/demande-credit/" component={PublicApplicationRoute} />
+        <Route path="/laheta-tietoja" component={PublicIntake} />
+        <Route path="/laheta-tietoja/" component={PublicIntake} />
         <Route path="/espace-client" component={ClientSpace} />
         <Route path="/espace-client/" component={ClientSpace} />
         <Route path="/espace-client/dossiers/:id" component={ClientCase} />
@@ -208,6 +212,7 @@ function SiteRoutes() {
         <Route path="/equipe/dossiers/:id" component={TeamCase} />
         <Route path="/equipe/messages/:id" component={TeamInquiry} />
         <Route path="/equipe/messages" component={TeamInquiries} />
+        <Route path="/equipe/lomakepyynnot" component={TeamPublicIntakes} />
         <Route path="/equipe/membres" component={TeamMembers} />
         <Route component={ContentRoute} />
       </Switch>

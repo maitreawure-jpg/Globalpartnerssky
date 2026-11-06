@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'wouter';
-import { ArrowRight, ShieldCheck, Lock, Calculator, FileText, MessagesSquare, UserCheck, Check, IdCard, Wallet, Home as HomeIcon, Eye, Scale, ChevronRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Lock, Calculator, FileText, MessagesSquare, UserCheck, Check, IdCard, Wallet, Home as HomeIcon, Eye, Scale, ChevronRight, Upload, Files, CircleCheck } from 'lucide-react';
 import { credits, creditHref, img } from '@/data';
 import { computeLoan } from '@/pages/Simulation';
 import { eur } from '@/lib/format';
@@ -112,6 +112,32 @@ export default function Home() {
             ].map((s, i) => <li key={s.t} data-rv><span className="n">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
           </ol>
           <div className="kl-center"><Link href="/demande-credit" className="button button-red" data-testid="link-steps-apply">Hae nyt<ArrowRight size={16} aria-hidden="true" /></Link></div>
+        </div>
+      </section>
+
+      <section className="kl-sec public-intake-promo" aria-labelledby="public-intake-title">
+        <div className="container public-intake-promo-grid">
+          <div className="public-intake-art" aria-hidden="true">
+            <div className="intake-art-orbit orbit-one" />
+            <div className="intake-art-orbit orbit-two" />
+            <div className="intake-art-card intake-art-card-back"><CircleCheck size={24} /></div>
+            <div className="intake-art-card intake-art-card-front">
+              <span className="intake-art-icon"><Files size={27} /></span>
+              <span className="intake-art-line line-long" />
+              <span className="intake-art-line" />
+              <span className="intake-art-file"><FileText size={17} /> Liite PDF</span>
+            </div>
+            <span className="intake-art-badge"><Upload size={18} /></span>
+          </div>
+          <div className="public-intake-promo-copy">
+            <span className="kl-tag">Lomake Globalpartnerskylle</span>
+            <h2 id="public-intake-title">Lähetä yhteystietosi ja pyydetyt liitteet.</h2>
+            <p>Täytä etu- ja sukunimesi ja lisää käsittelyä varten pyydetyt tiedostot. Et tarvitse käyttäjätiliä.</p>
+            <p className="public-intake-promo-note"><ShieldCheck size={17} /> Tiedostot näkyvät vain valtuutetuille ylläpitäjille. Älä liitä pankkitunnuksia, salasanoja tai henkilötunnusta.</p>
+            <Link href="/laheta-tietoja" className="button button-red" data-testid="link-public-intake">
+              Siirry lomakkeelle<ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

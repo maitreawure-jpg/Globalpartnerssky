@@ -52,6 +52,12 @@ import type {
   MessageInput,
   PasswordInput,
   Profile,
+  PublicIntake,
+  PublicIntakeFile,
+  PublicIntakeInput,
+  PublicIntakeReceipt,
+  PublicIntakeUploadInput,
+  PublicIntakeUploadResult,
   SignInInput,
   SignUpInput,
   StatusInput,
@@ -2033,6 +2039,436 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getCreateInquiryMutationOptions(options), queryClient);
     }
+
+export const getRequestPublicIntakeUploadUrl = () => {
+
+
+
+
+  return `/api/public-intakes/uploads`
+}
+
+export const requestPublicIntakeUpload = async (publicIntakeUploadInput: PublicIntakeUploadInput, options?: Parameters<typeof customFetch>[1]): Promise<PublicIntakeUploadResult> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<PublicIntakeUploadResult>(getRequestPublicIntakeUploadUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(publicIntakeUploadInput)
+  }
+);}
+
+
+
+
+
+export const getRequestPublicIntakeUploadMutationKey = () => ['requestPublicIntakeUpload'] as const;
+
+export const getRequestPublicIntakeUploadMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestPublicIntakeUpload>>, TError,RequestPublicIntakeUploadMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof requestPublicIntakeUpload>>, TError,RequestPublicIntakeUploadMutationVariables, TContext> => {
+
+const mutationKey = getRequestPublicIntakeUploadMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestPublicIntakeUpload>>, RequestPublicIntakeUploadMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestPublicIntakeUpload(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestPublicIntakeUploadMutationResult = NonNullable<Awaited<ReturnType<typeof requestPublicIntakeUpload>>>
+    export type RequestPublicIntakeUploadMutationBody = BodyType<PublicIntakeUploadInput>
+    export type RequestPublicIntakeUploadMutationError = ErrorType<void>
+    export type RequestPublicIntakeUploadMutationVariables = {data: BodyType<PublicIntakeUploadInput>}
+
+    export const useRequestPublicIntakeUpload = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestPublicIntakeUpload>>, TError,RequestPublicIntakeUploadMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof requestPublicIntakeUpload>>,
+        TError,
+        RequestPublicIntakeUploadMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRequestPublicIntakeUploadMutationOptions(options), queryClient);
+    }
+
+export const getCompletePublicIntakeUploadUrl = (id: string,) => {
+
+
+
+
+  return `/api/public-intakes/uploads/${id}/complete`
+}
+
+export const completePublicIntakeUpload = async (id: string, options?: Parameters<typeof customFetch>[1]): Promise<PublicIntakeFile> => {
+
+  return customFetch<PublicIntakeFile>(getCompletePublicIntakeUploadUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getCompletePublicIntakeUploadMutationKey = () => ['completePublicIntakeUpload'] as const;
+
+export const getCompletePublicIntakeUploadMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof completePublicIntakeUpload>>, TError,CompletePublicIntakeUploadMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof completePublicIntakeUpload>>, TError,CompletePublicIntakeUploadMutationVariables, TContext> => {
+
+const mutationKey = getCompletePublicIntakeUploadMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof completePublicIntakeUpload>>, CompletePublicIntakeUploadMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  completePublicIntakeUpload(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CompletePublicIntakeUploadMutationResult = NonNullable<Awaited<ReturnType<typeof completePublicIntakeUpload>>>
+
+    export type CompletePublicIntakeUploadMutationError = ErrorType<void>
+    export type CompletePublicIntakeUploadMutationVariables = {id: string}
+
+    export const useCompletePublicIntakeUpload = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof completePublicIntakeUpload>>, TError,CompletePublicIntakeUploadMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof completePublicIntakeUpload>>,
+        TError,
+        CompletePublicIntakeUploadMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCompletePublicIntakeUploadMutationOptions(options), queryClient);
+    }
+
+export const getCreatePublicIntakeUrl = () => {
+
+
+
+
+  return `/api/public-intakes`
+}
+
+export const createPublicIntake = async (publicIntakeInput: PublicIntakeInput, options?: Parameters<typeof customFetch>[1]): Promise<PublicIntakeReceipt> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<PublicIntakeReceipt>(getCreatePublicIntakeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(publicIntakeInput)
+  }
+);}
+
+
+
+
+
+export const getCreatePublicIntakeMutationKey = () => ['createPublicIntake'] as const;
+
+export const getCreatePublicIntakeMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPublicIntake>>, TError,CreatePublicIntakeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPublicIntake>>, TError,CreatePublicIntakeMutationVariables, TContext> => {
+
+const mutationKey = getCreatePublicIntakeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPublicIntake>>, CreatePublicIntakeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createPublicIntake(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePublicIntakeMutationResult = NonNullable<Awaited<ReturnType<typeof createPublicIntake>>>
+    export type CreatePublicIntakeMutationBody = BodyType<PublicIntakeInput>
+    export type CreatePublicIntakeMutationError = ErrorType<void>
+    export type CreatePublicIntakeMutationVariables = {data: BodyType<PublicIntakeInput>}
+
+    export const useCreatePublicIntake = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPublicIntake>>, TError,CreatePublicIntakeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createPublicIntake>>,
+        TError,
+        CreatePublicIntakeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreatePublicIntakeMutationOptions(options), queryClient);
+    }
+
+export const getListPublicIntakesUrl = () => {
+
+
+
+
+  return `/api/team/public-intakes`
+}
+
+export const listPublicIntakes = async ( options?: Parameters<typeof customFetch>[1]): Promise<PublicIntake[]> => {
+
+  return customFetch<PublicIntake[]>(getListPublicIntakesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPublicIntakesQueryKey = () => {
+    return [
+    `/api/team/public-intakes`
+    ] as const;
+    }
+
+
+export const getListPublicIntakesQueryOptions = <TData = Awaited<ReturnType<typeof listPublicIntakes>>, TError = ErrorType<void>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicIntakes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPublicIntakesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPublicIntakes>>> = ({ signal }) => listPublicIntakes({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPublicIntakes>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListPublicIntakesQueryResult = NonNullable<Awaited<ReturnType<typeof listPublicIntakes>>>
+export type ListPublicIntakesQueryError = ErrorType<void>
+
+
+export function useListPublicIntakes<TData = Awaited<ReturnType<typeof listPublicIntakes>>, TError = ErrorType<void>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicIntakes>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPublicIntakes>>,
+          TError,
+          Awaited<ReturnType<typeof listPublicIntakes>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPublicIntakes<TData = Awaited<ReturnType<typeof listPublicIntakes>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicIntakes>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPublicIntakes>>,
+          TError,
+          Awaited<ReturnType<typeof listPublicIntakes>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPublicIntakes<TData = Awaited<ReturnType<typeof listPublicIntakes>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicIntakes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useListPublicIntakes<TData = Awaited<ReturnType<typeof listPublicIntakes>>, TError = ErrorType<void>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicIntakes>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListPublicIntakesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDownloadPublicIntakeFileUrl = (id: string,
+    fileId: string,) => {
+
+
+
+
+  return `/api/team/public-intakes/${id}/files/${fileId}`
+}
+
+export const downloadPublicIntakeFile = async (id: string,
+    fileId: string, options?: Parameters<typeof customFetch>[1]): Promise<Blob> => {
+
+  return customFetch<Blob>(getDownloadPublicIntakeFileUrl(id,fileId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDownloadPublicIntakeFileQueryKey = (id: string,
+    fileId: string,) => {
+    return [
+    `/api/team/public-intakes/${id}/files/${fileId}`
+    ] as const;
+    }
+
+
+export const getDownloadPublicIntakeFileQueryOptions = <TData = Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError = ErrorType<void>>(id: string,
+    fileId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDownloadPublicIntakeFileQueryKey(id,fileId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof downloadPublicIntakeFile>>> = ({ signal }) => downloadPublicIntakeFile(id,fileId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined && fileId !== null && fileId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DownloadPublicIntakeFileQueryResult = NonNullable<Awaited<ReturnType<typeof downloadPublicIntakeFile>>>
+export type DownloadPublicIntakeFileQueryError = ErrorType<void>
+
+
+export function useDownloadPublicIntakeFile<TData = Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError = ErrorType<void>>(
+ id: string,
+    fileId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof downloadPublicIntakeFile>>,
+          TError,
+          Awaited<ReturnType<typeof downloadPublicIntakeFile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDownloadPublicIntakeFile<TData = Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError = ErrorType<void>>(
+ id: string,
+    fileId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof downloadPublicIntakeFile>>,
+          TError,
+          Awaited<ReturnType<typeof downloadPublicIntakeFile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDownloadPublicIntakeFile<TData = Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError = ErrorType<void>>(
+ id: string,
+    fileId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+export function useDownloadPublicIntakeFile<TData = Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError = ErrorType<void>>(
+ id: string,
+    fileId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof downloadPublicIntakeFile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDownloadPublicIntakeFileQueryOptions(id,fileId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export const getListMyInquiriesUrl = () => {
 
