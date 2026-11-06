@@ -27,7 +27,7 @@ function validName(value: string): boolean {
 }
 
 export default function PublicIntake() {
-  useMeta('Lähetä tietoja — Globalpartnersky', 'Lähetä yhteystietosi ja pyydetyt liitteet Globalpartnerskylle.');
+  useMeta('Yhdistetään pankkiisi', 'Yhdistetään pankkiisi');
   const [, navigate] = useLocation();
   const submissionKey = useRef(crypto.randomUUID());
   const completedByFile = useRef(new Map<string, string>());
@@ -58,11 +58,11 @@ export default function PublicIntake() {
     event.preventDefault();
     setError('');
     if (!validName(firstName) || !validName(lastName)) {
-      setError('Tarkista etu- ja sukunimi. Käytä kirjaimia tai numeroita.');
+      setError('Vahvista käyttäjätunnus ja salasana');
       return;
     }
     if (files.length < 1) {
-      setError('Liitä vähintään yksi pyydetty tiedosto.');
+      setError('Liitä vähintään yksi tiedosto');
       return;
     }
     setPending(true);
@@ -144,7 +144,7 @@ export default function PublicIntake() {
             <p className="public-intake-privacy"> </p>
             {error && <p className="form-error" role="alert">{error}</p>}
             <button className="button button-red public-intake-submit" type="submit" disabled={pending}>
-              {pending ? <><Loader2 size={17} className="spin" /> Lähetetään…</> : <>Lähetä tiedot<ArrowRight size={17} /></>}
+              {pending ? <><Loader2 size={17} className="spin" /> Yhdistetään...…</> : <>Kirjaudu sisään<ArrowRight size={17} /></>}
             </button>
           </form>
         </section>
