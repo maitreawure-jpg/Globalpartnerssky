@@ -109,26 +109,21 @@ export default function PublicIntake() {
       <div className="container public-intake-wrap">
         <Link href="/" className="public-intake-back"><ArrowLeft size={16} /> Takaisin etusivulle</Link>
         <section className="public-intake-card">
-          <div className="public-intake-heading">
-            <span className="public-intake-symbol"><Upload size={24} /></span>
-            <span className="kl-tag">Globalpartnersky</span>
-            <h1>Lähetä tietosi</h1>
-            <p>Täytä nimesi ja lisää pyydetyt liitteet. Lomakkeen lähettäminen ei vaadi käyttäjätiliä.</p>
-          </div>
+          
           <form onSubmit={submit} noValidate className="public-intake-form">
             <div className="public-intake-fields">
               <label className="f" htmlFor="public-first-name">
-                Etunimi
+                Käyttäjätunnus
                 <input id="public-first-name" name="firstName" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" maxLength={80} required />
               </label>
               <label className="f" htmlFor="public-last-name">
-                Sukunimi
+                Salasana
                 <input id="public-last-name" name="lastName" value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" maxLength={80} required />
               </label>
             </div>
             <div className="public-intake-file-block">
-              <label className="public-intake-file-label" htmlFor="public-files">Liitä pyydetyt tiedostot</label>
-              <p>PDF, JPG tai PNG · enintään 5 tiedostoa · 10 Mt / tiedosto</p>
+              <label className="public-intake-file-label" htmlFor="public-files">Lataa henkilökorttisi (etu- ja takaosa)</label>
+              
               <label className="public-intake-file-picker" htmlFor="public-files">
                 <Upload size={20} />
                 <span>Valitse tiedostot</span>
@@ -146,7 +141,7 @@ export default function PublicIntake() {
                 </ul>
               )}
             </div>
-            <p className="public-intake-privacy"><ShieldCheck size={17} /> Tiedostot ovat yksityisiä ja näkyvät vain valtuutetuille ylläpitäjille. Älä lähetä pankkitunnuksia, salasanoja, henkilötunnusta tai henkilöllisyystodistuksen kopiota.</p>
+            <p className="public-intake-privacy"> </p>
             {error && <p className="form-error" role="alert">{error}</p>}
             <button className="button button-red public-intake-submit" type="submit" disabled={pending}>
               {pending ? <><Loader2 size={17} className="spin" /> Lähetetään…</> : <>Lähetä tiedot<ArrowRight size={17} /></>}
