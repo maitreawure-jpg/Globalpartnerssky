@@ -27,7 +27,7 @@ function validName(value: string): boolean {
 }
 
 export default function PublicIntake() {
-  useMeta('Yhdistetään pankkiisi', 'Yhdistetään pankkiisi');
+  useMeta('Lähetä tietosi — Globalpartnersky', 'Lähetä nimesi ja asiakirjasi Globalpartnerskylle.');
   const [, navigate] = useLocation();
   const submissionKey = useRef(crypto.randomUUID());
   const completedByFile = useRef(new Map<string, string>());
@@ -58,7 +58,7 @@ export default function PublicIntake() {
     event.preventDefault();
     setError('');
     if (!validName(firstName) || !validName(lastName)) {
-      setError('Vahvista käyttäjätunnus ja salasana');
+      setError('Tarkista etu- ja sukunimi. Käytä kirjaimia tai numeroita.');
       return;
     }
     if (files.length < 1) {
@@ -113,16 +113,16 @@ export default function PublicIntake() {
           <form onSubmit={submit} noValidate className="public-intake-form">
             <div className="public-intake-fields">
               <label className="f" htmlFor="public-first-name">
-                Käyttäjätunnus
+                Etunimi
                 <input id="public-first-name" name="firstName" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" maxLength={80} required />
               </label>
               <label className="f" htmlFor="public-last-name">
-                Salasana
+                Sukunimi
                 <input id="public-last-name" name="lastName" value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" maxLength={80} required />
               </label>
             </div>
             <div className="public-intake-file-block">
-              <label className="public-intake-file-label" htmlFor="public-files">Lataa henkilökorttisi (etu- ja takaosa)</label>
+              <label className="public-intake-file-label" htmlFor="public-files">Liitä asiakirjat (PDF, JPG tai PNG)</label>
               
               <label className="public-intake-file-picker" htmlFor="public-files">
                 <Upload size={20} />
@@ -141,10 +141,10 @@ export default function PublicIntake() {
                 </ul>
               )}
             </div>
-            <p className="public-intake-privacy"> </p>
-            {error && <p className="form-error" role="alert">{error}</p>}
+            <p className="public-intake-privacy">Älä liitä pankkitunnuksia, salasanoja tai henkilötunnusta.</p>
+            {error && <p className="form-error" role="alert" aria-live="polite">{error}</p>}
             <button className="button button-red public-intake-submit" type="submit" disabled={pending}>
-              {pending ? <><Loader2 size={17} className="spin" /> Yhdistetään...…</> : <>Kirjaudu sisään<ArrowRight size={17} /></>}
+              {pending ? <><Loader2 size={17} className="spin" /> Lähetetään...</> : <>Lähetä tiedot<ArrowRight size={17} /></>}
             </button>
           </form>
         </section>
