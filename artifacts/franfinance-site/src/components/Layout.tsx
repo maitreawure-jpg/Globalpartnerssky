@@ -4,15 +4,15 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import { CookieBanner } from '@/components/CookieBanner';
 
 export const mainNav = [
-  { href: '/', label: 'Etusivu' },
-  { href: '/how-to-apply', label: 'Näin haet' },
-  { href: '/about', label: 'Tietoa meistä' },
-  { href: '/contact', label: 'Ota yhteyttä' },
+  { href: '/', label: 'Home' },
+  { href: '/how-to-apply', label: 'Come fare richiesta' },
+  { href: '/about', label: 'Chi siamo' },
+  { href: '/contact', label: 'Contatti' },
 ];
 
 export function Brand() {
   return (
-    <Link href="/" className="brand" aria-label="Globalpartnersky, etusivu">
+    <Link href="/" className="brand" aria-label="Globalpartnersky, home">
       <img className="brand-logo" src={`${import.meta.env.BASE_URL}assets/globalpartnersky-logo.png`} alt="" />
     </Link>
   );
@@ -35,23 +35,23 @@ export function Header() {
       <header className="site-header">
         <div className="container header-main">
           <Brand />
-          <nav className="desktop-nav" aria-label="Päävalikko">
+          <nav className="desktop-nav" aria-label="Menu principale">
             {mainNav.map((n) => (
               <Link key={n.href} href={n.href} className={`nav-link${(n.href === '/' ? loc === '/' : loc.startsWith(n.href)) ? ' is-current' : ''}`} data-testid={`nav-${n.href.replace(/\//g, '') || 'home'}`}>{n.label}</Link>
             ))}
           </nav>
-          <Link href="/espace-client" className="nav-link nav-account" data-testid="link-account-header">Oma tili</Link>
-          <Link href="/demande-credit" className="header-cta" data-testid="link-apply-header">Hae nyt<ArrowRight size={16} aria-hidden="true" /></Link>
-          <button type="button" className="menu-toggle" aria-label={mobile ? "Sulje valikko" : "Avaa valikko"}
+          <Link href="/espace-client" className="nav-link nav-account" data-testid="link-account-header">Area clienti</Link>
+          <Link href="/demande-credit" className="header-cta" data-testid="link-apply-header">Fai una richiesta<ArrowRight size={16} aria-hidden="true" /></Link>
+          <button type="button" className="menu-toggle" aria-label={mobile ? "Chiudi il menu" : "Apri il menu"}
             aria-expanded={mobile} aria-controls="nav-mobile" data-testid="button-mobile-menu" onClick={() => setMobile((m) => !m)}>
             {mobile ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
         {mobile && (
-          <nav className="mobile-menu" id="nav-mobile" aria-label="Mobiilivalikko" data-testid="mobile-menu">
+          <nav className="mobile-menu" id="nav-mobile" aria-label="Menu per dispositivi mobili" data-testid="mobile-menu">
             {mainNav.map((n) => <Link key={n.href} href={n.href} onClick={close} className="mobile-plain">{n.label}</Link>)}
-            <Link href="/espace-client" onClick={close} className="mobile-plain" data-testid="link-account-mobile">Oma tili</Link>
-            <Link href="/demande-credit" onClick={close} className="button button-red" data-testid="link-mobile-apply">Hae nyt<ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/espace-client" onClick={close} className="mobile-plain" data-testid="link-account-mobile">Area clienti</Link>
+            <Link href="/demande-credit" onClick={close} className="button button-red" data-testid="link-mobile-apply">Fai una richiesta<ArrowRight size={16} aria-hidden="true" /></Link>
           </nav>
         )}
       </header>
@@ -66,22 +66,22 @@ export function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <Brand />
-            <p>Yleistietoa rahoituksesta ja turvallinen asiakastila hakemuksille sekä viestinnälle.</p>
-            <Link href="/demande-credit" className="footer-cta">Hae nyt<ArrowRight size={14} aria-hidden="true" /></Link>
+            <p>Informazioni generali sul credito e un'area clienti sicura per richieste e comunicazioni.</p>
+            <Link href="/demande-credit" className="footer-cta">Fai una richiesta<ArrowRight size={14} aria-hidden="true" /></Link>
           </div>
           <div className="footer-col">
-            <h3>Sivusto</h3>
+            <h3>Esplora</h3>
             {mainNav.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
-            <Link href="/espace-client">Oma tili</Link>
-            <Link href="/demande-credit">Hae nyt</Link>
+            <Link href="/espace-client">Area clienti</Link>
+            <Link href="/demande-credit">Fai una richiesta</Link>
           </div>
           <div className="footer-col">
-            <h3>Asetukset</h3>
-            <Link href="/gestion-des-cookies/">Evästeiden hallinta</Link>
+            <h3>Impostazioni</h3>
+            <Link href="/gestion-des-cookies/">Gestione dei cookie</Link>
           </div>
         </div>
         <div className="footer-bottom">
-          <p><strong>Arvioi aina oma takaisinmaksukykysi ennen luottoa koskevaa päätöstä.</strong> Älä lähetä pankkitunnuksia tai salasanoja lomakkeella. Yhteydenottopyyntö tai suuntaa-antava laskelma ei ole lainatarjous eikä sopimus.</p>
+          <p><strong>Valuta sempre la tua capacità di rimborso prima di prendere una decisione sul credito.</strong> Non inviare credenziali bancarie o password tramite i moduli. Una richiesta di contatto o una stima indicativa non costituisce un'offerta né un contratto di credito.</p>
           <span>© {new Date().getFullYear()} Globalpartnersky</span>
         </div>
       </div>
@@ -103,7 +103,7 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [loc]);
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#contenu">Siirry sisältöön</a>
+      <a className="skip-link" href="#contenu">Vai al contenuto</a>
       {!isThankYou && <Header />}
       <main id="contenu">{children}</main>
       {!isThankYou && <Footer />}

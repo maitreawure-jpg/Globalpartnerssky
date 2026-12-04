@@ -13,7 +13,7 @@ import { errMsg, fmtDateTime } from '@/lib/format';
 import { useMeta } from '@/lib/meta';
 
 export default function TeamPublicIntakes() {
-  useMeta('Tiimi · Julkiset lomakkeet — Globalpartnersky');
+  useMeta('Team · Moduli pubblici — Globalpartnersky');
   return <Protected level="admin">{(me) => <IntakeQueue me={me} />}</Protected>;
 }
 
@@ -36,7 +36,7 @@ function IntakeQueue({ me }: { me: Profile }) {
       anchor.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (error) {
-      setDownloadError(errMsg(error, 'Tiedoston lataus epäonnistui.'));
+      setDownloadError(errMsg(error, 'Download del file non riuscito.'));
     } finally {
       setDownloading('');
     }
@@ -45,28 +45,28 @@ function IntakeQueue({ me }: { me: Profile }) {
   return (
     <TeamShell
       me={me}
-      title="Julkiset lomakkeet"
-      sub="Etusivun avoimen lomakkeen kautta toimitetut nimet ja yksityiset liitteet."
-      actions={<button type="button" className="btn-line" onClick={() => list.refetch()}><RefreshCw size={15} className={list.isFetching ? 'spin' : ''} /> Päivitä</button>}
+      title="Moduli pubblici"
+      sub="Nomi e allegati privati inviati tramite il modulo pubblico della home page."
+      actions={<button type="button" className="btn-line" onClick={() => list.refetch()}><RefreshCw size={15} className={list.isFetching ? 'spin' : ''} /> Aggiorna</button>}
     >
       {downloadError && <p className="form-error" role="alert">{downloadError}</p>}
       {list.isLoading ? <Skel lines={5} tall /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
-        : !list.data?.length ? <Empty icon={<Files size={22} />} title="Ei vielä lähetyksiä">Uudet julkisen lomakkeen lähetykset näkyvät täällä.</Empty>
+        : !list.data?.length ? <Empty icon={<Files size={22} />} title="Nessun invio">Qui verranno visualizzati i nuovi invii dal modulo pubblico.</Empty>
         : (
           <div className="public-intake-admin-list">
             {list.data.map((intake) => (
               <article className="public-intake-admin-card" key={intake.id} data-testid={`public-intake-${intake.id}`}>
                 <div className="public-intake-admin-head">
-                  <div><span className="eyebrow red">Julkinen lomake</span><h2>{intake.firstName} {intake.lastName}</h2></div>
+                  <div><span className="eyebrow red">Modulo pubblico</span><h2>{intake.firstName} {intake.lastName}</h2></div>
                   <time>{fmtDateTime(intake.createdAt)}</time>
                 </div>
-                <p>{intake.files.length} liitettä</p>
+                <p>{intake.files.length} allegati</p>
                 <ul>
                   {intake.files.map((file) => (
                     <li key={file.id}>
                       <span>{file.name}<small>{(file.size / (1024 * 1024)).toFixed(1)} Mt</small></span>
                       <button type="button" className="mini-link strong" disabled={downloading === file.id} onClick={() => download(intake.id, file.id, file.name)}>
-                        <Download size={15} />{downloading === file.id ? 'Ladataan…' : 'Lataa'}
+                        <Download size={15} />{downloading === file.id ? 'Download in corso…' : 'Scarica'}
                       </button>
                     </li>
                   ))}

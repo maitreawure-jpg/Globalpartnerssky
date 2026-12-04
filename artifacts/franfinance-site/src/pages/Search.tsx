@@ -10,7 +10,7 @@ import { useMeta } from '@/lib/meta';
 const KINDS = ['', 'page', 'post', 'faq', 'questions', 'glossary', 'category'];
 
 export default function SearchPage() {
-  useMeta("Haku — Globalpartnersky");
+  useMeta("Cerca — Globalpartnersky");
   const search = useSearch();
   const [, nav] = useLocation();
   const sp = new URLSearchParams(search);
@@ -34,28 +34,28 @@ export default function SearchPage() {
     <>
       <section className="page-hero">
         <div className="container">
-          <span className="eyebrow"><SearchIcon size={15} aria-hidden="true" /> Haku</span>
-          <h1>Löydä vastaus.</h1>
+          <span className="eyebrow"><SearchIcon size={15} aria-hidden="true" /> Cerca</span>
+          <h1>Trova una risposta.</h1>
           <form className="hero-search" role="search" onSubmit={submit}>
             <SearchIcon size={18} aria-hidden="true" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Todellinen vuosikorko, luottojen yhdistäminen, lainaturva…" aria-label="Hae sivustolta" data-testid="input-site-search" autoFocus />
-            <button type="submit" data-testid="button-site-search">Hae</button>
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="TAEG, consolidamento dei crediti, assicurazione sul prestito…" aria-label="Cerca nel sito" data-testid="input-site-search" autoFocus />
+            <button type="submit" data-testid="button-site-search">Cerca</button>
           </form>
-          {prefix && <p className="meta-line">Aihealue:{prefix} <button type="button" className="chip-x" onClick={() => go({ prefix: '', page: 1 })}>poista</button></p>}
+          {prefix && <p className="meta-line">Argomento: {prefix} <button type="button" className="chip-x" onClick={() => go({ prefix: '', page: 1 })}>rimuovi</button></p>}
         </div>
       </section>
       <section className="section">
         <div className="container">
-          <div className="chips" role="group" aria-label="Sisällön tyyppi">
+          <div className="chips" role="group" aria-label="Tipo di contenuto">
             {KINDS.map((k) => (
               <button key={k || 'all'} type="button" className={`chip${kind === k ? ' is-on' : ''}`} aria-pressed={kind === k} onClick={() => go({ kind: k, page: 1 })} data-testid={`chip-kind-${k || 'all'}`}>
-                {k ? KIND_LABEL[k] : 'Kaikki'}
+                {k ? KIND_LABEL[k] : 'Tutti'}
               </button>
             ))}
           </div>
-          {list.data && <p className="count" data-testid="text-result-count">{list.data.total} {list.data.total === 1 ? 'hakutulos' : 'hakutulosta'}{term ? ` haulle ”${term}”` : ''}</p>}
+          {list.data && <p className="count" data-testid="text-result-count">{list.data.total} {list.data.total === 1 ? 'risultato' : 'risultati'}{term ? ` per “${term}”` : ''}</p>}
           {list.isLoading ? <Skel lines={6} /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
-            : (list.data?.items.length ?? 0) === 0 ? <Empty icon={<SearchIcon size={22} />} title="Ei hakutuloksia">Kokeile yleisempää hakutermiä tai tutustu palvelun muihin osioihin.</Empty>
+            : (list.data?.items.length ?? 0) === 0 ? <Empty icon={<SearchIcon size={22} />} title="Nessun risultato">Prova un termine di ricerca più generico oppure esplora le altre sezioni del servizio.</Empty>
             : <CardGrid items={list.data!.items} />}
           <Pager page={page} pages={list.data?.pages ?? 1} onPage={(n) => go({ page: n })} />
         </div>

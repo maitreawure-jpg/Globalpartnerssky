@@ -45,12 +45,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
         body: JSON.stringify({ ...(signingUp ? { name } : {}), email, password }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error || "Kirjautuminen epäonnistui. Yritä uudelleen.");
+      if (!response.ok) throw new Error(payload.error || "Accesso non riuscito. Riprova.");
       queryClient.clear();
       queryClient.setQueryData(getGetMeQueryKey(), payload as Profile);
       navigate(destination('/espace-client'));
     } catch (cause) {
-      setError(errMsg(cause, "Kirjautuminen epäonnistui. Yritä uudelleen."));
+      setError(errMsg(cause, "Accesso non riuscito. Riprova."));
     } finally {
       setBusy(false);
     }
@@ -61,51 +61,51 @@ export function AuthForm({ mode }: { mode: Mode }) {
       <aside className="auth-side">
         <Brand />
         <div>
-          <span className="eyebrow">Suojattu asiakastila</span>
-          <h1>{signingUp ? <>Valmistele hakemuksesi,<em>omaan tahtiisi</em>.</> : <>Löydä<em>hakemuksesi</em>.</>}</h1>
+          <span className="eyebrow">Area clienti sicura</span>
+          <h1>{signingUp ? <>Prepara la tua richiesta,<em>con i tuoi tempi</em>.</> : <>Ritrova<em>le tue richieste</em>.</>}</h1>
           <ul className="auth-points">
-            <li>Luonnos tallennettu, muokattavissa lähetykseen asti</li>
-            <li>Liitteet ladattu yksityiseen tilaan</li>
-            <li>Kirjallinen viestintä hakemustasi käsittelevän tiimin kanssa</li>
+            <li>Bozza salvata e modificabile fino all'invio</li>
+            <li>Allegati caricati in un'area privata</li>
+            <li>Comunicazioni scritte con il team che segue la tua richiesta</li>
           </ul>
         </div>
-        <p className="auth-fine">Käsitelty hakemus ei ole rahoitustarjous eikä lainasopimus. Luotto sitouttaa sinut ja se on maksettava takaisin.</p>
+        <p className="auth-fine">Una richiesta esaminata non è un'offerta né un contratto di credito. Il credito comporta un impegno e deve essere rimborsato.</p>
       </aside>
       <div className="auth-main">
         <form className="auth-card" onSubmit={submit} noValidate>
           <span className="auth-card-icon"><LockKeyhole size={22} aria-hidden="true" /></span>
-          <span className="eyebrow red">Globalpartnersky-asiakastila</span>
-          <h2>{signingUp ? "Luo tilini" : "Tervetuloa takaisin"}</h2>
-          <p className="auth-intro">{signingUp ? "Tili hakemuksesi valmistelua ja seurantaa varten." : "Kirjaudu sisään löytääksesi hakemuksesi ja viestisi."}</p>
+          <span className="eyebrow red">Area clienti Globalpartnersky</span>
+          <h2>{signingUp ? "Crea il tuo account" : "Bentornato"}</h2>
+          <p className="auth-intro">{signingUp ? "Un account per preparare e seguire la tua richiesta." : "Accedi per consultare le tue richieste e i tuoi messaggi."}</p>
           {signingUp && (
             <label className="auth-field">
-              <span>Koko nimi</span>
+              <span>Nome e cognome</span>
               <input autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} minLength={2} maxLength={120} required />
             </label>
           )}
           <label className="auth-field">
-            <span>Sähköpostiosoite</span>
+            <span>Indirizzo e-mail</span>
             <input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={254} required />
           </label>
           <label className="auth-field">
-            <span>Salasana</span>
+            <span>Password</span>
             <input type="password" autoComplete={signingUp ? 'new-password' : 'current-password'} value={password} onChange={(event) => setPassword(event.target.value)} minLength={signingUp ? 8 : 1} maxLength={128} required />
-            {signingUp && <small>Vähintään 8 merkkiä, sisältäen vähintään yhden kirjaimen ja numeron.</small>}
+            {signingUp && <small>Almeno 8 caratteri, con almeno una lettera e un numero.</small>}
           </label>
           {error && <p className="auth-error" role="alert">{error}</p>}
           <button className="button button-red auth-submit" type="submit" disabled={busy}>
-            {busy ? "Odota hetki…" : signingUp ? "Luo tilini" : "Kirjaudu sisään"} <ArrowRight size={17} aria-hidden="true" />
+            {busy ? "Attendi…" : signingUp ? "Crea il mio account" : "Accedi"} <ArrowRight size={17} aria-hidden="true" />
           </button>
           <p className="auth-switch">
-            {signingUp ? "Onko sinulla jo tili?" : "Eikö sinulla ole tiliä?"}{' '}
-            <Link href={signingUp ? '/sign-in' : '/sign-up'}>{signingUp ? "Kirjaudu sisään" : "Luo tili"}</Link>
+            {signingUp ? "Hai già un account?" : "Non hai un account?"}{' '}
+            <Link href={signingUp ? '/sign-in' : '/sign-up'}>{signingUp ? "Accedi" : "Crea un account"}</Link>
           </p>
-          <p className="auth-privacy"><ShieldCheck size={16} aria-hidden="true" /> Tunnuksesi on suojattu. Rekisteröitymisen yhteydessä ei lähetetä vahvistuskoodia.</p>
-          {signingUp && <p className="auth-recovery">Koska sähköpostivahvistusta ei ole, syötettyä osoitetta ei tarkisteta. Käytä osoitetta, joka on hallinnassasi.</p>}
+          <p className="auth-privacy"><ShieldCheck size={16} aria-hidden="true" /> Le tue credenziali sono protette. Durante la registrazione non viene inviato alcun codice di verifica.</p>
+          {signingUp && <p className="auth-recovery">Poiché non è prevista la verifica dell'e-mail, l'indirizzo inserito non verrà controllato. Usa un indirizzo a cui hai accesso.</p>}
           {!signingUp && (
-            <p className="auth-legacy">Oliko sinulla aiempi tili?<Link href="/migration-compte">Siirrä tilini ja säilytä hakemukseni</Link></p>
+            <p className="auth-legacy">Avevi già un account?<Link href="/migration-compte">Migra il tuo account e conserva le richieste</Link></p>
           )}
-          {!signingUp && <p className="auth-recovery">Unohditko salasanasi? Ota yhteyttä Globalpartnerskyn tiimiin pääsyn palauttamiseksi.</p>}
+          {!signingUp && <p className="auth-recovery">Hai dimenticato la password? Contatta il team Globalpartnersky per recuperare l'accesso.</p>}
         </form>
       </div>
     </div>
@@ -131,12 +131,12 @@ export function PasswordUpgradeForm() {
         body: JSON.stringify({ password }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error || "Siirto epäonnistui. Yritä uudelleen.");
+      if (!response.ok) throw new Error(payload.error || "Migrazione non riuscita. Riprova.");
       queryClient.clear();
       queryClient.setQueryData(getGetMeQueryKey(), payload as Profile);
       navigate(payload.role === 'client' ? '/espace-client' : '/equipe');
     } catch (cause) {
-      setError(errMsg(cause, "Siirto epäonnistui. Yritä uudelleen."));
+      setError(errMsg(cause, "Migrazione non riuscita. Riprova."));
     } finally {
       setBusy(false);
     }
@@ -145,17 +145,17 @@ export function PasswordUpgradeForm() {
   return (
     <form className="auth-card" onSubmit={submit}>
       <span className="auth-card-icon"><ShieldCheck size={22} aria-hidden="true" /></span>
-      <span className="eyebrow red">Suojattu siirto</span>
-      <h2>Säilytä hakemuksesi</h2>
-      <p className="auth-intro">Vanhalla tililläsi on yhteys. Valitse Globalpartnersky-salasana: profiilisi, tiimiroolisi ja niihin liittyvät hakemukset pysyvät ennallaan.</p>
+      <span className="eyebrow red">Migrazione sicura</span>
+      <h2>Conserva le tue richieste</h2>
+      <p className="auth-intro">Il tuo vecchio account è collegato. Scegli una password Globalpartnersky: il profilo, il ruolo nel team e le richieste associate resteranno invariati.</p>
       <label className="auth-field">
-        <span>Uusi salasana</span>
+        <span>Nuova password</span>
         <input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={8} maxLength={128} required />
-        <small>Vähintään 8 merkkiä, sisältäen vähintään yhden kirjaimen ja numeron.</small>
+        <small>Almeno 8 caratteri, con almeno una lettera e un numero.</small>
       </label>
       {error && <p className="auth-error" role="alert">{error}</p>}
       <button className="button button-red auth-submit" type="submit" disabled={busy}>
-        {busy ? "Siirto käynnissä…" : "Aktivoi Globalpartnersky-tilini"} <ArrowRight size={17} aria-hidden="true" />
+        {busy ? "Migrazione in corso…" : "Attiva il mio account Globalpartnersky"} <ArrowRight size={17} aria-hidden="true" />
       </button>
     </form>
   );

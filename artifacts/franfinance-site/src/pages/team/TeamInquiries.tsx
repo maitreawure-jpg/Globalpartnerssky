@@ -9,11 +9,11 @@ import { TeamShell } from '@/pages/team/TeamShell';
 import { fmtDateTime, errMsg } from '@/lib/format';
 import { useMeta } from '@/lib/meta';
 
-const KIND: Record<string, string> = { contact: "Yhteystiedot", callback: "Takaisinsoitto", complaint: "Reklamaatio", unsubscribe: "Peruuta tilaus", insurance: "Vakuutus", cashback: "Vanha ohjelma" };
-const ST: Record<InquiryStatus, string> = { new: "Uusi", processing: "Käsittelyssä", done: "Käsitelty" };
+const KIND: Record<string, string> = { contact: "Contatti", callback: "Richiamata", complaint: "Reclamo", unsubscribe: "Disiscrizione", insurance: "Assicurazione", cashback: "Programma precedente" };
+const ST: Record<InquiryStatus, string> = { new: "Nuova", processing: "In corso", done: "Completata" };
 
 export default function TeamInquiries() {
-  useMeta("Tiimi · Saapuvat pyynnöt — Globalpartnersky");
+  useMeta("Team · Messaggi in arrivo — Globalpartnersky");
   return <Protected level="staff">{(me) => <Queue me={me} />}</Protected>;
 }
 
@@ -32,22 +32,22 @@ function Queue({ me }: { me: Profile }) {
   });
 
   return (
-    <TeamShell me={me} title="Saapuvat hakemukset" sub="Yhteydenotot, takaisinsoitot, reklamaatiot, peruutukset ja vakuutuskyselyt, jotka on vastaanotettu sivuston kautta.">
+    <TeamShell me={me} title="Messaggi in arrivo" sub="Messaggi di contatto, richieste di richiamata, reclami, disiscrizioni e domande assicurative ricevuti tramite il sito.">
       <div className="toolbar">
-        <div className="chips" role="group" aria-label="Tila">
+        <div className="chips" role="group" aria-label="Stato">
           {(['new', 'processing', 'done'] as InquiryStatus[]).map((s) => (
             <button key={s} type="button" className={`chip${st === s ? ' is-on' : ''}`} aria-pressed={st === s} onClick={() => setSt(s)} data-testid={`chip-inquiry-${s}`}>{ST[s]} <b>{count(s)}</b></button>
           ))}
-          <button type="button" className={`chip${st === '' ? ' is-on' : ''}`} onClick={() => setSt('')} data-testid="chip-inquiry-all">Kaikki<b>{all.length}</b></button>
+          <button type="button" className={`chip${st === '' ? ' is-on' : ''}`} onClick={() => setSt('')} data-testid="chip-inquiry-all">Tutte<b>{all.length}</b></button>
         </div>
-        <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Tyyppi" data-testid="select-inquiry-kind">
-          <option value="">Kaikki tyypit</option>
+        <select value={kind} onChange={(e) => setKind(e.target.value)} aria-label="Tipo" data-testid="select-inquiry-kind">
+          <option value="">Tutti i tipi</option>
           {Object.entries(KIND).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
         </select>
       </div>
       {upd.isError && <p className="form-error" role="alert">{errMsg(upd.error)}</p>}
       {list.isLoading ? <Skel lines={6} tall /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
-        : items.length === 0 ? <Empty icon={<Inbox size={22} />} title="Tyhjä jono">Ei hakemuksia näillä suodattimilla.</Empty>
+        : items.length === 0 ? <Empty icon={<Inbox size={22} />} title="Coda vuota">Nessun messaggio corrisponde a questi filtri.</Empty>
         : (
           <ul className="inq-list">
             {items.map((i) => (
@@ -60,8 +60,8 @@ function Queue({ me }: { me: Profile }) {
                 <strong>{i.name}</strong>
                 <p className="inq-contact"><Mail size={13} /> <a href={`mailto:${i.email}`}>{i.email}</a>{i.phone && <><Phone size={13} /> <a href={`tel:${i.phone}`}>{i.phone}</a></>}</p>
                 <p className="inq-msg">{i.message}</p>
-                <Link href={`/equipe/messages/${i.id}`} className="mini-link strong" data-testid={`link-inquiry-thread-${i.id}`}>Avaa keskustelu</Link>
-                <div className="seg" role="group" aria-label="Muuta tilaa">
+                <Link href={`/equipe/messages/${i.id}`} className="mini-link strong" data-testid={`link-inquiry-thread-${i.id}`}>Apri conversazione</Link>
+                <div className="seg" role="group" aria-label="Modifica stato">
                   {(['new', 'processing', 'done'] as InquiryStatus[]).map((s) => (
                     <button key={s} type="button" className={i.status === s ? 'is-on' : ''} aria-pressed={i.status === s} disabled={upd.isPending || i.status === s}
                       onClick={() => change(i.id, s)} data-testid={`button-inquiry-${i.id}-${s}`}>{ST[s]}</button>

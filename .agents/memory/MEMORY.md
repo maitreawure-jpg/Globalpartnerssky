@@ -1,4 +1,3 @@
-- [Identité et parcours public](product-identity.md) — vitrine finnoise publique; demandes authentifiées, dossiers Neon et conversations client-équipe dans l’application.
+- [Identité et parcours public](product-identity.md) — site public en italien; demandes authentifiées, dossiers Neon et conversations client-équipe dans l’application.
 - [Fiabilité des envois](request-reliability.md) — les reprises utilisent la même clé afin d’éviter les dossiers ou demandes en double.
 - [Transition d’authentification](auth-transition.md) — comptes locaux Neon; pont Clerk conservé pour migration et activation d’administrateur vérifiée.
-- [Version finnoise](finnish-edition.md) — traduire l’interface sans convertir les références juridiques françaises en droit finlandais.

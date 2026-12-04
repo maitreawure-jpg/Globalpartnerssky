@@ -15,11 +15,11 @@ const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
 const ACCEPT = '.pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png';
 
 function formatSize(size: number): string {
-  return size >= 1024 * 1024 ? `${(size / (1024 * 1024)).toFixed(1)} Mt` : `${Math.ceil(size / 1024)} kt`;
+  return size >= 1024 * 1024 ? `${(size / (1024 * 1024)).toFixed(1)} MB` : `${Math.ceil(size / 1024)} KB`;
 }
 
 function errorText(error: unknown): string {
-  return error instanceof Error ? error.message : 'Lähetys ei onnistunut. Yritä uudelleen.';
+  return error instanceof Error ? error.message : 'Invio non riuscito. Riprova.';
 }
 
 function validName(value: string): boolean {
@@ -27,7 +27,7 @@ function validName(value: string): boolean {
 }
 
 export default function PublicIntake() {
-  useMeta('Lähetä tietosi — Globalpartnersky', 'Lähetä nimesi ja asiakirjasi Globalpartnerskylle.');
+  useMeta('Invia i tuoi documenti — Globalpartnersky', 'Invia il tuo nome e i documenti a Globalpartnersky.');
   const [, navigate] = useLocation();
   const submissionKey = useRef(crypto.randomUUID());
   const completedByFile = useRef(new Map<string, string>());
@@ -42,12 +42,12 @@ export default function PublicIntake() {
     if (!selected) return;
     const next = Array.from(selected);
     if (next.length > MAX_FILES) {
-      setError('Voit liittää enintään viisi tiedostoa.');
+      setError('Puoi allegare al massimo cinque file.');
       return;
     }
     const bad = next.find((file) => !ALLOWED_TYPES.includes(file.type) || file.size <= 0 || file.size > MAX_SIZE);
     if (bad) {
-      setError('Valitse PDF-, JPG- tai PNG-tiedosto, jonka koko on enintään 10 Mt.');
+      setError('Seleziona un file PDF, JPG o PNG di dimensioni non superiori a 10 MB.');
       return;
     }
     setError('');
@@ -58,11 +58,11 @@ export default function PublicIntake() {
     event.preventDefault();
     setError('');
     if (!validName(firstName) || !validName(lastName)) {
-      setError('Tarkista etu- ja sukunimi. Käytä kirjaimia tai numeroita.');
+      setError('Controlla nome e cognome. Usa lettere o numeri.');
       return;
     }
     if (files.length < 1) {
-      setError('Liitä vähintään yksi tiedosto');
+      setError('Allega almeno un file.');
       return;
     }
     setPending(true);
@@ -87,7 +87,7 @@ export default function PublicIntake() {
           headers: { 'Content-Type': file.type },
           body: file,
         });
-        if (!upload.ok) throw new Error('Tiedoston siirto epäonnistui. Tarkista yhteytesi ja yritä uudelleen.');
+        if (!upload.ok) throw new Error('Caricamento del file non riuscito. Controlla la connessione e riprova.');
         await completePublicIntakeUpload(requested.id);
         completedByFile.current.set(key, requested.id);
       }
@@ -107,26 +107,26 @@ export default function PublicIntake() {
   return (
     <main className="public-intake-page">
       <div className="container public-intake-wrap">
-        <Link href="/" className="public-intake-back"><ArrowLeft size={16} /> Takaisin etusivulle</Link>
+        <Link href="/" className="public-intake-back"><ArrowLeft size={16} /> Torna alla home</Link>
         <section className="public-intake-card">
           
           <form onSubmit={submit} noValidate className="public-intake-form">
             <div className="public-intake-fields">
               <label className="f" htmlFor="public-first-name">
-                Etunimi
+                Nome
                 <input id="public-first-name" name="firstName" value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" maxLength={80} required />
               </label>
               <label className="f" htmlFor="public-last-name">
-                Sukunimi
+                Cognome
                 <input id="public-last-name" name="lastName" value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" maxLength={80} required />
               </label>
             </div>
             <div className="public-intake-file-block">
-              <label className="public-intake-file-label" htmlFor="public-files">Liitä asiakirjat (PDF, JPG tai PNG)</label>
+              <label className="public-intake-file-label" htmlFor="public-files">Allega i documenti (PDF, JPG o PNG)</label>
               
               <label className="public-intake-file-picker" htmlFor="public-files">
                 <Upload size={20} />
-                <span>Valitse tiedostot</span>
+                <span>Seleziona i file</span>
                 <input id="public-files" type="file" accept={ACCEPT} multiple onChange={(e) => chooseFiles(e.currentTarget.files)} />
               </label>
               {files.length > 0 && (
@@ -135,16 +135,16 @@ export default function PublicIntake() {
                     <li key={`${file.name}-${file.lastModified}-${index}`}>
                       <FileText size={17} />
                       <span>{file.name}<small>{formatSize(file.size)}</small></span>
-                      <button type="button" aria-label={`Poista ${file.name}`} onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}><X size={16} /></button>
+                      <button type="button" aria-label={`Rimuovi ${file.name}`} onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}><X size={16} /></button>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
-            <p className="public-intake-privacy">Älä liitä pankkitunnuksia, salasanoja tai henkilötunnusta.</p>
+            <p className="public-intake-privacy">Non allegare credenziali bancarie, password o codici identificativi personali.</p>
             {error && <p className="form-error" role="alert" aria-live="polite">{error}</p>}
             <button className="button button-red public-intake-submit" type="submit" disabled={pending}>
-              {pending ? <><Loader2 size={17} className="spin" /> Lähetetään...</> : <>Lähetä tiedot<ArrowRight size={17} /></>}
+              {pending ? <><Loader2 size={17} className="spin" /> Invio in corso...</> : <>Invia i documenti<ArrowRight size={17} /></>}
             </button>
           </form>
         </section>

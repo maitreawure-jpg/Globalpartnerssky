@@ -9,24 +9,24 @@ import { useMeta } from '@/lib/meta';
 
 const CONF: Record<'contact' | 'callback' | 'complaint' | 'unsubscribe', { eyebrow: string; title: string; intro: string; Icon: typeof PhoneCall; points: string[] }> = {
   contact: {
-    eyebrow: "Ota yhteyttä", title: "Kysyttävää? Kirjoita meille.", Icon: MessageSquareText,
-    intro: "Lähetä yleinen kysymys tai kerro, millaista rahoitusta koskevaa tietoa etsit. Älä sisällytä pankkitunnuksia tai muita salaisia tietoja.",
-    points: ["Viesti tallennetaan asiakastilillesi", "Valtuutettu tiimi vastaa samassa keskustelussa", "Älä lähetä tunnuksia tai pankkiyhteystietoja"],
+    eyebrow: "Contatti", title: "Hai una domanda? Scrivici.", Icon: MessageSquareText,
+    intro: "Invia una domanda generale o spiegaci quali informazioni sul credito stai cercando. Non includere credenziali bancarie o altri dati riservati.",
+    points: ["Il messaggio viene salvato nell'area clienti", "Il team autorizzato risponde nella stessa conversazione", "Non inviare credenziali o dati bancari"],
   },
   callback: {
-    eyebrow: "Pyydä takaisinsoittoa", title: "Pyydä takaisinsoittoa.", Icon: PhoneCall,
-    intro: "Jätä numerosi ja ajat, jolloin olet tavoitettavissa. Tiimin jäsen voi ottaa sinuun yhteyttä pyyntösi käsittelyn yhteydessä.",
-    points: ["Takaisinsoitto ei ole välitön eikä automaattinen", "Ilmoita ajat, jolloin olet tavoitettavissa", "Puhelu ei ole luottopäätös"],
+    eyebrow: "Richiedi una richiamata", title: "Richiedi di essere richiamato.", Icon: PhoneCall,
+    intro: "Lascia il tuo numero e indica quando sei disponibile. Un membro del team potrebbe contattarti durante la gestione della richiesta.",
+    points: ["La richiamata non è immediata né automatica", "Indica gli orari in cui sei disponibile", "La telefonata non costituisce una decisione sul credito"],
   },
   complaint: {
-    eyebrow: "Reklamaatiot", title: "Ilmoita erimielisyydestä tai ongelmasta.", Icon: Scale,
-    intro: "Kuvaile tilanne asiallisesti ja liitä mukaan hakemuksesi viitenumero, jos sinulla on sellainen. Tiimi rekisteröi ja seuraa reklamaatiotasi erillisessä jonossa.",
-    points: ["Viitenumero annetaan heti rekisteröinnin yhteydessä", "Mainitse päivämäärät ja hakemuksen viitenumero", "Sisäinen seuranta käsittelyn päättymiseen asti"],
+    eyebrow: "Reclami", title: "Segnala un problema o una controversia.", Icon: Scale,
+    intro: "Descrivi la situazione in modo chiaro e includi il numero di riferimento della richiesta, se disponibile. Il team registrerà e seguirà il reclamo in una coda separata.",
+    points: ["Il numero di riferimento viene assegnato al momento della registrazione", "Indica le date e il riferimento della richiesta", "Il team seguirà il caso fino alla conclusione"],
   },
   unsubscribe: {
-    eyebrow: "Peruuta tilaus", title: "Lopeta viestien vastaanottaminen.", Icon: MailX,
-    intro: "Ilmoita kyseinen sähköpostiosoite. Peruutuspyyntösi kirjataan ja käsitellään tiimin toimesta; tämä ei poista vireillä olevaa luottohakemusta, jota voit hallinnoida asiakaspalvelusi kautta.",
-    points: ["Pyyntö rekisteröity viitenumerolla", "Tiimin manuaalinen käsittely", "Hakemuksesi pysyvät nähtävissä"],
+    eyebrow: "Annulla l'iscrizione", title: "Smetti di ricevere messaggi.", Icon: MailX,
+    intro: "Indica l'indirizzo e-mail interessato. La richiesta di disiscrizione verrà registrata e gestita dal team; non elimina eventuali richieste di credito in corso, che puoi gestire tramite l'assistenza clienti.",
+    points: ["La richiesta viene registrata con un numero di riferimento", "Gestione manuale da parte del team", "Le tue richieste restano visibili"],
   },
 };
 
@@ -49,19 +49,19 @@ export default function InquiryPage({ kind }: { kind: keyof typeof CONF }) {
       <section className="section">
         <div className="container two-col">
           <div>
-            <Protected gateTitle="Kirjaudu ennen viestin lähettämistä" gateText="Kirjaudu sisään tai luo tili. Viestisi tallennetaan asiakastilillesi, josta voit jatkaa keskustelua tiimin kanssa.">
+            <Protected gateTitle="Accedi prima di inviare un messaggio" gateText="Accedi o crea un account. Il messaggio verrà salvato nell'area clienti, dove potrai continuare la conversazione con il team.">
               {(me) => <InquiryForm kind={kind as InquiryInputKind} profile={me} />}
             </Protected>
           </div>
           <aside className="side-stack">
             <div className="side-card">
-              <h3>Mitä seuraavaksi tapahtuu</h3>
+              <h3>Cosa succede dopo</h3>
               <ul className="ticks">{c.points.map((p, i) => <li key={p}>{[<ShieldCheck key="a" size={17} />, <Clock3 key="b" size={17} />, <FileText key="c" size={17} />][i]}{p}</li>)}</ul>
             </div>
             <div className="side-card navy-card">
-              <h3>Onko sinulla rahoitustarpeita?</h3>
-              <p>Kirjaudu sisään, jotta hakemus ja myöhempi viestintä tallentuvat turvallisesti tilillesi.</p>
-              <Link href="/demande-credit" className="button button-red sm">Hae nyt</Link>
+              <h3>Hai bisogno di informazioni sul credito?</h3>
+              <p>Accedi affinché la richiesta e le comunicazioni successive vengano salvate in modo sicuro nel tuo account.</p>
+              <Link href="/demande-credit" className="button button-red sm">Fai una richiesta</Link>
             </div>
             {page.data && page.data.sections.length > 0 && (
               <div className="side-card">

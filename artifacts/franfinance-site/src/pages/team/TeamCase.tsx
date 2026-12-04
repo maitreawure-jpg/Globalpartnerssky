@@ -15,7 +15,7 @@ import { useMeta } from '@/lib/meta';
 import NotFound from '@/pages/not-found';
 
 export default function TeamCase() {
-  useMeta("Tiimi · Hakemus — Globalpartnersky");
+  useMeta("Team · Richiesta — Globalpartnersky");
   return <Protected level="staff">{(me) => <View me={me} />}</Protected>;
 }
 
@@ -31,10 +31,10 @@ function View({ me }: { me: Profile }) {
   const cur = q.data?.application.status;
   useEffect(() => { if (cur) setNext(cur); }, [cur]);
 
-  if (q.isLoading) return <TeamShell me={me} title="Hakemus"><Skel lines={8} tall /></TeamShell>;
+  if (q.isLoading) return <TeamShell me={me} title="Richiesta"><Skel lines={8} tall /></TeamShell>;
   if (q.isError) {
     if (errStatus(q.error) === 404) return <NotFound />;
-    return <TeamShell me={me} title="Hakemus"><ErrorState error={q.error} onRetry={() => q.refetch()} /></TeamShell>;
+    return <TeamShell me={me} title="Richiesta"><ErrorState error={q.error} onRetry={() => q.refetch()} /></TeamShell>;
   }
   const d = q.data!;
   const a = d.application;
@@ -49,70 +49,70 @@ function View({ me }: { me: Profile }) {
   };
 
   return (
-    <TeamShell me={me} title={a.applicantName || `${a.firstName} ${a.lastName ?? ''}`.trim()} sub={`${a.reference} · ${a.product} · ${eur.format(a.amount)}${a.months ? ` / ${a.months} kuukautta` : ''}`}
-      actions={<Link href="/equipe" className="btn-line"><ArrowLeft size={15} /> Kaikki hakemukset</Link>}>
+    <TeamShell me={me} title={a.applicantName || `${a.firstName} ${a.lastName ?? ''}`.trim()} sub={`${a.reference} · ${a.product} · ${eur.format(a.amount)}${a.months ? ` / ${a.months} mesi` : ''}`}
+      actions={<Link href="/equipe" className="btn-line"><ArrowLeft size={15} /> Tutte le richieste</Link>}>
       <div className="case-grid team-case">
         <div className="case-col">
           <article className="panel decision">
-            <div className="panel-head"><h2>Päätös ja tila</h2><StatusBadge status={a.status} /></div>
+            <div className="panel-head"><h2>Decisione e stato</h2><StatusBadge status={a.status} /></div>
             {a.status === 'draft' ? (
-              <p className="fine">Asiakkaan luonnos, jota ei ole lähetetty: ei vielä tarkasteltavana.</p>
+              <p className="fine">Bozza del cliente non ancora inviata: non è ancora in fase di valutazione.</p>
             ) : (
               <>
                 <div className="form-row">
-                  <label className="f"><span>Uusi tila</span>
+                  <label className="f"><span>Nuovo stato</span>
                     <select value={next} onChange={(e) => setNext(e.target.value as ApplicationStatus)} data-testid="select-new-status">
                       {statusOptions.map((s) => <option key={s} value={s}>{STATUS[s].label}</option>)}
                     </select>
                   </label>
-                  <label className="f"><span>Syy (näkyy historiassa)</span>
-                    <input value={reason} maxLength={1000} onChange={(e) => setReason(e.target.value)} placeholder="Esim. puuttuvat palkkakuitit" data-testid="input-status-reason" />
+                  <label className="f"><span>Motivo (visibile nella cronologia)</span>
+                    <input value={reason} maxLength={1000} onChange={(e) => setReason(e.target.value)} placeholder="Ad esempio, buste paga mancanti" data-testid="input-status-reason" />
                   </label>
                 </div>
                 {next === 'approved' && (
-                  <div className="notice warn"><AlertTriangle size={18} /><p><b>« Myönteinen lausunto »</b> tarkoittaa, että tiimi on katsonut hakemuksen hyväksyttäväksi. Se ei ole luottosopimus tai sitoumus rahoituksesta; varoja ei makseta.</p></div>
+                  <div className="notice warn"><AlertTriangle size={18} /><p><b>“Valutazione positiva”</b> significa che il team ritiene la richiesta accettabile. Non è un contratto di credito né un impegno a finanziare; non viene erogata alcuna somma.</p></div>
                 )}
                 <div className="row-actions">
                   <button type="button" className="button button-red sm" onClick={apply} disabled={upd.isPending || !next || next === a.status} data-testid="button-apply-status">
-                    {upd.isPending ? "Päivitetään…" : "Päivitä tila"}
+                    {upd.isPending ? "Aggiornamento…" : "Aggiorna lo stato"}
                   </button>
-                  {done && <span className="saved" role="status"><Check size={16} /> Tila päivitetty</span>}
+                  {done && <span className="saved" role="status"><Check size={16} /> Stato aggiornato</span>}
                 </div>
                 {upd.isError && <p className="form-error" role="alert">{errMsg(upd.error)}</p>}
               </>
             )}
           </article>
           <article className="panel">
-            <h2>Viestintä ja sisäiset muistiinpanot</h2>
+            <h2>Messaggi e note interne</h2>
             <Messages appId={a.id} messages={d.messages} staff canWrite />
           </article>
         </div>
         <div className="case-col">
           <article className="panel">
-            <h2>Ilmoitettu profiili</h2>
+            <h2>Profilo dichiarato</h2>
             <dl className="kv">
-              <div><dt>Sähköposti</dt><dd>{a.email}</dd></div>
-              <div><dt>Puhelin</dt><dd>{a.phone}</dd></div>
-              <div><dt>Kuukausitulot</dt><dd>{eur.format(a.income)}</dd></div>
-              <div><dt>Kuukausikulut</dt><dd>{a.charges == null ? 'Ei ilmoitettu tässä lomakkeessa' : eur.format(a.charges)}</dd></div>
-              <div><dt>Kulut / tulot</dt><dd>{ratio === null ? '—' : `${ratio.toFixed(1).replace('.', ',')} %`}</dd></div>
-              <div><dt>Tilanne</dt><dd>{a.employment}</dd></div>
-              <div><dt>Asuminen</dt><dd>{a.housing || 'Ei ilmoitettu tässä lomakkeessa'}</dd></div>
-              {a.months != null && <div><dt>Kesto</dt><dd>{a.months} kuukautta</dd></div>}
-              {a.loanType && <div><dt>Lainatyyppi</dt><dd>{a.loanType === 'personal' ? 'Henkilökohtainen laina' : 'Yrityslaina'}</dd></div>}
-              {a.jobTitle && <div><dt>Ammatti</dt><dd>{a.jobTitle}</dd></div>}
-              {a.location && <div><dt>Paikkakunta</dt><dd>{a.location}</dd></div>}
-              {a.salaryMethod && <div><dt>Palkanmaksutapa</dt><dd>{a.salaryMethod === 'bank_transfer' ? 'Pankkisiirto' : 'Muu maksutapa'}</dd></div>}
-              <div><dt>Luotu</dt><dd>{fmtDateTime(a.createdAt)}</dd></div>
-              <div><dt>Päivitetty</dt><dd>{fmtDateTime(a.updatedAt)}</dd></div>
+              <div><dt>E-mail</dt><dd>{a.email}</dd></div>
+              <div><dt>Telefono</dt><dd>{a.phone}</dd></div>
+              <div><dt>Reddito mensile</dt><dd>{eur.format(a.income)}</dd></div>
+              <div><dt>Spese mensili</dt><dd>{a.charges == null ? 'Non indicate nel modulo' : eur.format(a.charges)}</dd></div>
+              <div><dt>Spese / reddito</dt><dd>{ratio === null ? '—' : `${ratio.toFixed(1).replace('.', ',')} %`}</dd></div>
+              <div><dt>Situazione lavorativa</dt><dd>{a.employment}</dd></div>
+              <div><dt>Abitazione</dt><dd>{a.housing || 'Non indicata nel modulo'}</dd></div>
+              {a.months != null && <div><dt>Durata</dt><dd>{a.months} mesi</dd></div>}
+              {a.loanType && <div><dt>Tipo di prestito</dt><dd>{a.loanType === 'personal' ? 'Prestito personale' : 'Prestito aziendale'}</dd></div>}
+              {a.jobTitle && <div><dt>Professione</dt><dd>{a.jobTitle}</dd></div>}
+              {a.location && <div><dt>Località</dt><dd>{a.location}</dd></div>}
+              {a.salaryMethod && <div><dt>Metodo di accredito dello stipendio</dt><dd>{a.salaryMethod === 'bank_transfer' ? 'Bonifico bancario' : 'Altro metodo'}</dd></div>}
+              <div><dt>Creata</dt><dd>{fmtDateTime(a.createdAt)}</dd></div>
+              <div><dt>Aggiornata</dt><dd>{fmtDateTime(a.updatedAt)}</dd></div>
             </dl>
           </article>
           <article className="panel">
-            <h2>Liitteet</h2>
+            <h2>Allegati</h2>
             <Documents appId={a.id} documents={d.documents} canUpload={false} canDelete />
           </article>
           <article className="panel">
-            <h2>Historia</h2>
+            <h2>Cronologia</h2>
             <Timeline events={d.events} />
           </article>
         </div>

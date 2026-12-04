@@ -1,6 +1,6 @@
 # KL-FINANCE
 
-Site de financement en finnois, avec comptes clients, demandes de crédit et espace équipe.
+Site d’information financière en italien, avec comptes clients, demandes de crédit et espace équipe.
 
 ## Run & Operate
 

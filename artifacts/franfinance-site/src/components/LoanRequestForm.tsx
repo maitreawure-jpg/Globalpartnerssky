@@ -21,24 +21,24 @@ const amount = (maximum: number, message: string) => z.string().refine(
   message,
 );
 const loanDraftSchema = z.object({
-  loanType: choice(['personal', 'business'], 'Valitse lainatyyppi.'),
-  employmentType: choice(['private_sector', 'public_sector', 'self_employed'], 'Valitse työtilanteesi.'),
-  name: z.string().trim().min(2, 'Anna nimesi.').max(120, 'Nimi on liian pitkä.'),
+  loanType: choice(['personal', 'business'], 'Seleziona il tipo di prestito.'),
+  employmentType: choice(['private_sector', 'public_sector', 'self_employed'], 'Seleziona la tua situazione lavorativa.'),
+  name: z.string().trim().min(2, 'Inserisci il tuo nome.').max(120, 'Il nome è troppo lungo.'),
   phone: z.string().trim()
-    .regex(/^[+\d(). -]{8,25}$/, 'Tarkista puhelinnumerosi.')
-    .refine((value) => { const digits = value.replace(/\D/g, ''); return digits.length >= 8 && digits.length <= 15; }, 'Tarkista puhelinnumerosi.'),
-  email: z.string().trim().max(254, 'Sähköpostiosoite on liian pitkä.')
-    .refine((value) => !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), 'Tarkista sähköpostiosoitteesi.'),
-  jobTitle: z.string().max(100, 'Enintään 100 merkkiä.'),
-  loanAmount: amount(200000, 'Anna summa väliltä 1–200 000 €.'),
-  salaryAmount: amount(1000000, 'Anna kuukausittainen nettotulosi euroina.'),
-  location: choice(locations, 'Valitse paikkakunta.'),
+    .regex(/^[+\d(). -]{8,25}$/, 'Controlla il numero di telefono.')
+    .refine((value) => { const digits = value.replace(/\D/g, ''); return digits.length >= 8 && digits.length <= 15; }, 'Controlla il numero di telefono.'),
+  email: z.string().trim().max(254, 'L’indirizzo e-mail è troppo lungo.')
+    .refine((value) => !value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), 'Controlla il tuo indirizzo e-mail.'),
+  jobTitle: z.string().max(100, 'Massimo 100 caratteri.'),
+  loanAmount: amount(200000, 'Inserisci un importo compreso tra 1 e 200.000 €.'),
+  salaryAmount: amount(1000000, 'Inserisci il tuo reddito netto mensile in euro.'),
+  location: choice(locations, 'Seleziona la località.'),
   otherLocation: z.string(),
-  salaryMethod: choice(['bank_transfer', 'other'], 'Valitse palkanmaksutapa.'),
-  consent: z.boolean().refine(Boolean, 'Hyväksyntä vaaditaan hakemuksen käsittelyyn.'),
+  salaryMethod: choice(['bank_transfer', 'other'], 'Seleziona il metodo di accredito dello stipendio.'),
+  consent: z.boolean().refine(Boolean, 'È necessario prestare il consenso per elaborare la richiesta.'),
 }).superRefine((values, context) => {
   if (values.location === 'Muu kunta' && values.otherLocation.trim().length < 2) {
-    context.addIssue({ code: z.ZodIssueCode.custom, path: ['otherLocation'], message: 'Ilmoita paikkakuntasi.' });
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ['otherLocation'], message: 'Inserisci la tua località.' });
   }
 });
 
@@ -116,54 +116,54 @@ export function LoanRequestForm({ initialValues }: { initialValues?: Pick<Draft,
   return (
     <div className="loan-form-card">
       <header className="loan-form-heading">
-        <span className="loan-form-step">Lainapyyntö <span aria-hidden="true">/</span> 01</span>
-        <h2>Hakemuksesi alkaa tästä.</h2>
-        <p className="loan-form-lead">Täytä hakemus rauhassa. Tiimimme käsittelee pyyntösi.</p>
+        <span className="loan-form-step">Richiesta di prestito <span aria-hidden="true">/</span> 01</span>
+        <h2>Inizia qui la tua richiesta.</h2>
+        <p className="loan-form-lead">Compila il modulo con calma. Il nostro team esaminerà la tua richiesta.</p>
       </header>
       <Form {...form}>
       <form className="loan-form-fields" onSubmit={form.handleSubmit(submit)} noValidate data-testid="form-loan-request">
       <div className="loan-form-grid">
-        <SelectField control={form.control} name="loanType" id="loanType" label="Lainatyyppi" required options={[
-          ['personal', 'Henkilökohtainen laina'], ['business', 'Yrityslaina'],
+        <SelectField control={form.control} name="loanType" id="loanType" label="Tipo di prestito" required options={[
+          ['personal', 'Prestito personale'], ['business', 'Prestito aziendale'],
         ]} />
-        <SelectField control={form.control} name="employmentType" id="employmentType" label="Työtilanne" required options={[
-          ['private_sector', 'Yksityinen sektori'], ['public_sector', 'Julkinen sektori'], ['self_employed', 'Yrittäjä / freelancer'],
+        <SelectField control={form.control} name="employmentType" id="employmentType" label="Situazione lavorativa" required options={[
+          ['private_sector', 'Settore privato'], ['public_sector', 'Settore pubblico'], ['self_employed', 'Lavoratore autonomo / freelance'],
         ]} />
-        <TextField control={form.control} name="name" id="name" label="Nimi" required autoComplete="name" />
-        <TextField control={form.control} name="phone" id="phone" label="Puhelinnumero" required type="tel" autoComplete="tel" placeholder="+358…" />
-        <TextField control={form.control} name="email" id="email" label="Sähköpostiosoite" type="email" autoComplete="email" />
-        <TextField control={form.control} name="jobTitle" id="jobTitle" label="Ammatti tai tehtävänimike" autoComplete="organization-title" />
-        <TextField control={form.control} name="loanAmount" id="loanAmount" label="Haettava summa (€)" required type="number" inputMode="numeric" min={1} max={200000} />
-        <TextField control={form.control} name="salaryAmount" id="salaryAmount" label="Nettotulot kuukaudessa (€)" required type="number" inputMode="numeric" min={1} max={1000000} />
-        <SelectField control={form.control} name="location" id="location" label="Paikkakunta" required options={locations.map((city) => [city, city])} />
-        <SelectField control={form.control} name="salaryMethod" id="salaryMethod" label="Palkanmaksutapa" required options={[
-          ['bank_transfer', 'Pankkisiirto'], ['other', 'Muu maksutapa'],
+        <TextField control={form.control} name="name" id="name" label="Nome e cognome" required autoComplete="name" />
+        <TextField control={form.control} name="phone" id="phone" label="Numero di telefono" required type="tel" autoComplete="tel" placeholder="+39…" />
+        <TextField control={form.control} name="email" id="email" label="Indirizzo e-mail" type="email" autoComplete="email" />
+        <TextField control={form.control} name="jobTitle" id="jobTitle" label="Professione o qualifica" autoComplete="organization-title" />
+        <TextField control={form.control} name="loanAmount" id="loanAmount" label="Importo richiesto (€)" required type="number" inputMode="numeric" min={1} max={200000} />
+        <TextField control={form.control} name="salaryAmount" id="salaryAmount" label="Reddito netto mensile (€)" required type="number" inputMode="numeric" min={1} max={1000000} />
+        <SelectField control={form.control} name="location" id="location" label="Località" required options={locations.map((city) => [city, city === 'Muu kunta' ? 'Altra località' : city])} />
+        <SelectField control={form.control} name="salaryMethod" id="salaryMethod" label="Metodo di accredito dello stipendio" required options={[
+          ['bank_transfer', 'Bonifico bancario'], ['other', 'Altro metodo'],
         ]} />
         {location === 'Muu kunta' && (
-          <TextField control={form.control} name="otherLocation" id="otherLocation" label="Kunta Suomessa" required autoComplete="address-level2" />
+          <TextField control={form.control} name="otherLocation" id="otherLocation" label="Altra località" required autoComplete="address-level2" />
         )}
       </div>
       <div className="hp" aria-hidden="true">
-        <label>Verkkosivusto<input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></label>
+        <label>Sito web<input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></label>
       </div>
-      <div className="loan-privacy-note"><ShieldCheck size={17} aria-hidden="true" /><span>Älä lähetä henkilötunnusta, pankkitunnuksia, salasanoja tai korttitietoja.</span></div>
+      <div className="loan-privacy-note"><ShieldCheck size={17} aria-hidden="true" /><span>Non inviare codici identificativi personali, credenziali bancarie, password o dati della carta.</span></div>
       <FormField control={form.control} name="consent" render={({ field, fieldState }) => (
         <div>
           <label className="check loan-consent" htmlFor="loan-consent">
             <input id="loan-consent" name={field.name} ref={field.ref} type="checkbox" checked={field.value}
               onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked)}
               aria-invalid={fieldState.invalid} data-testid="checkbox-loan-consent" />
-            <span>Hyväksyn, että Globalpartnersky käsittelee lomakkeella antamiani tietoja hakemukseni käsittelyä ja asiakastilini viestintää varten.</span>
+            <span>Acconsento al trattamento dei dati forniti nel modulo da parte di Globalpartnersky per gestire la mia richiesta e le comunicazioni nell’area clienti.</span>
           </label>
           {fieldState.error?.message && <small className="err loan-consent-error" role="alert">{fieldState.error.message}</small>}
         </div>
       )} />
-      {send.isError && <p className="form-error" role="alert" data-testid="status-loan-error">{errMsg(send.error, 'Hakemuksen lähetys epäonnistui. Tarkista tiedot ja yritä uudelleen.')}</p>}
+      {send.isError && <p className="form-error" role="alert" data-testid="status-loan-error">{errMsg(send.error, 'Invio della richiesta non riuscito. Controlla i dati e riprova.')}</p>}
       <button type="submit" className="button loan-submit" disabled={send.isPending} data-testid="button-submit-loan-request">
-        <span aria-live="polite">{send.isPending ? 'Lähetetään…' : 'Lähetä hakemus'}</span> {send.isPending ? null : <ArrowRight size={18} aria-hidden="true" />}
+        <span aria-live="polite">{send.isPending ? 'Invio in corso…' : 'Invia la richiesta'}</span> {send.isPending ? null : <ArrowRight size={18} aria-hidden="true" />}
         {send.isPending && <Send size={16} aria-hidden="true" />}
       </button>
-      <p className="loan-form-disclaimer">Hakemuksen lähettäminen ei ole luottopäätös, lainatarjous eikä sopimus.</p>
+      <p className="loan-form-disclaimer">L'invio della richiesta non costituisce una decisione sul credito, un'offerta di prestito né un contratto.</p>
       </form>
       </Form>
     </div>
@@ -194,7 +194,7 @@ function SelectField({ control, name, id, label, required = false, options }: {
       <label className="f loan-field" htmlFor={`loan-${id}`}>
         <span>{label}{required ? ' *' : ''}</span>
         <select {...field} id={`loan-${id}`} required aria-invalid={fieldState.invalid} data-testid={`loan-${id}`}>
-          <option value="">Valitse…</option>
+          <option value="">Seleziona…</option>
           {options.map(([optionValue, text]) => <option key={optionValue} value={optionValue}>{text}</option>)}
         </select>
         {fieldState.error?.message && <small className="err" role="alert">{fieldState.error.message}</small>}

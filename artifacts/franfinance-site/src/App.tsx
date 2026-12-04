@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ClerkProvider, SignIn, SignUp, useAuth, useClerk } from '@clerk/react';
-import { fiFI } from '@clerk/localizations';
+import { itIT } from '@clerk/localizations';
 import { publishableKeyFromHost } from '@clerk/react/internal';
 import { Switch, Route, Link, useLocation, useSearch, Router as WouterRouter } from 'wouter';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
@@ -65,7 +65,7 @@ function stripBase(path: string): string {
 }
 
 if (!clerkPubKey) {
-  throw new Error("Globalpartnerskyn kirjautumista ei voitu alustaa.");
+  throw new Error("Impossibile inizializzare l'accesso a Globalpartnersky.");
 }
 
 function ClerkQueryClientCacheInvalidator() {
@@ -86,12 +86,12 @@ function ClerkQueryClientCacheInvalidator() {
 }
 
 function HomeRoute() {
-  useMeta("Globalpartnersky — Rahoitustietoa ja hakemus", "Tutustu rahoitustietoihin, arvioi vaihtoehtoja ja lähetä yhteydenottopyyntö Globalpartnerskylle.");
+  useMeta("Globalpartnersky — Informazioni sul credito e richieste", "Consulta le informazioni sul credito, valuta le opzioni e invia una richiesta di contatto a Globalpartnersky.");
   return <Home />;
 }
 
 function AuthRoute({ mode }: { mode: 'in' | 'up' }) {
-  useMeta(mode === 'in' ? "Kirjaudu sisään — Globalpartnersky" : "Luo tili — Globalpartnersky");
+  useMeta(mode === 'in' ? "Accedi — Globalpartnersky" : "Crea un account — Globalpartnersky");
   return <AuthForm mode={mode} />;
 }
 
@@ -102,25 +102,25 @@ function PublicApplicationRoute() {
 }
 
 function LegacyMigrationRoute() {
-  useMeta("Siirrä tilini — Globalpartnersky");
+  useMeta("Migra il tuo account — Globalpartnersky");
   const { isLoaded, isSignedIn } = useAuth();
   return (
     <div className="auth-page">
       <aside className="auth-side">
         <Brand />
         <div>
-          <span className="eyebrow">Tilin siirto</span>
-          <h1>Säilytä pääsy<em>hakemuksiisi</em>.</h1>
-            <p className="auth-fine">Kirjaudu vanhalla tililläsi tai luo vahvistettu tili yhdistääksesi identiteettisi Globalpartnersky-asiakastilaan.</p>
+          <span className="eyebrow">Migrazione dell'account</span>
+          <h1>Mantieni l'accesso<em>alle tue richieste</em>.</h1>
+            <p className="auth-fine">Accedi con il tuo vecchio account oppure creane uno verificato per collegare la tua identità all'area clienti Globalpartnersky.</p>
         </div>
-        <p className="auth-fine">Tämä vaihe säilyttää käyttäjätunnuksesi ja pääsyn jo tallennettuihin hakemuksiin.</p>
+        <p className="auth-fine">Questo passaggio conserva il tuo account e l'accesso alle richieste già salvate.</p>
       </aside>
       <div className="auth-main">
-        {!isLoaded ? <div className="auth-card">Ladataan…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
+        {!isLoaded ? <div className="auth-card">Caricamento…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
           <div className="legacy-signin">
-            <p className="eyebrow red">Vanha tili</p>
-            <h2>Vahvista tilisi</h2>
-            <p>Kirjaudu aiemmalla tililläsi tai luo vahvistettu tili. Sen jälkeen voit valita paikallisen Globalpartnersky-salasanan.</p>
+            <p className="eyebrow red">Account precedente</p>
+            <h2>Verifica il tuo account</h2>
+            <p>Accedi con il tuo account precedente oppure creane uno verificato. Potrai quindi scegliere una password Globalpartnersky.</p>
             <SignIn
               routing="path"
               path={`${basePath}/migration-compte`}
@@ -128,7 +128,7 @@ function LegacyMigrationRoute() {
               fallbackRedirectUrl={`${basePath}/migration-compte`}
               signUpUrl={`${basePath}/migration-compte/inscription`}
             />
-            <p className="auth-switch auth-legacy">Pas encore de compte ? <Link href="/migration-compte/inscription">Créer un compte Globalpartnersky</Link></p>
+            <p className="auth-switch auth-legacy">Non hai ancora un account? <Link href="/migration-compte/inscription">Crea un account Globalpartnersky</Link></p>
           </div>
         )}
       </div>
@@ -137,21 +137,21 @@ function LegacyMigrationRoute() {
 }
 
 function LegacySignUpRoute() {
-  useMeta("Vahvista tili — Globalpartnersky");
+  useMeta("Verifica l'account — Globalpartnersky");
   const { isLoaded, isSignedIn } = useAuth();
   return (
     <div className="auth-page">
       <aside className="auth-side">
         <Brand />
         <div>
-          <span className="eyebrow">Suojattu tilin vahvistus</span>
-          <h1>Vahvista<em> sähköpostiosoitteesi</em>.</h1>
-          <p className="auth-fine">Vahvistettua osoitetta käytetään vanhojen tilien yhdistämiseen ja ylläpitäjätilin turvalliseen aktivointiin.</p>
+          <span className="eyebrow">Verifica sicura dell'account</span>
+          <h1>Verifica il tuo<em> indirizzo e-mail</em>.</h1>
+          <p className="auth-fine">L'indirizzo verificato serve a collegare gli account precedenti e ad attivare in sicurezza gli account amministratore.</p>
         </div>
-        <p className="auth-fine">Valitse vahvistuksen jälkeen oma Globalpartnersky-salasanasi.</p>
+        <p className="auth-fine">Dopo la verifica potrai scegliere la tua password Globalpartnersky.</p>
       </aside>
       <div className="auth-main">
-        {!isLoaded ? <div className="auth-card">Ladataan…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
+        {!isLoaded ? <div className="auth-card">Caricamento…</div> : isSignedIn ? <PasswordUpgradeForm /> : (
           <div className="legacy-signin">
             <SignUp
               routing="path"
@@ -160,7 +160,7 @@ function LegacySignUpRoute() {
               forceRedirectUrl={`${basePath}/migration-compte`}
               fallbackRedirectUrl={`${basePath}/migration-compte`}
             />
-            <p className="auth-switch auth-legacy">Vous avez déjà un compte ? <Link href="/migration-compte">Se connecter</Link></p>
+            <p className="auth-switch auth-legacy">Hai già un account? <Link href="/migration-compte">Accedi</Link></p>
           </div>
         )}
       </div>
@@ -227,7 +227,7 @@ function ClerkProviderWithRoutes() {
       publishableKey={clerkPubKey}
       proxyUrl={clerkProxyUrl}
       appearance={globalpartnerskyAuthAppearance}
-      localization={fiFI}
+      localization={itIT}
       signInUrl={`${basePath}/migration-compte`}
       signUpUrl={`${basePath}/sign-up`}
       routerPush={(to) => setLocation(stripBase(to))}

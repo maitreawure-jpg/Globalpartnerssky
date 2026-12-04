@@ -6,34 +6,34 @@ import { useReveal } from '@/components/Reveal';
 const steps = [
   {
     number: '01',
-    title: 'Tutustu vaihtoehtoihin',
-    text: 'Lue rahoituksesta ja arvioi omaa tilannettasi. Mieti etukäteen, millainen kuukausierä sopii talouteesi.',
+    title: 'Esamina le opzioni',
+    text: 'Informati sul credito e valuta la tua situazione. Rifletti in anticipo sull'importo della rata mensile compatibile con le tue finanze.',
     icon: ClipboardList,
   },
   {
     number: '02',
-    title: 'Valmistele hakemus',
-    text: 'Siirry hakemukseen ja täytä pyydetyt tiedot huolellisesti. Tarkista erityisesti summa ja takaisinmaksuaika ennen jatkamista.',
+    title: 'Prepara la richiesta',
+    text: 'Apri il modulo e inserisci con attenzione le informazioni richieste. Prima di procedere, controlla in particolare l'importo e la durata del rimborso.',
     icon: FileText,
   },
   {
     number: '03',
-    title: 'Tarkista ja lähetä',
-    text: 'Lue antamasi tiedot vielä kerran. Hakemuksen lähettäminen välittää pyynnön käsiteltäväksi, mutta ei itsessään ole tarjous tai sopimus.',
+    title: 'Controlla e invia',
+    text: 'Rileggi i dati inseriti. L'invio inoltra la richiesta per la valutazione, ma non costituisce di per sé un'offerta o un contratto.',
     icon: Check,
   },
   {
     number: '04',
-    title: 'Saat vahvistuksen',
-    text: 'Onnistuneen lähetyksen jälkeen näet kiitossivun. Hakemukselle ei luoda viitenumeroa.',
+    title: 'Ricevi la conferma',
+    text: 'Dopo l'invio corretto visualizzerai una pagina di conferma. Alla richiesta non viene assegnato un numero di riferimento.',
     icon: MessageSquareText,
   },
 ];
 
 export default function HowToApply() {
   useMeta(
-    'Näin haet — Globalpartnersky',
-    'Lue, miten kirjaudut asiakastilille ja lähetät rahoitusta koskevan yhteydenottopyynnön.',
+    'Come fare richiesta — Globalpartnersky',
+    'Scopri come accedere all’area clienti e inviare una richiesta di contatto relativa al credito.',
   );
   useReveal();
 
@@ -41,13 +41,13 @@ export default function HowToApply() {
     <>
       <section className="page-hero" aria-labelledby="apply-title">
         <div className="container">
-          <span className="eyebrow">Näin haet</span>
-          <h1 id="apply-title">Selkeä polku hakemuksen valmisteluun.</h1>
+          <span className="eyebrow">Come fare richiesta</span>
+          <h1 id="apply-title">Un percorso chiaro per preparare la richiesta.</h1>
           <p>
-            Etene omaan tahtiisi: tutustu tietoihin, kokoa tarvittavat tiedot ja tarkista
-            hakemus ennen lähettämistä.
+            Procedi con i tuoi tempi: informati, raccogli i dati necessari e controlla
+            la richiesta prima di inviarla.
           </p>
-          <p className="meta-line"><ShieldCheck size={16} aria-hidden="true" /> Hakemuksen lähettäminen ei takaa rahoituksen saamista.</p>
+          <p className="meta-line"><ShieldCheck size={16} aria-hidden="true" /> L'invio della richiesta non garantisce l'ottenimento del credito.</p>
         </div>
       </section>
 
@@ -56,12 +56,12 @@ export default function HowToApply() {
           <div className="article-grid">
             <div className="prose">
               <section>
-                <span className="eyebrow red">Vaihe vaiheelta</span>
-                <h2 id="steps-title">Mitä hakemuksen aikana tapahtuu?</h2>
+                <span className="eyebrow red">Passo dopo passo</span>
+                <h2 id="steps-title">Cosa succede durante la procedura?</h2>
                 <p>
-                  Hakemus on tapa välittää rahoitusta koskeva pyyntö ja siihen liittyvät
-                  tiedot. Käytettävissä olevat vaihtoehdot ja jatkotoimet selviävät
-                  hakemuksen käsittelyn yhteydessä.
+                  Il modulo consente di inviare una richiesta di credito e le relative
+                  informazioni. Le opzioni disponibili e i passaggi successivi saranno
+                  comunicati durante la valutazione.
                 </p>
               </section>
               <ol className="method-list" style={{ color: 'var(--ink)', listStyle: 'none', padding: 0 }}>
@@ -104,38 +104,38 @@ export default function HowToApply() {
               </ol>
 
               <section>
-                <h2>Ennen kuin jatkat</h2>
+                <h2>Prima di procedere</h2>
                 <p>
-                  Vertaile kokonaiskustannusta ja arvioi, miten mahdollinen takaisinmaksu
-                  sopii kuukausittaiseen budjettiisi. Älä lähetä tietoja, joita lomake ei
-                  pyydä, äläkä koskaan jaa pankkitunnuksiasi hakemuksen yhteydessä.
+                  Confronta il costo totale e valuta se le rate sono compatibili con il
+                  tuo budget mensile. Non inviare dati non richiesti dal modulo e non
+                  condividere mai le credenziali bancarie nella richiesta.
                 </p>
                 <p>
-                  Mahdollinen tarjous, sen ehdot ja päätös kerrotaan erikseen. Tutustu
-                  niihin huolellisesti ennen kuin teet päätöksen.
+                  Un'eventuale offerta, le relative condizioni e la decisione saranno
+                  comunicate separatamente. Esaminale con attenzione prima di decidere.
                 </p>
               </section>
             </div>
 
-            <aside className="side-stack" aria-label="Hakemuksen lisätiedot">
+            <aside className="side-stack" aria-label="Informazioni aggiuntive sulla richiesta">
               <div className="side-card navy-card" data-rv>
-                <h3><ShieldCheck size={17} aria-hidden="true" /> Hyvä tietää</h3>
+                <h3><ShieldCheck size={17} aria-hidden="true" /> Da sapere</h3>
                 <p>
-                  Hakemus on pyyntö käsitellä asiaa. Se ei ole luottopäätös, tarjous
-                  eikä allekirjoitettu sopimus.
+                  La richiesta avvia una valutazione. Non è una decisione sul credito,
+                  un'offerta né un contratto firmato.
                 </p>
                 <Link href="/demande-credit" className="side-link" data-testid="link-application-start">
-                   Hae nyt <ArrowRight size={16} aria-hidden="true" />
+                   Invia una richiesta <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
               <div className="side-card" data-rv>
-                <h3>Valmistaudu rauhassa</h3>
+                <h3>Preparati senza fretta</h3>
                 <p>
-                  Pidä omat tulosi, menosi ja muut sitoumuksesi mielessä, kun arvioit
-                  itsellesi sopivaa kuukausisummaa.
+                  Quando valuti una rata mensile adatta a te, considera le tue entrate,
+                  le spese e gli altri impegni.
                 </p>
                 <Link href="/simulation" className="side-link dark" data-testid="link-application-simulation">
-                  Avaa laskuri <ArrowRight size={16} aria-hidden="true" />
+                  Apri il calcolatore <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
             </aside>
@@ -147,11 +147,11 @@ export default function HowToApply() {
         <div className="container">
           <div className="kl-cta" data-rv>
             <div>
-              <h2>Haluatko tutustua palveluun ensin?</h2>
-              <p>Lue, mitä sivusto tarjoaa ja miten se auttaa rahoitustietojen parissa.</p>
+              <h2>Vuoi prima conoscere il servizio?</h2>
+              <p>Scopri cosa offre il sito e come può aiutarti a informarti sul credito.</p>
             </div>
             <Link href="/about" className="button button-red" data-testid="link-about-service">
-              Tietoa palvelusta <ArrowRight size={16} aria-hidden="true" />
+              Informazioni sul servizio <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>

@@ -8,12 +8,12 @@ type Draft = { name: string; email: string; phone: string; message: string };
 const empty: Draft = { name: '', email: '', phone: '', message: '' };
 
 export const INQUIRY_COPY: Record<InquiryInputKind, { button: string; messageLabel: string; placeholder: string; phoneRequired?: boolean }> = {
-  contact: { button: "Lähetä viestini", messageLabel: "Viestisi", placeholder: "Kuvaile kysymyksesi tai projektisi." },
-  callback: { button: "Pyydä takaisinsoittoa", messageLabel: "Aihe ja toivotut ajankohdat", placeholder: "Esim. kysymys lainojen yhdistämisestä, tavoitettavissa arkisin klo 17 jälkeen.", phoneRequired: true },
-  complaint: { button: "Tee reklamaatio", messageLabel: "Reklamaation aihe", placeholder: "Tarkenna tapahtumat, päivämäärät ja tarvittaessa hakemuksesi viite." },
-  unsubscribe: { button: "Vahvista tilauksen peruutus", messageLabel: 'Lisätiedot', placeholder: "Esim. en halua enää vastaanottaa viestejä Globalpartnerskyltä." },
-  insurance: { button: "Lähetä kysymykseni", messageLabel: "Vakuutustarpeesi", placeholder: "Esim. lainanantajavakuutus remonttilainalle, kysymyksiä takuista." },
-  cashback: { button: "Lähetä", messageLabel: "Viestisi", placeholder: '' },
+  contact: { button: "Invia il messaggio", messageLabel: "Il tuo messaggio", placeholder: "Descrivi la tua domanda o il tuo progetto." },
+  callback: { button: "Richiedi di essere richiamato", messageLabel: "Argomento e orari preferiti", placeholder: "Ad esempio, una domanda sul consolidamento dei prestiti; disponibile nei giorni feriali dopo le 17.", phoneRequired: true },
+  complaint: { button: "Invia un reclamo", messageLabel: "Oggetto del reclamo", placeholder: "Specifica i fatti, le date e, se disponibile, il riferimento della tua richiesta." },
+  unsubscribe: { button: "Conferma la disiscrizione", messageLabel: 'Ulteriori informazioni', placeholder: "Ad esempio: non desidero più ricevere messaggi da Globalpartnersky." },
+  insurance: { button: "Invia la tua domanda", messageLabel: "Esigenze assicurative", placeholder: "Ad esempio, assicurazione del finanziamento per una ristrutturazione o domande sulle garanzie." },
+  cashback: { button: "Invia", messageLabel: "Il tuo messaggio", placeholder: '' },
 };
 
 export function InquiryForm({ kind, defaultMessage = '', profile }: { kind: InquiryInputKind; defaultMessage?: string; profile?: Profile }) {
@@ -67,13 +67,13 @@ export function InquiryForm({ kind, defaultMessage = '', profile }: { kind: Inqu
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const er: typeof errors = {};
-    if (d.name.trim().length < 2) er.name = "Ilmoita nimesi (vähintään 2 merkkiä).";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) er.email = "Ilmoita voimassa oleva sähköpostiosoite.";
+    if (d.name.trim().length < 2) er.name = "Inserisci il tuo nome (almeno 2 caratteri).";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) er.email = "Inserisci un indirizzo e-mail valido.";
     const ph = d.phone.replace(/\s/g, '');
-    if (copy.phoneRequired && ph.length < 8) er.phone = "Puhelinnumero tarvitaan takaisinsoittoa varten.";
-    else if (ph && (ph.length < 8 || ph.length > 25)) er.phone = "Virheellinen numero.";
-    if (d.message.trim().length < 5) er.message = "Viestisi on oltava vähintään 5 merkkiä pitkä.";
-    if (!consent) er.consent = "Suostumuksesi vaaditaan hakemuksen käsittelyä varten.";
+    if (copy.phoneRequired && ph.length < 8) er.phone = "Il numero di telefono è necessario per essere richiamato.";
+    else if (ph && (ph.length < 8 || ph.length > 25)) er.phone = "Numero non valido.";
+    if (d.message.trim().length < 5) er.message = "Il messaggio deve contenere almeno 5 caratteri.";
+    if (!consent) er.consent = "È necessario prestare il consenso per elaborare la richiesta.";
     setErrors(er);
     if (Object.keys(er).length) return;
     create.mutate({ data: { kind, name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim() || undefined, message: d.message.trim(), consent: true, website, submissionKey } }, {
@@ -89,13 +89,13 @@ export function InquiryForm({ kind, defaultMessage = '', profile }: { kind: Inqu
     return (
       <div className="receipt" role="status" data-testid="inquiry-receipt">
         <CheckCircle2 size={34} aria-hidden="true" />
-        <h3>Hakemus tallennettu</h3>
+        <h3>Richiesta salvata</h3>
         <p>{receipt.message}</p>
-        {receipt.reference && <div className="ref-box"><span>Viite</span><strong data-testid="text-inquiry-reference">{receipt.reference}</strong>
-          <button type="button" className="icon-btn sm" aria-label="Kopioi viite" onClick={() => navigator.clipboard?.writeText(receipt.reference!)}><Copy size={15} /></button>
+        {receipt.reference && <div className="ref-box"><span>Riferimento</span><strong data-testid="text-inquiry-reference">{receipt.reference}</strong>
+          <button type="button" className="icon-btn sm" aria-label="Copia il riferimento" onClick={() => navigator.clipboard?.writeText(receipt.reference!)}><Copy size={15} /></button>
         </div>}
-        <p className="fine">{receipt.reference ? 'Pyyntösi on tallennettu käsittelyjonoon.' : 'Viestisi on tallennettu asiakastilillesi.'}</p>
-        <button type="button" className="btn-line" onClick={() => setReceipt(null)}>Tee toinen hakemus</button>
+        <p className="fine">{receipt.reference ? 'La tua richiesta è stata inserita nella coda di elaborazione.' : 'Il tuo messaggio è stato salvato nell’area clienti.'}</p>
+        <button type="button" className="btn-line" onClick={() => setReceipt(null)}>Invia un'altra richiesta</button>
       </div>
     );
   }
@@ -103,10 +103,10 @@ export function InquiryForm({ kind, defaultMessage = '', profile }: { kind: Inqu
   return (
     <form className="form-card" onSubmit={submit} noValidate data-testid={`form-inquiry-${kind}`}>
       <div className="form-row">
-        <Field id="name" label="Sukunimi ja etunimi" value={d.name} onChange={set('name')} error={errors.name} autoComplete="name" />
-        <Field id="email" label="Sähköpostiosoite" type="email" value={d.email} onChange={set('email')} error={errors.email} autoComplete="email" />
+        <Field id="name" label="Nome e cognome" value={d.name} onChange={set('name')} error={errors.name} autoComplete="name" />
+        <Field id="email" label="Indirizzo e-mail" type="email" value={d.email} onChange={set('email')} error={errors.email} autoComplete="email" />
       </div>
-      <Field id="phone" label={copy.phoneRequired ? 'Puhelinnumero' : "Puhelin (vapaaehtoinen)"} type="tel" value={d.phone} onChange={set('phone')} error={errors.phone} autoComplete="tel" />
+      <Field id="phone" label={copy.phoneRequired ? 'Numero di telefono' : "Telefono (facoltativo)"} type="tel" value={d.phone} onChange={set('phone')} error={errors.phone} autoComplete="tel" />
       <label className="f">
         <span>{copy.messageLabel}</span>
         <textarea rows={5} value={d.message} placeholder={copy.placeholder} maxLength={4000} onChange={(e) => set('message')(e.target.value)}
@@ -114,16 +114,16 @@ export function InquiryForm({ kind, defaultMessage = '', profile }: { kind: Inqu
         {errors.message && <small className="err">{errors.message}</small>}
       </label>
       <div className="hp" aria-hidden="true">
-        <label>Verkkosivusto<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
+        <label>Sito web<input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
       </div>
       <label className="check">
         <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); refreshSubmissionKey(); }} data-testid="checkbox-consent" />
-        <span>Hyväksyn, että Globalpartnersky käsittelee näitä tietoja yhteydenottopyynnön käsittelyä varten. Älä lisää viestiin pankkitunnuksia tai salasanoja.</span>
+        <span>Acconsento al trattamento di questi dati da parte di Globalpartnersky per gestire la richiesta di contatto. Non inserire nel messaggio credenziali bancarie o password.</span>
       </label>
       {errors.consent && <small className="err">{errors.consent}</small>}
-      {create.isError && <p className="form-error" role="alert">{errMsg(create.error, "Lähetys epäonnistui. Tietoja ei välitetty. Yritä uudelleen.")}</p>}
+      {create.isError && <p className="form-error" role="alert">{errMsg(create.error, "Invio non riuscito. I dati non sono stati trasmessi. Riprova.")}</p>}
       <button type="submit" className="button button-red" disabled={create.isPending} data-testid="button-submit-inquiry">
-        {create.isPending ? "Lähetetään…" : copy.button} <Send size={16} aria-hidden="true" />
+        {create.isPending ? "Invio in corso…" : copy.button} <Send size={16} aria-hidden="true" />
       </button>
     </form>
   );

@@ -8,10 +8,10 @@ import { TeamShell } from '@/pages/team/TeamShell';
 import { errMsg } from '@/lib/format';
 import { useMeta } from '@/lib/meta';
 
-const ROLE: Record<MemberInputRole, string> = { client: "Asiakas", staff: "Neuvonantaja", admin: "Ylläpitäjä" };
+const ROLE: Record<MemberInputRole, string> = { client: "Cliente", staff: "Consulente", admin: "Amministratore" };
 
 export default function TeamMembers() {
-  useMeta("Tiimi · Jäsenet — Globalpartnersky");
+  useMeta("Team · Membri — Globalpartnersky");
   return <Protected level="admin">{(me) => <Members me={me} />}</Protected>;
 }
 
@@ -34,31 +34,31 @@ function Members({ me }: { me: Profile }) {
   };
 
   return (
-    <TeamShell me={me} title="Jäsenet" sub="Sivustolle rekisteröityneet tilit. Määritä tiimin jäsenille Neuvonantaja- tai Ylläpitäjä-rooli; uudet tilit ovat oletuksena asiakkaita.">
-      {migration.isLoading ? <p className="auth-fine" aria-live="polite">Tarkistetaan vanhoja tilejä…</p>
-        : migration.isError ? <p className="form-error" role="alert">Vanhojen tilien siirron etenemistä ei voitu tarkistaa. Yritä myöhemmin uudelleen.</p>
-        : !migration.data ? <p className="auth-fine" aria-live="polite">Tarkistetaan vanhoja tilejä…</p>
+    <TeamShell me={me} title="Membri" sub="Account registrati sul sito. Assegna ai membri del team il ruolo di consulente o amministratore; i nuovi account sono clienti per impostazione predefinita.">
+      {migration.isLoading ? <p className="auth-fine" aria-live="polite">Verifica degli account precedenti…</p>
+        : migration.isError ? <p className="form-error" role="alert">Impossibile verificare lo stato della migrazione degli account precedenti. Riprova più tardi.</p>
+        : !migration.data ? <p className="auth-fine" aria-live="polite">Verifica degli account precedenti…</p>
         : migration.data.clerkRetirementReady
-          ? <p className="auth-fine" role="status">Kaikki tilit käyttävät Globalpartnerskyn kirjautumista.</p>
-          : <p className="auth-fine" role="status">{migration.data.remainingProfiles} {migration.data.remainingProfiles > 1 ? "vanhaa tiliä" : "vanha tili"} odottaa siirtoa ({migration.data.totalProfiles} yhteensä). Vanhojen tilien kirjautuminen säilyy käytössä siirron ajan.</p>}
-      <div className="toolbar"><label className="inline-search grow"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nimi tai sähköposti" aria-label="Etsi jäsentä" data-testid="input-member-search" /></label></div>
-      {upd.isError && <p className="form-error" role="alert">{errMsg(upd.error, "Roolin muutos hylätty.")}</p>}
+          ? <p className="auth-fine" role="status">Tutti gli account utilizzano l'accesso Globalpartnersky.</p>
+          : <p className="auth-fine" role="status">{migration.data.remainingProfiles} {migration.data.remainingProfiles > 1 ? "account precedenti" : "account precedente"} in attesa di migrazione ({migration.data.totalProfiles} in totale). L'accesso precedente resterà disponibile durante la migrazione.</p>}
+      <div className="toolbar"><label className="inline-search grow"><Search size={17} aria-hidden="true" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nome o e-mail" aria-label="Cerca un membro" data-testid="input-member-search" /></label></div>
+      {upd.isError && <p className="form-error" role="alert">{errMsg(upd.error, "Modifica del ruolo rifiutata.")}</p>}
       {list.isLoading ? <Skel lines={6} tall /> : list.isError ? <ErrorState error={list.error} onRetry={() => list.refetch()} />
-        : items.length === 0 ? <Empty icon={<Users size={22} />} title="Tiliä ei löytynyt" />
+        : items.length === 0 ? <Empty icon={<Users size={22} />} title="Nessun account trovato" />
         : (
           <div className="table-wrap">
             <table className="tbl" data-testid="table-members">
-              <thead><tr><th>Nimi</th><th>Sähköposti</th><th>Rooli</th></tr></thead>
+              <thead><tr><th>Nome</th><th>E-mail</th><th>Ruolo</th></tr></thead>
               <tbody>
                 {items.map((m) => {
                   const self = m.id === me.id;
                   return (
                     <tr key={m.id} data-testid={`row-member-${m.id}`}>
-                      <td><span className="avatar" aria-hidden="true">{(m.name || m.email).slice(0, 1).toUpperCase()}</span><strong>{m.name || '—'}</strong>{self && <small>Sinä</small>}</td>
+                      <td><span className="avatar" aria-hidden="true">{(m.name || m.email).slice(0, 1).toUpperCase()}</span><strong>{m.name || '—'}</strong>{self && <small>Tu</small>}</td>
                       <td>{m.email}</td>
                       <td>
-                        {self ? <span className={`badge role-${m.role}`} title="Et voi muuttaa omaa rooliasi">{ROLE[m.role]}</span> : (
-                          <select value={m.role} disabled={pending === m.id} onChange={(e) => change(m.id, e.target.value as MemberInputRole)} aria-label={`Käyttäjän ${m.email} rooli`} data-testid={`select-role-${m.id}`}>
+                        {self ? <span className={`badge role-${m.role}`} title="Non puoi modificare il tuo ruolo">{ROLE[m.role]}</span> : (
+                          <select value={m.role} disabled={pending === m.id} onChange={(e) => change(m.id, e.target.value as MemberInputRole)} aria-label={`Ruolo di ${m.email}`} data-testid={`select-role-${m.id}`}>
                             {(Object.keys(ROLE) as MemberInputRole[]).map((r) => <option key={r} value={r}>{ROLE[r]}</option>)}
                           </select>
                         )}

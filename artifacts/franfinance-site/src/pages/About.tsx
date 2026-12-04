@@ -5,8 +5,8 @@ import { useReveal } from '@/components/Reveal';
 
 export default function About() {
   useMeta(
-    'Tietoa palvelusta — Globalpartnersky',
-    'Tutustu Globalpartnerskyn rahoitustietoihin, laskuriin ja julkiseen yhteydenottolomakkeeseen.',
+    'Informazioni sul servizio — Globalpartnersky',
+    'Scopri le informazioni finanziarie, il calcolatore e il modulo di contatto pubblico di Globalpartnersky.',
   );
   useReveal();
 
@@ -14,11 +14,11 @@ export default function About() {
     <>
       <section className="page-hero" aria-labelledby="about-title">
         <div className="container">
-          <span className="eyebrow">Tietoa palvelusta</span>
-          <h1 id="about-title">Tietoa euroista, päätöksistä ja omasta taloudesta.</h1>
+          <span className="eyebrow">Il servizio</span>
+          <h1 id="about-title">Informazioni su denaro, decisioni e finanze personali.</h1>
           <p>
-            Globalpartnersky kokoaa rahoitukseen liittyvää yleistä tietoa ja tarjoaa
-            välineitä vaihtoehtojen arviointiin ja yhteydenottopyynnön lähettämiseen.
+            Globalpartnersky raccoglie informazioni generali sul credito e offre
+            strumenti per valutare le opzioni e inviare una richiesta di contatto.
           </p>
         </div>
       </section>
@@ -28,69 +28,69 @@ export default function About() {
           <div className="article-grid">
             <div className="prose">
               <section>
-                <span className="eyebrow red">Palvelun tarkoitus</span>
-                <h2 id="purpose-title">Ensin ymmärrys, sitten omat valinnat.</h2>
+                <span className="eyebrow red">Scopo del servizio</span>
+                <h2 id="purpose-title">Prima informarsi, poi scegliere.</h2>
                 <p>
-                  Rahoitukseen liittyvät ehdot ja kustannukset voivat vaihdella.
-                  Sivuston tarkoitus on auttaa kävijää tutustumaan aiheeseen ja
-                  valmistautumaan mahdolliseen hakemukseen ennen päätöksentekoa.
+                  Le condizioni e i costi del credito possono variare.
+                  Questo sito aiuta i visitatori a informarsi e a preparare
+                  un'eventuale richiesta prima di prendere una decisione.
                 </p>
                 <p>
-                  Sivustolla voi tutustua yleisiin rahoitustietoihin, käyttää
-                  laskuria suuntaa-antavaan arviointiin sekä lähettää yhteydenottopyynnön
-                  kirjautumalla asiakastilille. Laskurin tulos ei ole tarjous eikä lupaus ehdoista.
-                </p>
-              </section>
-
-              <section>
-                <h2>Hakemus ei ole päätös</h2>
-                <p>
-                  Hakemuksen lähettäminen ei tarkoita, että rahoitus myönnetään tai
-                  että sopimus syntyy. Hakemus voi johtaa lisätietojen pyytämiseen tai
-                  erilliseen tarjoukseen. Mahdolliset ehdot kannattaa lukea kokonaan
-                  ja arvioida suhteessa omaan talouteen.
-                </p>
-                <p>
-                  Sivuston yleinen sisältö ei korvaa yksilöllistä talous- tai
-                  oikeudellista neuvontaa. Tarkista aina juuri sinulle esitetyt tiedot
-                  ja asiakirjat ennen päätöstä.
+                  Sul sito puoi consultare informazioni generali sul credito, usare
+                  il calcolatore per una stima indicativa e inviare una richiesta di contatto
+                  accedendo all'area clienti. Il risultato del calcolatore non è un'offerta né una promessa di condizioni.
                 </p>
               </section>
 
               <section>
-                <h2>Huolellisuus kuuluu jokaiseen vaiheeseen</h2>
+                <h2>Una richiesta non è una decisione</h2>
                 <p>
-                  Anna hakemuksessa vain pyydetyt tiedot ja tarkista ne ennen
-                  lähettämistä. Älä luovuta pankkitunnuksia tai salasanoja kenellekään.
-                  Jos jokin palvelussa tai viestissä jää epäselväksi, selvitä asia
-                  ennen kuin toimit.
+                  L'invio di una richiesta non significa che il credito verrà concesso
+                  o che si concluderà un contratto. Potrebbero essere richieste ulteriori
+                  informazioni oppure potrebbe essere presentata un'offerta separata.
+                  Leggi tutte le eventuali condizioni e valutale rispetto alla tua situazione finanziaria.
+                </p>
+                <p>
+                  I contenuti generali del sito non sostituiscono una consulenza finanziaria
+                  o legale personalizzata. Prima di decidere, verifica sempre le informazioni
+                  e i documenti che ti vengono presentati.
+                </p>
+              </section>
+
+              <section>
+                <h2>Agisci con attenzione in ogni fase</h2>
+                <p>
+                  Fornisci nella richiesta solo i dati richiesti e controllali prima
+                  dell'invio. Non condividere con nessuno le credenziali bancarie o le password.
+                  Se qualcosa nel servizio o in un messaggio non è chiaro, chiedi spiegazioni
+                  prima di procedere.
                 </p>
               </section>
             </div>
 
-            <aside className="side-stack" aria-label="Palvelun työkalut">
+            <aside className="side-stack" aria-label="Strumenti del servizio">
               <div className="side-card navy-card" data-rv>
-                <h3><Info size={17} aria-hidden="true" /> Sivuston rooli</h3>
+                <h3><Info size={17} aria-hidden="true" /> Il ruolo del sito</h3>
                 <p>
-                  Tietosivut ja laskuri tarjoavat yleistä apua valmistautumiseen.
-                  Hakemuksen käsittely ja mahdolliset ehdot selviävät erikseen.
+                  Le guide e il calcolatore forniscono informazioni generali per prepararti.
+                  L'esame della richiesta e le eventuali condizioni vengono comunicati separatamente.
                 </p>
               </div>
               <div className="side-card" data-rv>
-                <h3>Mistä aloittaa?</h3>
+                <h3>Da dove iniziare?</h3>
                 <div className="side-sec">
-                  <h4><BookOpen size={16} aria-hidden="true" /> Tutustu oppaisiin</h4>
-                  <p>Lue ensin rahoituksen perusteista ja kustannusten arvioinnista.</p>
+                  <h4><BookOpen size={16} aria-hidden="true" /> Consulta le guide</h4>
+                  <p>Inizia dalle nozioni di base sul credito e dalla valutazione dei costi.</p>
                 </div>
                 <Link href="/personal-loan" className="side-link dark" data-testid="link-about-guide">
-                  Henkilökohtainen laina <ArrowRight size={16} aria-hidden="true" />
+                  Prestito personale <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <div className="side-sec" style={{ marginTop: 18 }}>
-                  <h4><Calculator size={16} aria-hidden="true" /> Arvioi kustannuksia</h4>
-                  <p>Laskurin tulos on suuntaa antava eikä muodosta tarjousta.</p>
+                  <h4><Calculator size={16} aria-hidden="true" /> Stima i costi</h4>
+                  <p>Il risultato del calcolatore è indicativo e non costituisce un'offerta.</p>
                 </div>
                 <Link href="/simulation" className="side-link dark" data-testid="link-about-calculator">
-                  Avaa laskuri <ArrowRight size={16} aria-hidden="true" />
+                  Apri il calcolatore <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
             </aside>
@@ -102,27 +102,27 @@ export default function About() {
         <div className="container">
           <div className="split">
             <div data-rv>
-              <span className="eyebrow red">Miten jatkaa</span>
-              <h2>Ota seuraava askel vasta, kun olet valmis.</h2>
+              <span className="eyebrow red">Come procedere</span>
+              <h2>Fai il prossimo passo solo quando sei pronto.</h2>
               <p className="lead">
-                Voit tutustua hakemuksen vaiheisiin etukäteen ja päättää sen jälkeen,
-                haluatko aloittaa valmistelun.
+                Puoi consultare in anticipo le fasi della richiesta e decidere in seguito
+                se desideri iniziare a prepararla.
               </p>
               <div className="hero-actions">
                 <Link href="/how-to-apply" className="button button-red" data-testid="link-about-how-to-apply">
-                  Katso hakemuksen vaiheet <ArrowRight size={16} aria-hidden="true" />
+                  Scopri le fasi della richiesta <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <Link href="/demande-credit" className="button button-navy-line" data-testid="link-about-application">
-                  Hae nyt <FileText size={16} aria-hidden="true" />
+                  Invia una richiesta <FileText size={16} aria-hidden="true" />
                 </Link>
               </div>
             </div>
             <aside className="side-card" data-rv>
-              <h3>Muista arvioida omaa tilannettasi</h3>
+              <h3>Valuta la tua situazione</h3>
               <p>
-                Vertaile takaisinmaksettavaa kokonaissummaa ja kuukausierän sopivuutta
-                budjettiisi. Jos jokin ehto ei ole selvä, pyydä lisätietoa ennen
-                sitoutumista.
+                Confronta l'importo totale da rimborsare e valuta se le rate mensili
+                sono compatibili con il tuo budget. Se una condizione non è chiara,
+                chiedi ulteriori informazioni prima di impegnarti.
               </p>
             </aside>
           </div>

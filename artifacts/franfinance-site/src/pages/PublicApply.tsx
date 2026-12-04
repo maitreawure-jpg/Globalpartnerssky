@@ -11,12 +11,12 @@ import { useMeta } from '@/lib/meta';
 export default function PublicApply() {
   const search = useSearch();
   const product = new URLSearchParams(search).get('produit');
-  useMeta('Hae nyt — Globalpartnersky', 'Kirjaudu sisään, täydennä yhteystietosi ja lähetä hakemuksesi turvallisesti asiakastililtäsi.');
+  useMeta('Fai una richiesta — Globalpartnersky', 'Accedi, completa i tuoi recapiti e invia la richiesta in modo sicuro dalla tua area clienti.');
 
   return (
     <Protected
-      gateTitle="Kirjaudu ennen hakemuksen aloittamista"
-      gateText="Hakemus tallennetaan suojattuun asiakastilaasi. Kirjaudu sisään tai luo tili jatkaaksesi."
+      gateTitle="Accedi prima di iniziare la richiesta"
+      gateText="La richiesta verrà salvata nella tua area clienti protetta. Accedi o crea un account per continuare."
     >
       {(me) => <ApplyFlow me={me} product={product} />}
     </Protected>
@@ -44,7 +44,7 @@ function ApplyFlow({ me, product }: { me: Profile; product: string | null }) {
         queryClient.setQueryData(getGetMeQueryKey(), profile);
         setStage(2);
       },
-      onError: (cause) => setError(errMsg(cause, 'Yhteystietojesi tallennus epäonnistui. Yritä uudelleen.')),
+      onError: (cause) => setError(errMsg(cause, 'Salvataggio dei recapiti non riuscito. Riprova.')),
     });
   };
 
@@ -52,12 +52,12 @@ function ApplyFlow({ me, product }: { me: Profile; product: string | null }) {
     <>
       <section className="page-hero loan-page-hero" aria-labelledby="apply-title">
         <div className="container">
-          <span className="eyebrow">Hae nyt</span>
-          <h1 id="apply-title">Lähetä lainahakemuksesi.</h1>
+          <span className="eyebrow">Fai una richiesta</span>
+          <h1 id="apply-title">Invia la tua richiesta di prestito.</h1>
           <p>
-            Täytä ensin yhteystietosi ja jatka sitten hakemukseen
+            Inserisci prima i tuoi recapiti e poi continua con la richiesta
             {product ? ` (${product})` : ''}.
-            Hakemus tallennetaan asiakastilillesi tiimin käsiteltäväksi.
+            La richiesta sarà salvata nell'area clienti per essere esaminata dal team.
           </p>
         </div>
       </section>
@@ -67,27 +67,27 @@ function ApplyFlow({ me, product }: { me: Profile; product: string | null }) {
             {stage === 1 ? (
               <div className="loan-form-card">
                 <header className="loan-form-heading">
-                  <span className="loan-form-step">Yhteystiedot <span aria-hidden="true">/</span> 01</span>
-                  <h2>Varmista yhteystietosi.</h2>
-                  <p className="loan-form-lead">Nämä tiedot liitetään asiakastiliisi ja hakemukseesi.</p>
+                  <span className="loan-form-step">Recapiti <span aria-hidden="true">/</span> 01</span>
+                  <h2>Verifica i tuoi recapiti.</h2>
+                  <p className="loan-form-lead">Queste informazioni saranno associate al tuo account e alla richiesta.</p>
                 </header>
                 <form className="loan-form-fields" onSubmit={continueToApplication} noValidate>
                   <div className="loan-form-grid">
                     <label className="f loan-field" htmlFor="profile-name">
-                      <span>Koko nimi *</span>
+                      <span>Nome e cognome *</span>
                       <input id="profile-name" autoComplete="name" value={name} maxLength={120} required
                         onChange={(event) => setName(event.target.value)} />
                     </label>
                     <label className="f loan-field" htmlFor="profile-phone">
-                      <span>Puhelinnumero *</span>
-                      <input id="profile-phone" type="tel" autoComplete="tel" placeholder="+358…" value={phone} maxLength={25} required
+                      <span>Numero di telefono *</span>
+                      <input id="profile-phone" type="tel" autoComplete="tel" placeholder="+39…" value={phone} maxLength={25} required
                         onChange={(event) => setPhone(event.target.value)} />
                     </label>
                   </div>
-                  <p className="loan-privacy-note"><ShieldCheck size={17} aria-hidden="true" /><span>Tilisi sähköpostiosoite: {me.email}. Älä ilmoita henkilötunnusta, pankkitunnuksia tai salasanoja.</span></p>
+                  <p className="loan-privacy-note"><ShieldCheck size={17} aria-hidden="true" /><span>E-mail del tuo account: {me.email}. Non inserire codici identificativi personali, credenziali bancarie o password.</span></p>
                   {error && <p className="form-error" role="alert">{error}</p>}
                   <button type="submit" className="button loan-submit" disabled={update.isPending}>
-                    {update.isPending ? 'Tallennetaan…' : 'Jatka hakemukseen'} {!update.isPending && <ArrowRight size={18} aria-hidden="true" />}
+                    {update.isPending ? 'Salvataggio…' : 'Continua con la richiesta'} {!update.isPending && <ArrowRight size={18} aria-hidden="true" />}
                   </button>
                 </form>
               </div>
@@ -95,15 +95,15 @@ function ApplyFlow({ me, product }: { me: Profile; product: string | null }) {
               <LoanRequestForm initialValues={{ name, phone, email: me.email }} />
             )}
           </div>
-          <aside className="side-stack loan-aside" aria-label="Hakemukseen liittyvät tiedot">
+          <aside className="side-stack loan-aside" aria-label="Informazioni sulla richiesta">
             <div className="side-card navy-card">
-              <h3><ShieldCheck size={17} aria-hidden="true" /> Tietojesi käsittely</h3>
-              <p>Hakemus tallennetaan asiakastilillesi ja valtuutettu tiimi käsittelee sen. Älä ilmoita henkilötunnusta, pankkitunnuksia tai korttitietoja.</p>
+              <h3><ShieldCheck size={17} aria-hidden="true" /> Trattamento dei dati</h3>
+              <p>La richiesta viene salvata nell'area clienti ed esaminata dal team autorizzato. Non inserire codici identificativi personali, credenziali bancarie o dati della carta.</p>
             </div>
             <div className="side-card">
-              <h3>Haluatko ensin lukea ohjeet?</h3>
-              <p>Näin hakemus etenee ja mitä tietoja kannattaa valmistella.</p>
-              <Link href="/how-to-apply" className="side-link dark">Näin haet<ArrowRight size={15} aria-hidden="true" /></Link>
+              <h3>Vuoi leggere prima le istruzioni?</h3>
+              <p>Scopri le fasi della richiesta e quali informazioni preparare.</p>
+              <Link href="/how-to-apply" className="side-link dark">Come fare richiesta<ArrowRight size={15} aria-hidden="true" /></Link>
             </div>
           </aside>
         </div>

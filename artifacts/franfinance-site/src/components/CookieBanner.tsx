@@ -6,13 +6,13 @@ export function CookieBanner() {
   const choice = useCookieChoice();
   if (choice) return null;
   return (
-    <div className="cookie-bar" role="dialog" aria-live="polite" aria-label="Evästeiden valinta" data-testid="cookie-banner">
+    <div className="cookie-bar" role="dialog" aria-live="polite" aria-label="Preferenze sui cookie" data-testid="cookie-banner">
       <Cookie size={22} aria-hidden="true" />
-      <p>Tämä sivusto käyttää vain välttämättömiä evästeitä (suojattu istunto). Emme käytä mainonta- tai kävijäseurantaevästeitä. Voit sallia näyttöasetustesi tallentamisen.</p>
+      <p>Questo sito utilizza solo cookie necessari (sessione protetta). Non utilizziamo cookie pubblicitari o di tracciamento. Puoi consentire il salvataggio delle preferenze di visualizzazione.</p>
       <div className="cookie-actions">
-        <button type="button" className="btn-line" onClick={() => saveChoice(false)} data-testid="button-cookie-refuse">Vain välttämättömät</button>
-        <button type="button" className="btn-solid" onClick={() => saveChoice(true)} data-testid="button-cookie-accept">Salli asetukset</button>
-        <Link href="/gestion-des-cookies/" className="cookie-more">Asetukset</Link>
+        <button type="button" className="btn-line" onClick={() => saveChoice(false)} data-testid="button-cookie-refuse">Solo i necessari</button>
+        <button type="button" className="btn-solid" onClick={() => saveChoice(true)} data-testid="button-cookie-accept">Consenti le preferenze</button>
+        <Link href="/gestion-des-cookies/" className="cookie-more">Impostazioni</Link>
       </div>
     </div>
   );

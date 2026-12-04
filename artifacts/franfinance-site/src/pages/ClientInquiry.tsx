@@ -4,10 +4,10 @@ import { InquiryConversation } from '@/components/InquiryConversation';
 import { useMeta } from '@/lib/meta';
 
 export default function ClientInquiry() {
-  useMeta('Viestini — Globalpartnersky');
+  useMeta('I miei messaggi — Globalpartnersky');
   const { id = '' } = useParams<{ id: string }>();
   return (
-    <Protected gateTitle="Kirjaudu viestiketjuun" gateText="Kirjaudu sisään nähdäksesi oman yhteydenottosi ja tiimin vastaukset.">
+    <Protected gateTitle="Accedi alla conversazione" gateText="Accedi per consultare i tuoi messaggi e le risposte del team.">
       {() => <section className="section"><div className="container narrow"><InquiryConversation id={id} /></div></section>}
     </Protected>
   );
